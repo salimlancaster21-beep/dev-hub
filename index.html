@@ -1268,8 +1268,107 @@ RESOURCES.push(
 {c:'Supply chain & MBA',t:'GRE official practice materials',by:'ETS',type:'Test prep',lvl:'Intermediate',tr:'fin',why:'Free and paid official practice. Many programs accept GRE.'},
 {c:'Supply chain & MBA',t:'SQL for analysts course',by:'Course providers',type:'Course',lvl:'Start',tr:'tab',why:'Required by many analytics and planning roles. Search current offerings.'});
 
+var PAY_AS_OF='Research pulled Nov 27, 2026. Pay is annual base unless noted. Postings may have closed.';
+var PAY_GEN={
+mba:[
+ {s:'GMAC Corporate Recruiters Survey 2026 (via MBA News Australia)',u:'https://www.mbanews.com.au/ai-reshapes-graduate-hiring-but-mbas-continue-to-command-salary-advantage/',t:'Projected US median starting salary: MBA graduates $120,000, business master\'s $82,500, bachelor\'s $72,000. Experienced hires from industry: $107,500.'},
+ {s:'Supply Chain Management Review, citing the 2012 Logistics Management Salary Survey',u:'https://www.scmr.com/article/the_education_salary_connection',t:'Supply chain professionals with a bachelor\'s averaged $111,515; with an MBA, $134,575 (+$23,060, about +21%). This is old data, so treat it as directional.'},
+ {s:'EY consulting ladder, candidate-reported (Road to Offer, July 2026)',u:'https://www.roadtooffer.com/blog/ey-consulting-salary',t:'Undergraduate entry (Staff/Associate) about $82K base. Post-MBA entry (Senior Consultant) about $145K. Levels.fyi lists Senior Consultant at $151K base.'}],
+cert:[
+ {s:'ASCM Supply Chain Salary and Career Report, as summarized by Blue Ocean Academy',u:'https://www.blueoceanacademy.com/ascm-supply-chain-salary-report-2026-what-certification-is-worth/',t:'2026 report: US median base $98,500, median total $103,500. Certified professionals earn about 20% more than non-certified peers; three or more credentials up to 32% more. The 2025 report (as summarized): no certification about $85,000, CPIM and CSCP about $100,000, CLTD about $114,500.'},
+ {s:'ASCM 2023 report medians by title',u:'https://www.ascm.org/ascm-insights/the-10-highest-paying-supply-chain-jobs/',t:'Demand planner $78,375; supply chain analyst $78,400; logistics manager $100,000; procurement manager $104,000; supply chain manager $114,750; supply chain director $145,000.'}],
+caveat:'Certified people also tend to be more experienced, so these gaps are correlation, not a guaranteed raise. The 2025/2026 ASCM numbers come from a secondary summary, so check the ASCM report before you quote them.'};
+
+var PAY={
+dir:{bm:'Director of Operations, Chicago',chi:'$70K to $186K (average $121K)',cn:'Payscale, 297 profiles, 10th to 90th percentile. Total pay $68K to $202K with bonus.',us:'',
+ nm:'Wide range because "director" spans small and large scopes. Scope and team size drive pay more than degree.',
+ mb:'No MBA-specific pay data found for this title. Postings I opened for manager roles listed a bachelor\'s as the requirement.',
+ ce:'Lean Six Sigma and similar credentials show up as requirements in CI roles, not as a pay premium for operations directors.',posts:[],q:'Director of Operations'},
+gm:{bm:'General Manager, Distribution / Warehouse, Chicago',chi:'$95K to $130K in the live postings below',cn:'Two Chicago postings with pay ranges.',us:'',
+ nm:'Both postings accept a bachelor\'s or equivalent experience.',
+ mb:'No MBA requirement in these postings. Larger GM and business unit roles are where an MBA gets more common, but I found no pay data to quantify it.',
+ ce:'None required in these postings.',
+ posts:[{t:'General Manager, Distribution Center',co:'The Employee Connect (via Monster)',loc:'Chicago, IL',r:'$100,000 to $130,000',rq:'7+ years in distribution or logistics, 3+ years as GM, leads 50+ people. Bachelor\'s preferred, not required.',u:'https://www.monster.com/job-openings/general-manager-distribution-center-chicago-il--fe9c393d-ac43-4994-a648-4be68d85af8c'},
+  {t:'Manager, General Warehousing',co:'Estes Forwarding Worldwide',loc:'Chicago, IL',r:'$95,000 to $110,000',rq:'Bachelor\'s or equivalent, 5 to 7 years, warehouse P&L ownership, supervises 6 to 10.',u:'https://careers-efwnow.icims.com/jobs/6683/manager%2c-general-warehousing/job'}],q:'General Manager distribution center'},
+bizops:{bm:'Business Operations Manager, Chicago',chi:'$64K to $148K (average $89K)',cn:'Payscale, 54 profiles, 10th to 90th percentile, updated Sep 2025. Total pay up to $167K.',us:'',
+ nm:'Mid-career (5 to 9 years) averages about $99K total pay.',
+ mb:'No MBA-specific data found. Strategy and BizOps teams at larger firms often recruit MBAs, but I could not verify a pay premium.',
+ ce:'Analytics credentials (Tableau, PL-300) help you qualify, but I found no pay data tying them to this title.',posts:[],q:'Business Operations Manager'},
+opsfin:{bm:'FP&A Manager, Chicago',chi:'$94K to $138K (average $108K)',cn:'Payscale, 15 profiles, 10th to 90th percentile. Total pay $90K to $141K.',us:'',
+ nm:'The Mars posting required a bachelor\'s in accounting, finance or similar.',
+ mb:'The Mars posting did not mention an MBA or CPA. No MBA-specific pay data found.',
+ ce:'CMA and similar credentials are common in this field, but I found no pay figures for them.',
+ posts:[{t:'Strategic FP&A Manager',co:'Mars (M&M\'s)',loc:'Chicago, IL',r:'$101,120 to $139,040',rq:'Bachelor\'s in accounting or finance. Advanced Excel. SAP, Alteryx, SQL or Power BI desirable. Posted Jun 9, 2026 and has since closed. Use it as a range reference.',u:'https://www.career.com/job/mars/strategic-fp-a-manager/j202606090228065211177'}],q:'FP&A Manager'},
+acct:{bm:'Account Manager / Solutions Manager, logistics, Chicago',chi:'$55K to $100K plus incentives in the live postings',cn:'Entry account manager $55K to $65K. Manager of global solutions $75K to $95K listed ($70K to $100K base plus commission).',us:'',
+ nm:'Both postings accept experience in place of a degree. Variable pay is part of the package, so ask for the on-target total.',
+ mb:'Not required in either posting. No pay data found tying an MBA to account roles.',
+ ce:'No licenses or certifications required in either posting.',
+ posts:[{t:'Account Manager',co:'Redwood Logistics',loc:'Chicago, IL',r:'$55,000 to $65,000 plus monthly incentives',rq:'Entry level. No formal education requirement. 3PL, brokerage or customer service experience preferred.',u:'https://www.builtinchicago.org/job/account-manager/11527775'},
+  {t:'Manager, Global Solutions',co:'Estes Forwarding Worldwide',loc:'Chicago, IL',r:'$75,000 to $95,000 listed ($70,000 to $100,000 base plus commission)',rq:'Bachelor\'s or equivalent, 5 years of sales and 4 years of industry experience. No certifications required.',u:'https://www.jobtarget.com/jobs/jt-q8u48pw49o/manager-global-solutions-chicago-illinois'}],q:'Logistics Account Manager'},
+pm:{bm:'Program / Project Manager, Chicago',chi:'$62K to $151K (average $91K)',cn:'Payscale, 55 profiles, 10th to 90th percentile. Payscale labels this page data as old (2017), so treat it with caution.',us:'',
+ nm:'Mid-career averages about $91K total pay on that page.',
+ mb:'No MBA-specific data found.',
+ ce:'PMP is the standard credential. I did not find a pay figure for it in this research.',posts:[],q:'Program Manager logistics'},
+ci:{bm:'Continuous Improvement Manager, Chicago',chi:'$76K to $148K (average $103K)',cn:'Payscale, 31 profiles, updated Sep 2025. Total pay $78K to $158K.',us:'',
+ nm:'Mid-career averages about $108K total pay.',
+ mb:'The GATX posting asks for a bachelor\'s, not an MBA.',
+ ce:'The GATX posting requires a Lean Six Sigma Green Belt and prefers a Black Belt. For this role the certification is an entry requirement.',
+ posts:[{t:'Manager, Continuous Improvement',co:'GATX Rail North America',loc:'Chicago, IL',r:'$111,800 to $141,000 plus short-term incentive',rq:'Bachelor\'s in operations or industrial engineering, 5+ years in Lean leadership, Green Belt required, Black Belt preferred, up to 35% travel.',u:'https://careers-gatx.icims.com/jobs/4674/mgr-continuous-improvement/job'}],q:'Continuous Improvement Manager'},
+consult:{bm:'Supply chain consultant, Chicago',chi:'$62K to $159K (average $96K)',cn:'Payscale, only 10 profiles and last updated in 2023, so low confidence.',us:'',
+ nm:'EY candidate-reported ladder: undergraduate Staff/Associate about $82K base; Consultant (master\'s) about $120K.',
+ mb:'Strongest evidence of an MBA premium in this research: post-MBA hires enter at Senior Consultant, about $145K base (EY, candidate-reported) or $151K (Levels.fyi). Manager is about $170K to $199K and Senior Manager about $240K to $250K.',
+ ce:'No pay data for certifications in consulting. Credentials help with project work, not with the entry level.',posts:[],q:'Supply Chain Consultant'},
+tm:{bm:'Transportation Manager, Chicago (and Director)',chi:'Manager $88K to $135K (median $107K). Director $140K to $198K',cn:'Salary.com, Nov 2026, 10th to 90th percentile. Transportation Director in Chicago: $153K to $188K (median $180K). Logistics Director: $140K to $198K (median $168K).',us:'ASCM 2023 median: logistics manager $100K, supply chain director $145K.',
+ nm:'Payscale is lower: Transportation Manager average $82K (middle half $70K to $98K, 9 profiles) and Logistics Manager average $77K (2024 data). Sources disagree, so quote a range, not a number.',
+ mb:'The Estes warehousing posting needs a bachelor\'s or equivalent. I found no MBA pay data for transportation managers or directors.',
+ ce:'ASCM summary: CLTD holders had a median of about $114,500 vs about $85,000 for non-certified (2025, secondary summary).',
+ posts:[{t:'Manager, General Warehousing',co:'Estes Forwarding Worldwide',loc:'Chicago, IL',r:'$95,000 to $110,000',rq:'Bachelor\'s or equivalent, 5 to 7 years, manages external carriers and warehouse P&L.',u:'https://careers-efwnow.icims.com/jobs/6683/manager%2c-general-warehousing/job'}],q:'Transportation Manager'},
+cp:{bm:'Procurement / Transportation procurement manager, Chicago',chi:'$106K to $154K (median $130K)',cn:'Salary.com Procurement Manager, Chicago, Nov 2026. Payscale: average $114K, $71K to $136K (26 profiles).',us:'ASCM median: procurement manager $104K (2023), about $128K (2025 summary).',
+ nm:'The Flexport transportation procurement posting is lower than general procurement manager benchmarks: $74.5K to $93K base plus bonus and equity.',
+ mb:'Bachelor\'s plus 5 to 7 years in the Flexport posting. No MBA pay data found.',
+ ce:'CPSM and CLTD are common here. No pay figures found for CPSM.',
+ posts:[{t:'Trucking Procurement Manager',co:'Flexport',loc:'IL, TX, GA (Chicago, Dallas, Atlanta)',r:'$74,500 to $93,000 base plus bonus and equity',rq:'Bachelor\'s and 5 to 7+ years in trucking or freight, carrier-facing procurement. Posted Oct 16, 2026.',u:'https://talent.thecolorwave.org/companies/flexport/jobs/97189977-trucking-procurement-manager'}],q:'Transportation Procurement Manager'},
+am:{alias:'acct'},
+plan:{bm:'Demand / planning manager, Chicago area',chi:'$115K to $150K for a manager in the live posting. Entry planners are much lower',cn:'HARIBO, Rosemont IL. Salary.com supply chain planner median in Chicago is about $59K ($44K to $78K), which reflects entry-level planners.',us:'ASCM 2023 median: demand planner $78K.',
+ nm:'The big jump is from planner to manager, which needs years of forecasting experience.',
+ mb:'HARIBO asks for a bachelor\'s in business, finance, statistics or economics. No MBA required.',
+ ce:'CPIM is not mentioned in that posting. The ASCM summary shows CPIM and CSCP holders at about $100K median vs about $85K non-certified.',
+ posts:[{t:'Manager, Demand Planning',co:'HARIBO of America',loc:'Rosemont, IL',r:'$115,000 to $150,000',rq:'Bachelor\'s, 7+ years including 5+ in CPG demand planning and forecasting.',u:'https://www.haribo.com/en-us/career/job-application/1282-manager-demand-planning'}],q:'Demand Planning Manager'},
+ana:{bm:'Supply chain analyst, Chicago',chi:'$48K to $82K (average $66K)',cn:'Payscale, 10th to 90th percentile. Total pay $45K to $84K.',us:'ASCM 2023 median: supply chain analyst $78.4K.',
+ nm:'This is an entry and early-career band. Pay rises mostly by moving to senior analyst or manager.',
+ mb:'No MBA-specific data found.',
+ ce:'No pay figures found for Tableau or SQL credentials. They help you qualify.',posts:[],q:'Supply Chain Analyst'},
+fulf:{alias:'gm'},
+netw:{bm:'Closest proxy: Supply Chain Manager, Chicago',chi:'$66K to $128K (average $105K)',cn:'Payscale, 36 profiles, updated Apr 2026. Total pay $64K to $134K. No dedicated network-design benchmark found.',us:'ASCM 2023 median: supply chain manager $114,750.',
+ nm:'Strategy roles inside large companies usually pay at or above this band.',
+ mb:'No MBA-specific data found for network design. Consulting pay (see Supply Chain Consulting) is the clearest MBA signal.',
+ ce:'No pay data found.',posts:[],q:'Supply Chain Strategy Manager'},
+dsc:{bm:'Director to VP, supply chain',chi:'Director $140K to $198K. VP (Illinois) $223K to $340K',cn:'Salary.com Logistics Director, Chicago, Nov 2026. VP Supply Chain, Illinois: median $274K, 25th to 75th $247K to $308K, base only.',us:'ASCM median supply chain director: $145K (2023), about $160K (2025 summary).',
+ nm:'Director pay depends on company size. VP pay is base only, so bonus and equity come on top.',
+ mb:'No pay data found that separates MBA from non-MBA at director or VP level.',
+ ce:'No pay data found.',posts:[],q:'Director of Supply Chain'},
+proc:{bm:'Procurement leadership, Chicago',chi:'Manager $106K to $154K. Robert Half guide: $107.5K to $168K',cn:'Salary.com Procurement Manager, Chicago. Robert Half salary guide for Chicago procurement manager (projected 2027).',us:'ASCM median: purchasing manager $90K, procurement manager $104K (2023).',
+ nm:'I found no benchmark for Chief Procurement Officer pay. Treat that as unverified.',
+ mb:'Robert Half lists a bachelor\'s plus 5+ years as typical. No MBA pay data found.',
+ ce:'No pay data found for CPSM.',posts:[],q:'Director of Procurement'},
+scc:{alias:'consult'},
+coo:{bm:'COO, Chicago',chi:'Average base $218K (median $200K). Average total pay $322K',cn:'Built In, anonymous reports, range $105K to $480K. Sample size not stated and company size varies hugely, so low confidence.',us:'',
+ nm:'Pay depends heavily on company size and equity.',
+ mb:'No MBA-specific pay data found.',
+ ce:'None.',posts:[],q:'Chief Operating Officer logistics'},
+tech:{bm:'Closest proxy: solutions and account roles, Chicago',chi:'$70K to $100K base plus commission (Estes solutions posting)',cn:'No benchmark found for logistics product or customer success roles. Use live postings in this field.',us:'',
+ nm:'Tech-company pay often includes equity, which these figures do not show.',
+ mb:'No MBA-specific data found.',
+ ce:'No pay data found.',posts:[],q:'Customer Success Manager logistics software'}
+};
+['am','fulf','scc'].forEach(function(k){var a=PAY[PAY[k].alias];var o={};for(var x in a)o[x]=a[x];PAY[k]=o;});
+CALCS.push({id:'c9',title:'MBA break-even',desc:'Enter your own numbers to see how long an MBA takes to pay back. Defaults are only an example.',
+in:[['cost','Total tuition and fees',70000,'usd'],['lost','Income given up (0 if part-time)',0,'usd'],['aid','Employer tuition support',10000,'usd'],['lift','Expected pay lift per year',15000,'usd']],
+f:function(v){var net=v.cost+v.lost-v.aid;return [['Net cost to you',net,'usd'],['Years to break even (before tax)',v.lift>0?net/v.lift:0,'n'],['Lift needed to break even in 5 years',net/5,'usd']];},
+x:'Net cost: =B1+B2-B3\nBreak-even years: =net/B4\nLift for 5 years: =net/5'});
+
 (function(){
-var VERSION='3.1';
+var VERSION='3.2';
 var KEY='devhub3';
 var LESSONS=L0.concat(L1).sort(function(a,b){return a.day-b.day;});
 var GLOSS=GLOSSARY0.concat(GLOSSARY1).sort(function(a,b){return a.term.localeCompare(b.term);});
@@ -1538,7 +1637,7 @@ function cPaths(){
     out+='<div class="card"><div class="row sp"><div><span class="tag" style="background:#1B4F72">'+esc(p.tag)+'</span> <span class="tag" style="background:'+(p.mba==='none'?'#117A65':(p.mba==='helps'?'#B9770E':'#A93226'))+'">'+(p.mba==='none'?'MBA optional':(p.mba==='helps'?'MBA helps':'MBA typical'))+'</span>'+(tg?' <span class="tag" style="background:#1E8449">Your target</span>':'')+'<h2 style="margin-top:6px">'+esc(p.title)+'</h2></div><div style="text-align:right"><div class="fit">'+f+'%</div><div class="mute">match</div></div></div><div>'+esc(p.summary)+'</div>';
     out+='<div class="row" style="margin-top:8px"><button class="btn ghost sm" onclick="DH.openPath(\''+p.id+'\')">'+(open?'Hide details':'Details')+'</button>'+(tg?'':'<button class="btn sm" onclick="DH.target(\''+p.id+'\')">Set as target</button>')+'</div>';
     if(open){
-      out+='<h3>How realistic</h3><div>'+esc(p.real)+'</div><h3>Timeline (directional)</h3><div>'+esc(p.time)+'</div><h3>What you bring</h3><div>'+esc(p.bring)+'</div><h3>First moves</h3><ul class="t">'+p.moves.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul><h3>Typical titles</h3><div>'+esc(p.titles.join(' > '))+'</div><h3>Helpful credentials</h3><div>'+esc(p.certs.join('; '))+'</div>'+(p.mbaNote?'<h3>Without vs with an MBA</h3><div>'+esc(p.mbaNote)+'</div>':'')+'<h3>Watch out for</h3><div>'+esc(p.risk)+'</div><h3>Skill gaps</h3>';
+      out+=payBlock(p.id)+'<h3>How realistic</h3><div>'+esc(p.real)+'</div><h3>Timeline (directional)</h3><div>'+esc(p.time)+'</div><h3>What you bring</h3><div>'+esc(p.bring)+'</div><h3>First moves</h3><ul class="t">'+p.moves.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul><h3>Typical titles</h3><div>'+esc(p.titles.join(' > '))+'</div><h3>Helpful credentials</h3><div>'+esc(p.certs.join('; '))+'</div>'+(p.mbaNote?'<h3>Without vs with an MBA</h3><div>'+esc(p.mbaNote)+'</div>':'')+'<h3>Watch out for</h3><div>'+esc(p.risk)+'</div><h3>Skill gaps</h3>';
       gaps(p.fit).filter(function(g){return g.req>0;}).forEach(function(g){out+='<div style="margin:6px 0"><div class="row sp"><span>'+esc(g.t.short)+'</span><span class="mute">you '+g.eff.toFixed(1)+' / need '+g.req+'</span></div>'+bar(g.req?Math.min(100,g.eff/g.req*100):100,g.gap>0?'var(--warn)':'var(--ok)')+'</div>';});
     }
     out+='</div>';
@@ -1577,6 +1676,7 @@ function cRoad(){
 function cMBA(){
   var out='<div class="card"><h2>Is the MBA right for you?</h2><div>'+esc(MBA_PLAN.verdict)+'</div><h3>Five-question test</h3><ul class="t">'+MBA_PLAN.test.map(function(q){return '<li>'+esc(q)+'</li>';}).join('')+'</ul></div>';
   out+='<div class="card"><h2>Suggested sequence</h2>'+SC_SEQ.map(function(x){return '<div class="step"><div class="num">&#9654;</div><div><div class="mute">'+esc(x.when)+'</div><b>'+esc(x.t)+'</b><div class="mute">'+esc(x.d)+'</div></div></div>';}).join('')+'</div>';
+  out+=payGen();
   var nc=Object.keys(S.certs).filter(function(k){return S.certs[k]==='done';}).length;
   out+='<div class="card"><h2>Certification ladder</h2><div class="mute">'+nc+' of '+CERTS.length+' earned. Tap a status to track each one. Check the awarding body for current requirements, fees and exam format.</div></div>';
   CERTS.forEach(function(c){
@@ -1591,6 +1691,25 @@ function cMBA(){
   return out;
 }
 
+function lnk(u,t){return '<a href="'+esc(u)+'" target="_blank" rel="noopener" style="color:var(--pri)">'+esc(t)+'</a>';}
+function payBlock(id){
+  var d=PAY[id];if(!d)return '';
+  var o='<h3>Pay (base, per year)</h3><div class="career"><div class="mute">'+esc(d.bm)+'</div><div class="fit" style="font-size:19px;margin:4px 0">'+esc(d.chi)+'</div><div class="mute">'+esc(d.cn)+'</div>'+(d.us?'<div style="margin-top:6px" class="mute">US reference: '+esc(d.us)+'</div>':'')+'</div>';
+  o+='<div><b>Without an MBA or certification.</b> '+esc(d.nm)+'</div><div style="margin-top:6px"><b>With an MBA.</b> '+esc(d.mb)+'</div><div style="margin-top:6px"><b>With certifications.</b> '+esc(d.ce)+'</div>';
+  if(d.posts&&d.posts.length){o+='<h3>Live postings I checked</h3>';d.posts.forEach(function(x){o+='<div class="note"><b>'+esc(x.t)+'</b> at '+esc(x.co)+'<br>'+esc(x.loc)+' &middot; <b>'+esc(x.r)+'</b><br>'+esc(x.rq)+'<br>'+lnk(x.u,'Open posting')+'</div>';});}
+  else o+='<div class="note">I did not verify a live posting for this role. Use the searches below.</div>';
+  var q=encodeURIComponent(d.q);
+  o+='<div class="row" style="margin:8px 0;flex-wrap:wrap"><a class="btn ghost sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.indeed.com/jobs?q='+q+'&l=Chicago%2C+IL">Indeed: Chicago</a><a class="btn ghost sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.indeed.com/jobs?q='+q+'&l=United+States">Indeed: US</a><a class="btn ghost sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords='+q+'&location=Chicago%2C%20Illinois">LinkedIn: Chicago</a></div><div class="mute">'+esc(PAY_AS_OF)+' Illinois law now requires pay ranges in many job postings, so Chicago postings are a good check on these figures.</div>';
+  return o;
+}
+function payGen(){
+  var o='<div class="card"><h2>What the pay data says about MBAs and certifications</h2><div class="mute">'+esc(PAY_AS_OF)+'</div><h3>MBA</h3>';
+  PAY_GEN.mba.forEach(function(x){o+='<div style="margin:8px 0">'+esc(x.t)+'<div class="mute">'+lnk(x.u,x.s)+'</div></div>';});
+  o+='<h3>Certifications</h3>';
+  PAY_GEN.cert.forEach(function(x){o+='<div style="margin:8px 0">'+esc(x.t)+'<div class="mute">'+lnk(x.u,x.s)+'</div></div>';});
+  o+='<div class="note">'+esc(PAY_GEN.caveat)+'</div><div class="note"><b>What stands out:</b> every manager-level posting I could open (GATX, HARIBO, Mars, Estes, Flexport) asked for a bachelor\'s and experience, not an MBA. The clearest MBA pay jump in this research is consulting. For operations and supply chain manager roles, I found no data that shows an MBA premium, so test the MBA with the break-even calculator in More, then Toolkit.</div></div>';
+  return o;
+}
 /* More */
 function vMore(){
   var sub=U.sub.more,out='<div class="sticky-sub">';
