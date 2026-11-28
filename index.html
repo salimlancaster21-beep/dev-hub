@@ -85,8 +85,8 @@ label.l{font-size:12px;color:var(--mute);display:block;margin:8px 0 3px}
 .toast.on{opacity:1}
 .back{background:none;border:0;color:var(--pri);font-size:15px;font-weight:600;padding:2px 0 10px;cursor:pointer}
 ul.t{margin:6px 0;padding-left:20px}ul.t li{margin:3px 0}
-.sticky-sub{display:flex;gap:6px;margin-bottom:10px}
-.sticky-sub button{flex:1;padding:8px 2px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600}
+.sticky-sub{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sticky-sub button{flex:1 0 auto;padding:8px 7px;font-size:12px;white-space:nowrap;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600}
 .sticky-sub button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
 .fit{font-size:22px;font-weight:800;color:var(--pri)}
 </style>
@@ -1367,8 +1367,65 @@ in:[['cost','Total tuition and fees',70000,'usd'],['lost','Income given up (0 if
 f:function(v){var net=v.cost+v.lost-v.aid;return [['Net cost to you',net,'usd'],['Years to break even (before tax)',v.lift>0?net/v.lift:0,'n'],['Lift needed to break even in 5 years',net/5,'usd']];},
 x:'Net cost: =B1+B2-B3\nBreak-even years: =net/B4\nLift for 5 years: =net/5'});
 
+var OPS_LADDER=[
+{t:'Shift lead / team lead',pk:'o_lead',scope:'One shift or site crew',own:'Daily execution, coverage, first-line coaching',kpi:'On-time delivery, accuracy, attendance on the shift',time:'Often 1 to 3 years before supervisor. Directional.',adv:['Run a shift with no escalations for a quarter','Cover scheduling and timekeeping accurately','Coach a peer and show it worked']},
+{t:'Operations supervisor',pk:'o_sup',scope:'A site or small team',own:'Scheduling, timekeeping, standards, escalations',kpi:'Labor hours vs plan, service level, safety',time:'Often 2 to 4 years before manager. Directional.',adv:['Own hours vs plan for your site','Fix one recurring problem with data','Train a lead to cover for you']},
+{t:'Operations manager',pk:'o_mgr',scope:'One property or facility, often with a P&L line',own:'Staffing plan, budget vs actual, client relationship',kpi:'Labor % of revenue, overtime %, on-time rate, turnover',time:'Often 2 to 5 years before regional or senior manager. Directional.',adv:['Explain every variance line on your site','Hit service targets and cost targets together','Handle the client relationship without escalating']},
+{t:'Regional operations manager (where you are)',pk:'o_reg',you:true,scope:'A region with several sites and part-time hourly teams',own:'Region P&L inputs, team leads, contract performance, staffing approvals',kpi:'Margin by property, packages per labor hour, no-show rate, client scores',time:'Often 2 to 4 years before senior manager or director. Directional.',adv:['Own a monthly region P&L review with finance','Develop a team lead who can run the day without you','Deliver one measured improvement with dollars attached','Document decision rights and a successor plan']},
+{t:'Senior manager / multi-region lead',pk:'o_sr',scope:'Several regions or a function across the business',own:'Standards across regions, improvement programs, planning with finance',kpi:'Cross-region margin, forecast accuracy, initiative results',time:'Often 2 to 4 years before director. Directional.',adv:['Lead a cross-region initiative with a business case','Build the annual budget input for your area','Show a bench of leaders who can step up']},
+{t:'Director of operations',pk:'o_dir',scope:'Multiple regions or a business line',own:'Annual budget and forecast, leaders of leaders, cross-region standards',kpi:'Region margin, forecast accuracy, leader bench, retention',time:'Often 3 to 6 years before VP. Directional.',adv:['Defend a budget and hit it','Reshape the operating model, not just run it','Be the executive team trusted voice on operations']},
+{t:'VP of operations',pk:'o_vp',scope:'Whole operation',own:'Strategy, capacity and investment decisions, operating model',kpi:'Company margin, growth capacity, service at scale',time:'Varies a lot by company size.',adv:['Show multi-year planning and investment cases','Build and develop the director layer','Work closely with finance, sales and the CEO']},
+{t:'COO',pk:'o_coo',scope:'Company-wide operations and often more',own:'Operating plan, organization, results',kpi:'Company margin and growth',time:'Few roles. Often comes from VP operations or a general management path.',adv:['Commercial and finance range as well as operations','Board-ready reporting','A track record of scaling']}];
+PAY.o_lead={bm:'Shift lead / team lead',chi:'No reliable benchmark pulled',cn:'I did not find a clean Chicago benchmark for this title. Team lead pay depends heavily on the employer.',us:'',nm:'Hourly or low salaried band, depends on employer.',mb:'An MBA is not relevant at this level.',ce:'No pay data found.',posts:[],q:'Team Lead logistics'};
+PAY.o_sup={bm:'Operations supervisor, Chicago',chi:'$52K to $96K (average $69K)',cn:'Payscale, 83 profiles, updated Sep 28, 2026. Total pay $46K to $100K. Early-career (1 to 4 years) averages about $61K total pay.',us:'',nm:'Most supervisors do not have an MBA. Experience and results drive the next step.',mb:'No pay data found for MBA at supervisor level. It is rarely needed to move to manager.',ce:'No pay data found for certifications at this level.',posts:[],q:'Operations Supervisor'};
+PAY.o_mgr={bm:'Operations manager, Chicago',chi:'Average $95K (range $55K to $217K); total $109K',cn:'Built In, anonymous reports, sample size not stated. Very wide range because it covers many industries.',us:'',nm:'Most operations manager postings I opened required a bachelor\'s or equivalent and experience.',mb:'No MBA pay split found. The CloudKitchens regional posting mentions no degree at all.',ce:'No pay data found. Lean or PMP show as preferred in some larger-company postings.',
+ posts:[{t:'Operations Manager (Regional)',co:'CloudKitchens',loc:'Chicago, IL',r:'Base starts at $90,000 (no upper bound listed)',rq:'No degree stated. 3 to 5 years in operations, logistics, facilities or hospitality ideal. Multi-site experience preferred.',u:'https://job-boards.greenhouse.io/css/jobs/8421516002'}],q:'Operations Manager'};
+PAY.o_reg={bm:'Regional operations manager, Chicago',chi:'$90K to $170K in the postings I found',cn:'Postings only, no clean benchmark. ZipRecruiter listing pages show Chicago regional operations manager ranges of about $69K to $190K, which is very wide. Treat that as a market spread, not a norm.',us:'',nm:'Postings were from restaurants, food service and facilities employers, not package liaison services, so pay will differ by industry.',mb:'No posting in this group asked for an MBA. One preferred a bachelor\'s, one stated no degree.',ce:'No certification requirements in these postings.',
+ posts:[{t:'Regional Operations Manager',co:'Executive Leadership Solutions (client)',loc:'Chicago, IL',r:'$110,000 base plus annual incentive and car allowance',rq:'Bachelor\'s preferred, not required. 2+ years of multi-unit operations management. Posted Apr 16, 2026 and has since closed. Use as a range reference.',u:'https://www.career.com/job/executive-leadership-solutions/regional-operations-manager/j202602202349291860480'},
+  {t:'Regional Operations Manager (Chicago)',co:'Regal',loc:'Chicago, IL',r:'$150,000 to $170,000 (as shown on Built In Chicago)',rq:'I saw this on the Built In Chicago listing page and did not open the full posting, so confirm requirements there.',u:'https://www.builtinchicago.org/jobs/operations/operations-management'},
+  {t:'Operations Manager (Regional)',co:'CloudKitchens',loc:'Chicago, IL',r:'Base starts at $90,000',rq:'3 to 5 years in operations or logistics ideal. No degree stated.',u:'https://job-boards.greenhouse.io/css/jobs/8421516002'}],q:'Regional Operations Manager'};
+PAY.o_sr={bm:'Senior manager, operations',chi:'$110K to $204K across postings; Capital One Chicago $140.6K to $160.4K',cn:'Capital One Chicago base range plus other senior and strategy-operations postings listed on Built In Chicago. Corporate employers pay more than service operators.',us:'Walmart last-mile senior manager range: $90K to $180K.',nm:'Capital One required 5+ years of people management and 3+ years of operations process or program management. Education listed: high school diploma or equivalent.',mb:'Capital One did not mention an MBA. Walmart preferred a master\'s (Operations Management listed) for its senior manager roles and did not mention an MBA.',ce:'Preferred, not required: PMP, Lean, Agile or Six Sigma at Capital One. PMP preferred at Walmart.',
+ posts:[{t:'Senior Manager, Operations Servicing Strategy (Hybrid)',co:'Capital One',loc:'Chicago, IL (and 3 other locations)',r:'$140,600 to $160,400 in Chicago',rq:'5+ years people management, 3+ years strategic planning, 3+ years operations process or project management. Education: high school or equivalent. The page showed this job as removed Dec 2, 2025, so use it as a range reference.',u:'https://builtin.com/job/senior-manager-operations-servicing-strategy-hybrid/7630269'},
+  {t:'Senior Manager, Operations: Last Mile Delivery, Strategy and Ops Support',co:'Walmart',loc:'Bentonville, AR',r:'$90,000 to $180,000 plus bonus and possible stock',rq:'Bachelor\'s required. Master\'s (Operations Management) preferred. 3 to 5 years in operations. PMP preferred. No longer accepting applications.',u:'https://talent.careersnwa.com/companies/walmart/jobs/51993756-senior-manager-operations-last-mile-delivery-strategy-ops-support'},
+  {t:'Business Operations Senior Manager',co:'Northrop Grumman',loc:'Chicago area',r:'$158,000 to $237,000 (as shown on Built In Chicago)',rq:'Seen on the listing page only. Confirm details before relying on it.',u:'https://www.builtinchicago.org/jobs/operations/operations-management'}],q:'Senior Manager Operations'};
+PAY.o_dir={bm:'Director of operations, Chicago',chi:'$70K to $220K. Built In average $137K (median $140K); Payscale average $121K',cn:'Built In total pay averages about $168K. Payscale 297 profiles: $70K to $186K, total pay $68K to $202K. Scope drives the spread.',us:'',nm:'The Compass regional director posting listed no degree requirement and asked for 10+ years of food service management, including 5+ years in multi-client contract services.',mb:'The clearest MBA signal is at the large-company director level: Walmart preferred a master\'s (MBA listed) for its senior director role at $130K to $260K, and preferred PMP. It was preferred, not required.',ce:'PMP was preferred at Walmart. No certification pay figure found.',
+ posts:[{t:'Regional Director of Operations',co:'Restaurant Associates (Compass Group USA)',loc:'Chicago-based',r:'$140,000 to $175,000 plus 30% bonus eligibility',rq:'No specific degree. 10+ years progressive management, 5+ years in multi-client contract services. Ongoing.',u:'https://careers.compass-usa.com/regional-director-of-operations/job/F79E53D5741DDD80E70F4029C8705D9E'},
+  {t:'Senior Director, Operations: Last Mile Delivery',co:'Walmart',loc:'Bentonville, AR',r:'$130,000 to $260,000 plus bonus and equity',rq:'Bachelor\'s required. Master\'s (MBA listed) preferred. 6 years operations with a bachelor\'s or 8 without, 4 years supervisory. PMP preferred. No longer accepting applications.',u:'https://talent.careersnwa.com/companies/walmart/jobs/51103947-senior-director-operations-shop-experience-last-mile-delivery'}],q:'Director of Operations'};
+PAY.o_vp={bm:'VP of operations',chi:'$150K to $275K (average $206K, median $200K)',cn:'Built In, Chicago, anonymous reports, sample size not stated. Average additional cash $75K, total about $281K.',us:'US average base $196K (median $185K), total about $253K (Built In). Range $75K to $500K.',nm:'Pay at this level depends on company size and equity, which these figures do not show.',mb:'No pay data found that separates MBA from non-MBA VPs. Large employers more often list an MBA as preferred at senior director and above.',ce:'No pay data found.',posts:[],q:'Vice President of Operations'};
+PAY.o_coo={bm:'COO, Chicago',chi:'Average base $218K (median $200K); total $322K',cn:'Built In, anonymous reports. Range $105K to $480K. Company size varies hugely.',us:'',nm:'Many COOs at small and mid-size firms come up through operations without an MBA.',mb:'No pay data found that separates MBA from non-MBA COOs.',ce:'No pay data found.',posts:[],q:'Chief Operating Officer'};
+var OPS_COMP=[
+{id:'o1',n:'Capacity and scheduling',d:'Match labor hours to volume by window, protect breaks, and leave slack for no-shows.',days:[2,13,17]},
+{id:'o2',n:'Labor cost control',d:'Know loaded rate, overtime premium and hours per property, and act before the month closes.',days:[10,11,16]},
+{id:'o3',n:'Service quality and KPIs',d:'Pick the few measures that predict results, track them weekly, and explain variances.',days:[4,12,20]},
+{id:'o4',n:'Process improvement',d:'Find the constraint, run a Pareto, fix the top cause, and measure the result.',days:[14,24]},
+{id:'o5',n:'Safety and compliance',d:'Keep SOPs, audits and incident handling tight. No lesson here yet, so build it through client SOP reviews and an OSHA safety course if your sites need one.',days:[]},
+{id:'o6',n:'Client and stakeholder management',d:'Run reviews, protect margin at renewal, and bring a number and a recommendation.',days:[15,22,23]},
+{id:'o7',n:'People development',d:'Coach team leads, delegate decisions with limits, and build a bench that can run without you.',days:[3,9,18]},
+{id:'o8',n:'Financial ownership',d:'Read the P&L, understand fixed vs variable cost, and build the budget and the improvement plan.',days:[1,7,8,21,25]}];
+var OPS_KPIS=[
+{n:'Packages per labor hour',f:'Packages delivered / Labor hours',x:'=B1/B2',w:'Core productivity measure. Compare by property and window.'},
+{n:'On-time delivery rate',f:'Deliveries inside the window / Total deliveries',x:'=COUNTIFS(C:C,"On time")/COUNTA(C2:C500)',w:'The service promise. Track by window, not only by day.'},
+{n:'Labor cost % of revenue',f:'Loaded labor cost / Revenue',x:'=B1/B2',w:'Fast read on margin health.'},
+{n:'Overtime %',f:'Overtime hours / Total hours',x:'=B1/B2',w:'Early warning for scheduling gaps and no-shows.'},
+{n:'No-show rate',f:'No-shows / Scheduled shifts',x:'=B1/B2',w:'Drives overtime and missed windows.'},
+{n:'Shift fill rate',f:'Shifts filled / Shifts needed',x:'=B1/B2',w:'Shows whether your bench is deep enough.'},
+{n:'Turnover rate',f:'Separations in period / Average headcount',x:'=B1/B2',w:'Annualize it: monthly rate x 12. Turnover cost is in the Toolkit.'},
+{n:'Cost per package',f:'Total direct cost / Packages',x:'=B1/B2',w:'Useful for pricing and for comparing properties.'},
+{n:'Delivery accuracy',f:'Correct deliveries / Total deliveries',x:'=B1/B2',w:'Verify-unit and photo steps feed this number.'},
+{n:'Utilization',f:'Productive hours / Paid hours',x:'=B1/B2',w:'Above about 85% at peak leaves no buffer.'}];
+var OPS_PLAY=[
+{id:'p1',w:'Weeks 1-2',t:'Set your weekly ops scorecard',d:'Pick 5 KPIs from the list, build one Excel or Tableau view, review it every Monday.'},
+{id:'p2',w:'Weeks 1-2',t:'Write each property margin on one page',d:'Use the Property margin calculator. Rank properties best to worst.'},
+{id:'p3',w:'Weeks 3-4',t:'Run a Pareto on missed windows and overtime',d:'Find the top two causes. Choose one action each.'},
+{id:'p4',w:'Weeks 3-4',t:'Publish decision rights for your team leads',d:'Five decisions, limits, and a weekly review.'},
+{id:'p5',w:'Month 2',t:'Build the driver-based budget for your region',d:'Hours, rate, burden, supplies as inputs. Share it with finance.'},
+{id:'p6',w:'Month 2',t:'Hold monthly 1:1s with each lead using the same agenda',d:'Results, risks, coaching, development.'},
+{id:'p7',w:'Month 3',t:'Present a region review: headline, variance, plan, ask',d:'One page. Bring a number and a decision you need.'},
+{id:'p8',w:'Month 3',t:'Name your successor for each site',d:'Write what each person needs to be ready and when.'}];
+var OPS_ROUTINE=['Monday: review last week scorecard and this week schedule vs forecast','Tuesday: property call with the weakest margin or service result','Wednesday: team lead check-ins, coach one person on one behavior','Thursday: variance and cost review, adjust next week hours','Friday: confirm coverage for the weekend, log wins, plan Monday'];
+
 (function(){
-var VERSION='3.2';
+var VERSION='3.4';
 var KEY='devhub3';
 var LESSONS=L0.concat(L1).sort(function(a,b){return a.day-b.day;});
 var GLOSS=GLOSSARY0.concat(GLOSSARY1).sort(function(a,b){return a.term.localeCompare(b.term);});
@@ -1621,11 +1678,12 @@ function pWins(){
 /* Career */
 function vCareer(){
   var sub=U.sub.career,out='<div class="sticky-sub">';
-  [['paths','Paths'],['ladder','Ladder'],['road','Roadmap'],['mba','MBA & Certs']].forEach(function(s){out+='<button class="'+(sub===s[0]?'on':'')+'" onclick="DH.sub(\'career\',\''+s[0]+'\')">'+s[1]+'</button>';});
+  [['paths','Paths'],['ladder','Ladder'],['road','Roadmap'],['mba','MBA & Certs'],['opsm','Ops']].forEach(function(s){out+='<button class="'+(sub===s[0]?'on':'')+'" onclick="DH.sub(\'career\',\''+s[0]+'\')">'+s[1]+'</button>';});
   out+='</div>';
   if(sub==='paths')return out+cPaths();
   if(sub==='ladder')return out+cLadder();
   if(sub==='mba')return out+cMBA();
+  if(sub==='opsm')return out+cOps();
   return out+cRoad();
 }
 function cPaths(){
@@ -1708,6 +1766,34 @@ function payGen(){
   o+='<h3>Certifications</h3>';
   PAY_GEN.cert.forEach(function(x){o+='<div style="margin:8px 0">'+esc(x.t)+'<div class="mute">'+lnk(x.u,x.s)+'</div></div>';});
   o+='<div class="note">'+esc(PAY_GEN.caveat)+'</div><div class="note"><b>What stands out:</b> every manager-level posting I could open (GATX, HARIBO, Mars, Estes, Flexport) asked for a bachelor\'s and experience, not an MBA. The clearest MBA pay jump in this research is consulting. For operations and supply chain manager roles, I found no data that shows an MBA premium, so test the MBA with the break-even calculator in More, then Toolkit.</div></div>';
+  return o;
+}
+function cOps(){
+  if(!S.opsc)S.opsc={};if(!S.opsp)S.opsp={};
+  var o='<div class="card"><h2>Operations management career</h2><div class="mute">The core ladder for operators: what each level owns, what it is measured on, and where your pay data sits. Titles vary by company, so use it as a map.</div></div>';
+  o+='<div class="card"><h2>The ladder</h2>';
+  OPS_LADDER.forEach(function(r,ri){
+    o+='<div class="step" style="display:block"><div class="row"><div class="num'+(r.you?' d':'')+'">'+(r.you?'&#9733;':(ri+1))+'</div><div><b>'+esc(r.t)+'</b>'+(r.you?' <span class="tag" style="background:#1E8449">You are here</span>':'')+'<div class="mute">Scope: '+esc(r.scope)+'</div></div></div><div style="margin-top:6px">Owns: '+esc(r.own)+'</div><div class="mute">Measured on: '+esc(r.kpi)+'</div><div class="mute">'+esc(r.time)+'</div>'+det('opsr'+ri,'How to advance, pay, MBA effect and postings','<b>To move up</b><ul class="t">'+r.adv.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+payBlock(r.pk))+'</div>';
+  });
+  o+='<div class="mute">Pay and postings come from the Nov 27, 2026 research. Where I found no benchmark, the section says so. Time in role is directional, not a promise.</div></div>';
+  var tot=0,n=0;OPS_COMP.forEach(function(c){if(S.opsc[c.id]){tot+=S.opsc[c.id];n++;}});
+  o+='<div class="card"><div class="row sp"><h2 style="margin:0">Competency scorecard</h2><span class="mute">'+(n?'avg '+(tot/n).toFixed(1):'not rated')+'</span></div><div class="mute">Rate yourself 1 to 5 now and again each quarter. Tap a lesson to work on a gap.</div>';
+  OPS_COMP.forEach(function(c){
+    var v=S.opsc[c.id]||0;
+    o+='<div style="margin-top:14px"><b>'+esc(c.n)+'</b><div class="mute">'+esc(c.d)+'</div><div class="rate" style="margin-top:6px">';
+    for(var i=1;i<=5;i++)o+='<button class="'+(v===i?'on':'')+'" onclick="DH.opsRate(\''+c.id+'\','+i+')">'+i+'</button>';
+    o+='</div>';
+    if(c.days.length)o+='<div class="row" style="margin-top:6px;flex-wrap:wrap">'+c.days.map(function(d){var l=byDay(d);return l?'<button class="btn ghost sm" onclick="DH.open('+d+')">Day '+d+(S.done[d]?' &#10003;':'')+'</button>':'';}).join('')+'</div>';
+    o+='</div>';
+  });
+  o+='</div>';
+  o+='<div class="card"><h2>KPIs every ops manager should know</h2>'+OPS_KPIS.map(function(k){return '<div style="margin:10px 0"><b>'+esc(k.n)+'</b><div class="mute">'+esc(k.w)+'</div><pre class="f" onclick="DH.cp(this)">'+esc(k.f+'\nExcel: '+k.x)+'</pre></div>';}).join('')+'<div class="mute">Tap a formula to copy it. Replace B1 and B2 with your own cells.</div></div>';
+  var pn=Object.keys(S.opsp).length;
+  o+='<div class="card"><div class="row sp"><h2 style="margin:0">90-day operator-to-director playbook</h2><span class="mute">'+pn+'/'+OPS_PLAY.length+'</span></div>'+bar(pn/OPS_PLAY.length*100);
+  OPS_PLAY.forEach(function(x){var d=S.opsp[x.id];o+='<div class="step" onclick="DH.opsPlay(\''+x.id+'\')"><div class="ck'+(d?' on':'')+'">'+(d?'&#10003;':'')+'</div><div><div class="mute">'+esc(x.w)+'</div><b>'+esc(x.t)+'</b><div class="mute">'+esc(x.d)+'</div></div></div>';});
+  o+='</div><div class="card"><h2>Weekly operating rhythm</h2><ul class="t">'+OPS_ROUTINE.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul></div>';
+  var cs=['lss','cltd','pmp','cscp'].map(function(id){return CERTS.filter(function(c){return c.id===id;})[0];}).filter(Boolean);
+  o+='<div class="card"><h2>Credentials that fit ops management</h2>'+cs.map(function(c){return '<div style="margin:8px 0"><b>'+esc(c.n)+'</b><div class="mute">'+esc(c.by)+' &middot; '+esc(c.time)+'</div><div>'+esc(c.why)+'</div></div>';}).join('')+'<div class="mute">Track status in the MBA &amp; Certs tab. If your sites need it, ask your company about an OSHA safety course.</div></div>';
   return o;
 }
 /* More */
@@ -1806,6 +1892,8 @@ var DH=window.DH={
   win:function(id){var e=document.getElementById(id),t=e&&e.value.trim();if(!t){toast('Write a short win first');return;}S.wins.push({d:today(),t:t});mark();save();toast('Win logged +20 XP');render(true);},
   delwin:function(i){S.wins.splice(i,1);save();render(true);},
   rate:function(t,v){S.skills[t]=v;save();render(true);},
+  opsRate:function(id,v){if(!S.opsc)S.opsc={};S.opsc[id]=v;save();render(true);},
+  opsPlay:function(id){if(!S.opsp)S.opsp={};if(S.opsp[id])delete S.opsp[id];else{S.opsp[id]=today();mark();}save();render(true);},
   pf:function(v){U.pf=v;render(true);},
   cert:function(id,v){if(v==='none')delete S.certs[id];else S.certs[id]=v;if(v==='done'){mark();toast('Certification earned');}save();render(true);},
   mbaStep:function(id){if(S.mbaSteps[id])delete S.mbaSteps[id];else{S.mbaSteps[id]=today();mark();}save();render(true);},
