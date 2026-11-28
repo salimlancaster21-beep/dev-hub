@@ -1,509 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dev Hub</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#1B4F72">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dev Hub">
-<meta name="theme-color" content="#1B4F72">
-<title>Regional Leader Dev Hub</title>
-<link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 <style>
-:root {
-  --navy: #1B4F72;
-  --navy-mid: #2E86C1;
-  --navy-light: #D6EAF8;
-  --green: #3B6D11;
-  --green-light: #EAF3DE;
-  --amber: #854F0B;
-  --amber-light: #FAEEDA;
-  --purple: #534AB7;
-  --purple-light: #EEEDFE;
-  --coral: #993C1D;
-  --coral-light: #FAECE7;
-  --teal: #0F6E56;
-  --teal-light: #E1F5EE;
-  --pink: #993556;
-  --pink-light: #FBEAF0;
-  --gray: #5F5E5A;
-  --gray-light: #F1EFE8;
-  --bg: #f8f9fb;
-  --surface: #ffffff;
-  --text: #1a1a1a;
-  --text2: #666;
-  --text3: #999;
-  --border: rgba(0,0,0,0.1);
-  --border2: rgba(0,0,0,0.06);
-  --radius: 12px;
-  --radius-sm: 8px;
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --safe-top: env(safe-area-inset-top, 0px);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111318;
-    --surface: #1e2026;
-    --text: #f0f0f0;
-    --text2: #aaa;
-    --text3: #666;
-    --border: rgba(255,255,255,0.1);
-    --border2: rgba(255,255,255,0.06);
-    --navy-light: #0d2a3e;
-    --green-light: #1a3008;
-    --amber-light: #2e1a02;
-    --purple-light: #1e1a44;
-    --coral-light: #2e1108;
-    --teal-light: #052e24;
-    --pink-light: #2e1020;
-    --gray-light: #1e1d1a;
-  }
-}
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html, body { height: 100%; overflow: hidden; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-/* Layout */
-#app { display: flex; flex-direction: column; height: 100%; height: 100dvh; }
-#topbar {
-  background: var(--navy);
-  color: #fff;
-  padding: calc(var(--safe-top) + 12px) 16px 12px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-#topbar .title { font-size: 17px; font-weight: 600; letter-spacing: -0.3px; }
-#topbar .subtitle { font-size: 12px; opacity: 0.7; margin-top: 1px; }
-#topbar .streak-badge {
-  background: rgba(255,255,255,0.2);
-  border-radius: 20px;
-  padding: 4px 10px;
-  font-size: 12px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
-}
-
-#content {
-  flex: 1;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-  padding-bottom: calc(var(--safe-bottom) + 72px);
-}
-
-#navbar {
-  position: fixed;
-  bottom: 0;
-  left: 0; right: 0;
-  background: var(--surface);
-  border-top: 0.5px solid var(--border);
-  display: flex;
-  padding-bottom: var(--safe-bottom);
-  z-index: 100;
-}
-.nav-item {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 10px 4px 8px;
-  cursor: pointer;
-  border: none;
-  background: transparent;
-  color: var(--text3);
-  font-size: 10px;
-  gap: 3px;
-  transition: color .15s;
-}
-.nav-item i { font-size: 22px; }
-.nav-item.active { color: var(--navy); }
-@media (prefers-color-scheme: dark) { .nav-item.active { color: var(--navy-mid); } }
-
-/* Views */
-.view { display: none; padding: 16px; }
-.view.active { display: block; }
-
-/* Today cards */
-.today-hero {
-  background: var(--surface);
-  border-radius: var(--radius);
-  border: 0.5px solid var(--border2);
-  padding: 16px;
-  margin-bottom: 12px;
-}
-.track-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-.lesson-title { font-size: 20px; font-weight: 700; letter-spacing: -0.4px; line-height: 1.25; margin-bottom: 6px; }
-.lesson-meta { font-size: 12px; color: var(--text2); display: flex; align-items: center; gap: 8px; }
-
-.section-heading {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-  color: var(--text3);
-  margin: 18px 0 8px;
-}
-.body-text { font-size: 15px; line-height: 1.7; color: var(--text); }
-.bullet-list { padding-left: 18px; }
-.bullet-list li { font-size: 14px; line-height: 1.75; color: var(--text); margin-bottom: 2px; }
-
-.ex-box {
-  background: var(--bg);
-  border-radius: var(--radius-sm);
-  padding: 14px;
-  font-size: 14px;
-  line-height: 1.65;
-  margin-top: 6px;
-  border: 0.5px solid var(--border);
-}
-.scenario-box {
-  background: var(--bg);
-  border-left: 3px solid var(--navy-mid);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  padding: 12px 14px;
-  font-size: 14px;
-  line-height: 1.65;
-  margin-top: 6px;
-}
-.reflect-box {
-  border-left: 3px solid var(--border);
-  padding: 10px 14px;
-  font-size: 14px;
-  line-height: 1.65;
-  margin-top: 6px;
-  color: var(--text2);
-  font-style: italic;
-}
-
-.btn-primary {
-  width: 100%;
-  padding: 14px;
-  border-radius: var(--radius-sm);
-  border: none;
-  background: var(--navy);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 16px;
-  transition: opacity .15s;
-}
-.btn-primary:active { opacity: 0.85; }
-.btn-primary.done-btn { background: var(--green); }
-.btn-secondary {
-  width: 100%;
-  padding: 13px;
-  border-radius: var(--radius-sm);
-  border: 0.5px solid var(--border);
-  background: transparent;
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 10px;
-  transition: background .15s;
-}
-.btn-secondary:active { background: var(--bg); }
-
-/* Stats */
-.stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 16px; }
-.stat-card {
-  background: var(--surface);
-  border-radius: var(--radius-sm);
-  border: 0.5px solid var(--border2);
-  padding: 14px 10px;
-  text-align: center;
-}
-.stat-val { font-size: 26px; font-weight: 700; color: var(--text); }
-.stat-lbl { font-size: 11px; color: var(--text2); margin-top: 2px; }
-
-/* Curriculum list */
-.cur-card {
-  background: var(--surface);
-  border-radius: var(--radius);
-  border: 0.5px solid var(--border2);
-  margin-bottom: 10px;
-  overflow: hidden;
-}
-.cur-header {
-  padding: 14px 16px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-}
-.cur-day-num {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text3);
-  min-width: 30px;
-}
-.cur-title { font-size: 14px; font-weight: 600; flex: 1; line-height: 1.3; }
-.cur-body { display: none; padding: 0 16px 16px; border-top: 0.5px solid var(--border2); }
-.cur-body.open { display: block; }
-
-/* Track progress */
-.track-item { margin-bottom: 14px; }
-.track-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
-.track-item-name { font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px; }
-.track-item-count { font-size: 12px; color: var(--text2); }
-.pbar-bg { background: var(--border2); border-radius: 20px; height: 5px; overflow: hidden; }
-.pbar-fill { height: 5px; border-radius: 20px; transition: width .5s; }
-
-/* Week dots */
-.week-row { display: grid; grid-template-columns: repeat(7,1fr); gap: 6px; margin: 12px 0 20px; }
-.week-cell { text-align: center; }
-.week-lbl { font-size: 10px; color: var(--text3); margin-bottom: 4px; }
-.week-dot {
-  width: 32px; height: 32px;
-  border-radius: 50%;
-  border: 1.5px solid var(--border);
-  margin: 0 auto;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 600; color: var(--text2);
-}
-.week-dot.done { background: var(--green); border-color: var(--green); color: #fff; }
-.week-dot.today { border-color: var(--navy); color: var(--navy); font-weight: 700; }
-@media (prefers-color-scheme: dark) { .week-dot.today { border-color: var(--navy-mid); color: var(--navy-mid); } }
-
-/* Glossary */
-.g-search {
-  width: 100%;
-  padding: 12px 14px;
-  background: var(--surface);
-  border: 0.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-size: 15px;
-  color: var(--text);
-  margin-bottom: 12px;
-}
-.g-search::placeholder { color: var(--text3); }
-.g-search:focus { outline: none; border-color: var(--navy-mid); }
-.g-card {
-  background: var(--surface);
-  border-radius: var(--radius-sm);
-  border: 0.5px solid var(--border2);
-  padding: 12px 14px;
-  margin-bottom: 8px;
-}
-.g-term { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
-.g-def { font-size: 13px; color: var(--text2); line-height: 1.5; }
-
-/* Settings */
-.setting-row {
-  background: var(--surface);
-  border-radius: var(--radius);
-  border: 0.5px solid var(--border2);
-  margin-bottom: 10px;
-  overflow: hidden;
-}
-.setting-item {
-  padding: 14px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 0.5px solid var(--border2);
-}
-.setting-item:last-child { border-bottom: none; }
-.setting-label { font-size: 14px; font-weight: 500; }
-.setting-sub { font-size: 12px; color: var(--text2); margin-top: 2px; }
-.toggle {
-  width: 44px; height: 26px;
-  background: var(--border);
-  border-radius: 13px;
-  position: relative;
-  cursor: pointer;
-  transition: background .2s;
-  flex-shrink: 0;
-  border: none;
-}
-.toggle.on { background: var(--green); }
-.toggle::after {
-  content: '';
-  position: absolute;
-  width: 20px; height: 20px;
-  background: #fff;
-  border-radius: 50%;
-  top: 3px; left: 3px;
-  transition: transform .2s;
-}
-.toggle.on::after { transform: translateX(18px); }
-.time-select {
-  background: var(--bg);
-  border: 0.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 6px 10px;
-  font-size: 14px;
-  color: var(--text);
-}
-.install-banner {
-  background: var(--navy);
-  color: #fff;
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  margin-bottom: 16px;
-  font-size: 14px;
-  line-height: 1.6;
-  display: none;
-}
-.install-banner.show { display: block; }
-
-/* Filter chips */
-.filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; margin-bottom: 14px; scrollbar-width: none; }
-.filter-row::-webkit-scrollbar { display: none; }
-.chip {
-  padding: 6px 14px;
-  border-radius: 20px;
-  border: 1px solid var(--border);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  background: transparent;
-  color: var(--text2);
-  transition: all .15s;
-  flex-shrink: 0;
-}
-.chip.active { color: var(--text); border-color: var(--text); background: var(--bg); }
-
-/* Completed overlay */
-.done-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 24px 0 8px;
-  gap: 6px;
-}
-.done-state i { font-size: 36px; color: var(--green); }
-.done-state p { font-size: 14px; color: var(--text2); text-align: center; }
-
-/* Section divider */
-.section-card {
-  background: var(--surface);
-  border-radius: var(--radius);
-  border: 0.5px solid var(--border2);
-  padding: 16px;
-  margin-bottom: 12px;
-}
-
-/* Deep dive */
-.deep-dive-btn {
-  width:100%;padding:11px 14px;border-radius:var(--radius-sm);
-  border:1px solid var(--navy-mid);background:transparent;
-  color:var(--navy-mid);font-size:13px;font-weight:600;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;
-  gap:6px;margin-top:14px;transition:background .15s;
-}
-@media (prefers-color-scheme:dark){.deep-dive-btn{color:#5aafdf;border-color:#5aafdf;}}
-.deep-dive-btn:active{background:var(--navy-light);}
-.deep-dive-panel{display:none;margin-top:12px;border-top:0.5px solid var(--border2);padding-top:12px;}
-.deep-dive-panel.open{display:block;}
-.excel-block{background:#f0f7f0;border-radius:var(--radius-sm);padding:14px;margin:10px 0;border-left:3px solid var(--teal);}
-@media (prefers-color-scheme:dark){.excel-block{background:#0a2016;}}
-.excel-block .excel-title{font-size:12px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;display:flex;align-items:center;gap:5px;}
-.formula{font-family:'Courier New',monospace;background:var(--surface);border:0.5px solid var(--border);border-radius:4px;padding:7px 10px;font-size:13px;color:#0F6E56;margin:6px 0;display:block;word-break:break-all;}
-@media (prefers-color-scheme:dark){.formula{color:#4dc99a;}}
-.formula-label{font-size:12px;color:var(--text2);margin-bottom:2px;}
-.formula-note{font-size:12px;color:var(--text2);margin-top:4px;line-height:1.5;}
-/* Answer key */
-.answer-key-btn{
-  width:100%;padding:10px 14px;border-radius:var(--radius-sm);
-  border:1px dashed var(--border);background:transparent;
-  color:var(--text2);font-size:13px;font-weight:500;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;
-  gap:6px;margin-top:10px;
-}
-.answer-key-btn:active{background:var(--bg);}
-.answer-key-panel{display:none;background:var(--green-light);border-radius:var(--radius-sm);padding:14px;margin-top:8px;border-left:3px solid var(--green);}
-.answer-key-panel.open{display:block;}
-.answer-key-panel .ak-title{font-size:12px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;}
-.answer-key-panel .ak-line{font-size:14px;color:var(--text);line-height:1.75;padding:2px 0;}
-.answer-key-panel .ak-line strong{color:var(--green);font-weight:700;}
-/* Glossary formula */
-.g-formula{font-family:'Courier New',monospace;background:var(--bg);border:0.5px solid var(--border);border-radius:4px;padding:5px 8px;font-size:12px;color:#0F6E56;margin-top:5px;display:block;word-break:break-all;}
-@media (prefers-color-scheme:dark){.g-formula{color:#4dc99a;}}
+:root{--bg:#F3F5F8;--card:#fff;--ink:#17202A;--mute:#5D6D7E;--line:#E1E6EC;--pri:#1B4F72;--pri2:#2E86C1;--ok:#1E8449;--warn:#B9770E;--bad:#A93226;--soft:#EAF2F8;--code:#F4F6F7}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1419;--card:#18202A;--ink:#E8EDF2;--mute:#9AA7B4;--line:#2A3541;--pri:#5DADE2;--pri2:#85C1E9;--ok:#58D68D;--warn:#F5B041;--bad:#EC7063;--soft:#1C2B3A;--code:#111920}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:20;background:#1B4F72;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:17px;margin:0;font-weight:700}
+header .sub{font-size:12px;opacity:.85}
+.pill{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+main{padding:14px 14px calc(88px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;padding:9px 2px 8px;color:var(--mute);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button .i{font-size:20px;line-height:1}
+nav button.on{color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:17px;margin:0 0 6px}
+.card h3{font-size:15px;margin:12px 0 4px}
+.mute{color:var(--mute);font-size:13px}
+.row{display:flex;gap:10px;align-items:center}
+.sp{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--soft);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--pri)}
+.stat span{font-size:11px;color:var(--mute)}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:600;cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--pri)}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:8px}
+.btn.full{width:100%}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;-webkit-overflow-scrolling:touch}
+.chip{flex:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--pri2)}
+details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--card)}
+details>summary{padding:11px 14px;font-weight:700;cursor:pointer;list-style:none;color:var(--pri)}
+details>summary::-webkit-details-marker{display:none}
+details>summary:after{content:"+";float:right}
+details[open]>summary:after{content:"-"}
+details>.in{padding:0 14px 12px}
+pre.f{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;margin:6px 0;position:relative}
+.step{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border:0}
+.ck{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;background:none}
+.ck.on{background:var(--ok);border-color:var(--ok)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:15px;color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--ok);background:rgba(30,132,73,.12)}
+.opt.wrong{border-color:var(--bad);background:rgba(169,50,38,.12)}
+.career{background:linear-gradient(135deg,rgba(46,134,193,.14),rgba(30,132,73,.12));border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:10px 0;font-size:14px}
+.career b{color:var(--pri)}
+textarea,input[type=text],input[type=number],select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{min-height:80px}
+label.l{font-size:12px;color:var(--mute);display:block;margin:8px 0 3px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px}
+.heat i{aspect-ratio:1;border-radius:3px;background:var(--line);display:block;min-width:10px}
+.heat i.a1{background:#85C1E9}.heat i.a2{background:#2E86C1}.heat i.a3{background:#1B4F72}
+.badge{text-align:center;padding:10px 4px;border-radius:12px;background:var(--soft);font-size:11px;opacity:.4}
+.badge.on{opacity:1}.badge b{display:block;font-size:24px}
+.lrow{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.lrow:last-child{border:0}
+.num{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--pri);font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;font-size:14px}
+.num.d{background:var(--ok);color:#fff}
+.rate{display:flex;gap:6px}
+.rate button{flex:1;padding:8px 0;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.rate button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.note{font-size:12.5px;color:var(--mute);background:var(--soft);border-radius:10px;padding:9px 11px;margin:8px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#17202A;color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+.back{background:none;border:0;color:var(--pri);font-size:15px;font-weight:600;padding:2px 0 10px;cursor:pointer}
+ul.t{margin:6px 0;padding-left:20px}ul.t li{margin:3px 0}
+.sticky-sub{display:flex;gap:6px;margin-bottom:10px}
+.sticky-sub button{flex:1;padding:8px 2px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600}
+.sticky-sub button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.fit{font-size:22px;font-weight:800;color:var(--pri)}
 </style>
 </head>
 <body>
-<div id="app">
-  <div id="topbar">
-    <div>
-      <div class="title">Dev Hub</div>
-      <div class="subtitle">Regional ops → business stewardship</div>
-    </div>
-    <div class="streak-badge" id="streak-badge"><i class="ti ti-flame"></i> <span id="streak-num">0</span> day streak</div>
-  </div>
-
-  <div id="content">
-    <div class="view active" id="v-today"></div>
-    <div class="view" id="v-curriculum"></div>
-    <div class="view" id="v-progress"></div>
-    <div class="view" id="v-glossary"></div>
-    <div class="view" id="v-settings"></div>
-  </div>
-
-  <nav id="navbar">
-    <button class="nav-item active" onclick="nav('today',this)">
-      <i class="ti ti-player-play"></i><span>Today</span>
-    </button>
-    <button class="nav-item" onclick="nav('curriculum',this)">
-      <i class="ti ti-layout-list"></i><span>Lessons</span>
-    </button>
-    <button class="nav-item" onclick="nav('progress',this)">
-      <i class="ti ti-chart-bar"></i><span>Progress</span>
-    </button>
-    <button class="nav-item" onclick="nav('glossary',this)">
-      <i class="ti ti-book"></i><span>Glossary</span>
-    </button>
-    <button class="nav-item" onclick="nav('settings',this)">
-      <i class="ti ti-settings"></i><span>Settings</span>
-    </button>
-  </nav>
-</div>
-
+<header><div><h1>Regional Leader Dev Hub</h1><div class="sub" id="hsub"></div></div><div class="pill" id="hpill"></div></header>
+<main id="view"></main>
+<nav id="nav"></nav>
+<div class="toast" id="toast"></div>
 <script>
-const TRACKS=[
-  {id:'fin',name:'Financial literacy',color:'#185FA5',bg:'var(--navy-light)',icon:'ti-currency-dollar'},
-  {id:'ops',name:'Operations',color:'#3B6D11',bg:'var(--green-light)',icon:'ti-settings'},
-  {id:'lead',name:'Leadership',color:'#534AB7',bg:'var(--purple-light)',icon:'ti-users'},
-  {id:'fc',name:'Forecasting',color:'#854F0B',bg:'var(--amber-light)',icon:'ti-trending-up'},
-  {id:'cost',name:'Cost management',color:'#993C1D',bg:'var(--coral-light)',icon:'ti-cut'},
-  {id:'xl',name:'Excel',color:'#0F6E56',bg:'var(--teal-light)',icon:'ti-table'},
-  {id:'tab',name:'Tableau',color:'#993556',bg:'var(--pink-light)',icon:'ti-chart-dots'},
-  {id:'bridge',name:'Ops-to-finance',color:'#5F5E5A',bg:'var(--gray-light)',icon:'ti-arrows-exchange'},
-];
 
-const L=[
+const L0=[
   {day:1,track:'fin',dur:'40 min',title:'Reading a P&L as a regional manager',
    concept:'A P&L is the financial story of your region. Revenue at the top, costs subtracted line by line, profit at the bottom. As a regional ops manager with part-time hourly staff, you directly influence three lines: revenue (service delivery), labor (your biggest variable cost), and gross margin.\n\nMost operators see the P&L after the fact. Your goal is to predict what it will say before finance sends it.',
    points:['Revenue: total billed for services delivered','COGS: direct delivery costs — primarily hourly labor','Gross profit: Revenue − COGS. Your operational health number','Operating expenses: management overhead, software, equipment','EBITDA: core profitability before accounting adjustments','Net income: the bottom line after everything'],
@@ -698,7 +293,7 @@ const L=[
 
   {day:10,track:'fin',dur:'50 min',title:'Labor cost deep dive — your biggest lever',
    concept:'For a liaison service, labor is typically 55–70% of total costs. That makes it both your biggest expense and your biggest opportunity. Owning your P&L starts with owning your labor number — understanding what drives it and how to communicate changes before they show up on a report.',
-   points:['Total labor cost = hours × blended rate','Blended rate: average hourly cost weighted by hours worked','Overtime exposure: who hits 40 hours and when — track this weekly','Schedule efficiency: productive delivery hours divided by total paid hours','Labor % of revenue: target typically 45–55% for liaison services'],
+   points:['Total labor cost = hours × blended rate','Blended rate: average hourly cost weighted by hours worked','Overtime exposure: who hits 40 hours and when — track this weekly','Schedule efficiency: productive delivery hours divided by total paid hours','Labor % of revenue: targets vary by contract (45–55% is a common illustrative range for staffing-heavy services)'],
    exercise:{type:'Drill',text:'L1: 28 hrs @ $19.50 | L2: 32 hrs @ $17.00 | L3: 24 hrs @ $18.25\n\n(1) Total weekly labor cost\n(2) Blended hourly rate\n(3) Revenue this week: $8,400 — what is your labor % of revenue?\n(4) Target is 48% — are you over or under? By how many dollars?',
      answer:[
        '(1) L1: 28×$19.50=$546 | L2: 32×$17.00=$544 | L3: 24×$18.25=$438 | <strong>Total: $1,528</strong>',
@@ -707,7 +302,7 @@ const L=[
        '(4) Target labor $ at 48%: $8,400 × 0.48 = $4,032. Actual: $1,528. <strong>$2,504 under target</strong> — meaning there is room in the budget, or other cost categories are consuming the remainder.'
      ]},
    deepDive:{
-     text:'<strong>The blended rate trap:</strong> Your blended rate is your average cost per hour across all liaisons. It changes every week based on who worked and how many hours. A week with more L1 hours (your highest earner) raises your blended rate even if no one got a raise. Track both the rate itself and what is driving it.\n\n<strong>Overtime math:</strong> Overtime kicks in at 40 hours/week (federal law) at 1.5× the regular rate. If L1 at $19.50 works 44 hours, the 4 OT hours cost $29.25 each instead of $19.50 — an $8.75 premium per hour, or $35 extra for those 4 hours. Multiply this across your region over a month and it adds up fast.\n\n<strong>Schedule efficiency:</strong> Not all paid hours produce deliveries. Buffer time, staging, admin, travel — these are paid but not "productive" in the delivery sense. Track: Delivery hours ÷ Total paid hours. Industry benchmark is 65–75% for liaison services. Below 65% means significant idle time. Above 80% means liaisons have no buffer and quality will suffer.',
+     text:'<strong>The blended rate trap:</strong> Your blended rate is your average cost per hour across all liaisons. It changes every week based on who worked and how many hours. A week with more L1 hours (your highest earner) raises your blended rate even if no one got a raise. Track both the rate itself and what is driving it.\n\n<strong>Overtime math:</strong> Overtime kicks in at 40 hours/week (federal law) at 1.5× the regular rate. If L1 at $19.50 works 44 hours, the 4 OT hours cost $29.25 each instead of $19.50 — an $9.75 premium per hour, or $39 extra for those 4 hours. Multiply this across your region over a month and it adds up fast.\n\n<strong>Schedule efficiency:</strong> Not all paid hours produce deliveries. Buffer time, staging, admin, travel — these are paid but not "productive" in the delivery sense. Track: Delivery hours ÷ Total paid hours. A common illustrative range is 65–75%; set your own benchmark from history. Below 65% means significant idle time. Above 80% means liaisons have no buffer and quality will suffer.',
      excel:[
        {title:'Weekly labor cost model',steps:[
          {label:'Structure: one row per liaison per day',formula:'A: Date | B: Liaison | C: Scheduled hrs\nD: Actual hrs | E: Rate | F: Reg hrs\nG: OT hrs | H: Reg cost | I: OT cost | J: Total cost'},
@@ -788,7 +383,7 @@ const L=[
   {day:14,track:'cost',dur:'40 min',title:'Strategic cost management — cut smart, not just cut',
    concept:'When the directive comes to reduce cost, most operators cut headcount across the board. Strategic cost management means knowing which costs create value and which do not — and cutting the ones that do not while protecting the ones that do.\n\nA wrong-door delivery looks like a small error. But it costs recovery labor, damages the client relationship, and can jeopardize a contract.',
    points:['Value-adding costs: everything that directly produces what your client pays for','Non-value-adding: waste, rework, idle time, over-staffing against actual volume','Cost of poor quality: wrong deliveries and missed windows have real dollar values','Cost avoidance vs. reduction: preventing a cost vs. eliminating one that exists','The question: if I cut this, what breaks? If nothing, cut it. If something, quantify the risk first.'],
-   scenario:'Your VP asks for $8,000 in annual savings. Three options:\n(A) Reduce L3 hours by 3/week ($2,808/yr)\n(B) End Saturday afternoon window 90 min early ($3,744/yr)\n(C) 2-liaison model on Tuesdays instead of 2+on-call ($3,120/yr)\n\nWhich do you recommend? What are the risks? How do you present this?',
+   scenario:'Your VP asks for $8,000 in annual savings. Three options:\n(A) Reduce L3 hours by 3/week ($2,808/yr)\n(B) End Saturday afternoon window 2 hours early, both liaisons ($3,744/yr)\n(C) 2-liaison model on Tuesdays instead of 2+on-call ($3,120/yr)\n\nWhich do you recommend? What are the risks? How do you present this?',
    deepDive:{
      text:'<strong>The cost reduction hierarchy:</strong>\n1. Eliminate waste first (idle time, errors, rework) — zero service impact\n2. Reduce non-core activities (admin, excess reporting) — minimal impact\n3. Reduce coverage strategically (cut low-volume windows) — moderate impact, requires client communication\n4. Reduce headcount — highest impact, highest risk\n\nAlways start at level 1. Most operations have 10-15% waste that can be eliminated before touching service levels.\n\n<strong>How to build a cost reduction business case:</strong> For each option: (1) Annual savings, (2) Implementation cost, (3) Ongoing risk cost (probability of SLA miss × cost of miss), (4) Net benefit = savings − implementation − expected risk cost. Present all three options with this math. You look like a business person, not just someone executing a directive.\n\n<strong>Cost avoidance:</strong> Sometimes the best cost reduction is preventing a cost that has not yet occurred. If your contract has a penalty clause for missed windows, every window you protect is cost avoidance. Quantify it: "Preventing 2 penalty events per month at $500 each = $12,000 in annual cost avoidance."',
      excel:[
@@ -804,11 +399,11 @@ const L=[
 
   {day:15,track:'bridge',dur:'45 min',title:'Owning the narrative — presenting your region to leadership',
    concept:'The difference between a manager who gets resources and one who does not is usually not performance — it is communication. Leadership makes decisions based on the story they hear. If you do not tell your region\'s story clearly, someone else tells it through a spreadsheet with no context.',
-   points:['Lead with the headline: revenue, labor %, gross margin','Explain variance before you are asked','Connect ops to finance: every operational metric has a dollar translation','Your ask needs a ROI: adding 4 hrs of L2 on Thursdays costs $272/week and prevents 2 missed windows','Weekly brief update beats detailed monthly report nobody reads'],
+   points:['Lead with the headline: revenue, labor %, gross margin','Explain variance before you are asked','Connect ops to finance: every operational metric has a dollar translation','Your ask needs a ROI: adding 4 hrs of L2 on Thursdays costs $68/week and prevents 2 missed windows','Weekly brief update beats detailed monthly report nobody reads'],
    exercise:{type:'Write it',text:'Write a 5-sentence regional update:\n(1) Financial headline: revenue, labor %, gross margin\n(2) Operational headline: on-time %, error rate\n(3) One variance explanation\n(4) One thing you are proactively addressing\n(5) One ask with a cost and justification\n\nThis format, done weekly, builds your reputation as someone who runs a business — not just an operation.'},
    reflect:'Your last leadership update — did you lead with financial outcomes or operational activity? What would it sound like if you led with margin first?',
    deepDive:{
-     text:'<strong>The executive communication framework:</strong>\n\nLeadership attention is scarce. Structure every update using BLUF — Bottom Line Up Front. State your conclusion first, then the supporting data. The opposite of how most operators present.\n\nWrong: "So last week we had 412 deliveries across 4 buildings, and L2 had some scheduling issues on Wednesday which caused us to run a little over on labor, and we also had 2 wrong-door incidents..."\n\nRight: "Region was profitable at 51% gross margin. Two items: labor ran $800 unfavorable due to Wednesday coverage — recoverable next week. Two wrong-door incidents — root cause identified, process fix in place."\n\n<strong>The ask framework:</strong> Every resource request needs three things: (1) The cost, (2) The return, (3) The risk of not doing it. Example: "Adding L2 Thursday coverage costs $306/week ($15,912/year). It closes our Thursday SLA gap — we missed the window 3 of the last 8 Thursdays. Each miss risks a $500 penalty. Expected penalty cost without the fix: $975/year. Net cost of the fix: $14,937. But it eliminates client escalation risk entirely."\n\n<strong>Building your narrative data asset:</strong> Keep a running "wins and misses" log — one line per week noting what went right, what went wrong, and what you did about it. After 6 months, you can walk into any performance review with a fully documented story of your region.',
+     text:'<strong>The executive communication framework:</strong>\n\nLeadership attention is scarce. Structure every update using BLUF — Bottom Line Up Front. State your conclusion first, then the supporting data. The opposite of how most operators present.\n\nWrong: "So last week we had 412 deliveries across 4 buildings, and L2 had some scheduling issues on Wednesday which caused us to run a little over on labor, and we also had 2 wrong-door incidents..."\n\nRight: "Region was profitable at 51% gross margin. Two items: labor ran $800 unfavorable due to Wednesday coverage — recoverable next week. Two wrong-door incidents — root cause identified, process fix in place."\n\n<strong>The ask framework:</strong> Every resource request needs three things: (1) The cost, (2) The return, (3) The risk of not doing it. Example: "Adding L2 Thursday coverage costs $306/week ($15,912/year). It closes our Thursday SLA gap — we missed the window 3 of the last 8 Thursdays. Each miss risks a $500 penalty. Expected penalty cost without the fix: about $9,750/year (3 misses in 8 weeks is roughly 20 a year at $500 each). Net cost of the fix: about $6,162/year, and it removes the client escalation risk."\n\n<strong>Building your narrative data asset:</strong> Keep a running "wins and misses" log — one line per week noting what went right, what went wrong, and what you did about it. After 6 months, you can walk into any performance review with a fully documented story of your region.',
      excel:[
        {title:'Weekly regional update — auto-populating template',steps:[
          {label:'Summary tab that pulls from your labor and ops data',formula:'Financial headline row:\nRevenue: =SUM(RevenueData[Week])\nLabor %: =SUM(LaborData[Actual_$])/Revenue\nGross Margin: =(Revenue-COGS)/Revenue'},
@@ -822,8 +417,7 @@ const L=[
    ask:'Help me write a compelling weekly regional update that positions me as a business steward, not just an operator'},
 ];
 
-
-const GLOSSARY=[
+const GLOSSARY0=[
   {term:'P&L (Profit & Loss)',def:'Financial statement showing revenue, costs, and profit over a period. Your primary accountability document.',formula:'Net Income = Revenue - COGS - Operating Expenses - Interest - Taxes',track:'fin'},
   {term:'Gross profit',def:'Revenue minus COGS. For a liaison service, COGS is primarily hourly labor.',formula:'Gross Profit = Revenue - COGS',track:'fin'},
   {term:'Gross margin %',def:'Gross profit as a percentage of revenue. Most important indicator of operational efficiency.',formula:'Gross Margin % = (Gross Profit / Revenue) x 100',track:'fin'},
@@ -832,7 +426,7 @@ const GLOSSARY=[
   {term:'Volume variance',def:'Portion of variance caused by doing more or fewer units than planned, at the budgeted rate.',formula:'Volume Variance = (Actual Units - Budget Units) x Budget Rate',track:'fin'},
   {term:'Rate variance',def:'Portion of variance caused by paying a different rate per unit than budgeted.',formula:'Rate Variance = Actual Units x (Actual Rate - Budget Rate)',track:'fin'},
   {term:'Blended rate',def:'Weighted average hourly cost across all liaisons, accounting for different pay rates and hours worked.',formula:'Blended Rate = Total Labor Cost / Total Hours Worked',track:'fin'},
-  {term:'Labor % of revenue',def:'Total labor cost as a percentage of revenue. Primary labor efficiency metric. Target: 45-55% for liaison services.',formula:'Labor % = (Total Labor Cost / Revenue) x 100',track:'fin'},
+  {term:'Labor % of revenue',def:'Total labor cost as a percentage of revenue. Primary labor efficiency metric. Illustrative range: 45-55% in staffing-heavy services; use your own contract targets.',formula:'Labor % = (Total Labor Cost / Revenue) x 100',track:'fin'},
   {term:'Break-even point',def:'The revenue level at which total costs equal total revenue. Below this you lose money, above it you profit.',formula:'Break-Even Revenue = Fixed Costs / Contribution Margin %',track:'cost'},
   {term:'Contribution margin',def:'Revenue minus variable costs. What remains to cover fixed costs and generate profit.',formula:'CM = Revenue - Variable Costs\nCM % = (CM / Revenue) x 100',track:'cost'},
   {term:'Fixed cost',def:'A cost that stays constant regardless of delivery volume: management salary, software, equipment leases.',formula:'Total Cost = Fixed Costs + (Variable Cost per Unit x Units)',track:'cost'},
@@ -840,7 +434,7 @@ const GLOSSARY=[
   {term:'Cost of poor quality',def:'The real dollar cost of operational errors: recovery labor, client credits, SLA penalties, contract risk.',formula:'CPQ = (Recovery time x Rate) + (Supervisor time x Rate) + Penalty risk',track:'cost'},
   {term:'KPI',def:'Key Performance Indicator. A small set of metrics that tell you if your operation is healthy.',formula:'On-Time % = (On-Time Deliveries / Total Deliveries) x 100',track:'ops'},
   {term:'Productivity rate',def:'Packages delivered per liaison-hour worked. Used to convert volume forecasts into staffing requirements.',formula:'Productivity Rate = Total Packages / Total Liaison-Hours',track:'ops'},
-  {term:'Schedule efficiency',def:'Ratio of productive delivery hours to total paid hours. Benchmark: 65-75% for liaison services.',formula:'Schedule Efficiency = Delivery Hours / Total Paid Hours',track:'ops'},
+  {term:'Schedule efficiency',def:'Ratio of productive delivery hours to total paid hours. Illustrative range: 65-75%; set your own from history.',formula:'Schedule Efficiency = Delivery Hours / Total Paid Hours',track:'ops'},
   {term:'Cost per unit',def:'Total operational cost divided by units delivered. Rising cost-per-unit signals declining efficiency.',formula:'Cost Per Package = Total Weekly Cost / Packages Delivered',track:'ops'},
   {term:'SLA',def:'Service Level Agreement. Contractual commitment to deliver within defined time, accuracy, and quality parameters.',formula:'SLA Compliance % = (Windows Met / Total Windows) x 100',track:'ops'},
   {term:'Simple moving average',def:'Forecast baseline calculated by averaging the last N periods of data. Treats all periods equally.',formula:'SMA(4) = (Week1 + Week2 + Week3 + Week4) / 4\nExcel: =AVERAGE(B4:B7)',track:'fc'},
@@ -861,287 +455,1297 @@ const GLOSSARY=[
   {term:'Ops-to-finance bridge',def:'The skill of translating operational decisions into financial language that leadership understands.',formula:'Example: Early release saves 3.5 hrs x $18 = $63. Risk: 15% x $200 = $30. Net: $33.',track:'bridge'},
 ];
 
-// State
-let state = {completed:[], curDay:1, notifOn:false, notifTime:'07:00', streak:0, filter:'all'};
-try { const s=localStorage.getItem('devhub'); if(s) state={...state,...JSON.parse(s)}; } catch(e) {}
+const L1 = [
+{day:16,track:'fin',dur:'45 min',title:'Budgeting from drivers, not last year',
+concept:`Most regions build the budget by taking last year and adding a percentage. That hides what actually moves your numbers. A driver-based budget starts from the few things that cause cost (hours scheduled, pay rate, burden, supplies) and builds the P&L up from them. When something changes, you change the driver and the whole budget moves with it.
 
-function save() { try { localStorage.setItem('devhub', JSON.stringify(state)); } catch(e) {} }
-function tc(id) { return TRACKS.find(t=>t.id===id)||TRACKS[0]; }
+For a fixed-fee property the revenue is fixed, so the whole game is the cost side. If you know scheduled hours per week, the loaded hourly rate and the consumables, you can predict the margin of a property before the month starts.`,
+points:[
+'Revenue driver (fixed fee) = contract amount per month. Variable-fee drivers = packages x rate.',
+'Labor driver = weekly hours x 4.33 weeks x hourly rate x (1 + burden %).',
+'Burden is payroll tax, workers comp and other costs that ride on every wage dollar. Use your real rate, 12% is the example here.',
+'A budget you can flex in 2 minutes beats a perfect budget you cannot change.',
+'Sensitivity first: find which driver moves margin the most, then manage that one.'],
+exercise:{type:'Practice problem',text:`Property A pays a fixed fee of $9,800/month. You schedule 62 liaison hours per week at $18/hour. Burden is 12%. Supplies are $350/month.
 
-function pill(trackId, sm) {
-  const t=tc(trackId);
-  return `<span class="track-pill" style="background:${t.bg};color:${t.color};font-size:${sm?'10px':'11px'}">${sm?'':('<i class="ti '+t.icon+'" style="font-size:12px"></i> ')}${t.name}</span>`;
+Calculate: (1) monthly hours (use 4.33 weeks) (2) loaded labor cost (3) total direct cost (4) gross profit and gross margin (5) the margin if hours rise 10% and the fee stays flat.`,
+answer:`(1) 62 x 4.33 = 268.46 hours.
+(2) 268.46 x $18 = $4,832.28 wages. x 1.12 burden = $5,412.15 loaded labor.
+(3) $5,412.15 + $350 supplies = $5,762.15.
+(4) Gross profit = $9,800 - $5,762.15 = $4,037.85. Gross margin = 41.2%.
+(5) Hours +10% = 295.31. Wages $5,315.51, loaded $5,953.37, plus supplies = $6,303.37. Profit = $3,496.63. Margin = 35.7%.
+Takeaway: 10% more hours cost you 5.5 margin points because the fee does not move.`},
+reflect:'Which of your properties has revenue that cannot flex when hours go up? What is your early warning that hours are creeping?',
+deepDive:{text:`Driver-based budgets are how finance teams build forecasts, so when you hand one in you are speaking their language. Build it once with named input cells (hours, rate, burden, supplies, fee) and never type a number into a formula again.
+
+Common trap: using 4 weeks instead of 4.33. Over a year that is 52 weeks vs 48 and understates labor by about 8%. Another trap: forgetting that burden applies to wages, not to supplies.
+
+Handy rule: if a fixed-fee property loses 1 margin point for every 1.8 extra hours per week, you can tell a manager exactly how much slack a schedule has. Calculate that threshold for each property.`,
+excel:[{title:'Driver-based property budget',steps:[
+{label:'Inputs block (all blue cells)',formula:'B1: Fee            9800\nB2: Hours per week   62\nB3: Weeks per month  4.33\nB4: Hourly rate      18\nB5: Burden %         12%\nB6: Supplies         350'},
+{label:'Calculated block',formula:'B8:  =B2*B3\nB9:  =B8*B4\nB10: =B9*(1+B5)\nB11: =B10+B6\nB12: =B1-B11\nB13: =B12/B1'},
+{label:'Hours that bring margin to a target (goal seek by formula)',formula:'Target 35%: =((B1*(1-0.35))-B6)/(B4*(1+B5)*B3)\nReturns the max weekly hours at that margin.'}],
+note:'Lock inputs in one block and color them blue. The formulas below never contain typed numbers.'}]},
+ask:'Build me a driver-based budget for a fixed-fee building with variable weekly hours and show me where the margin breaks.'},
+
+{day:17,track:'ops',dur:'40 min',title:'Capacity, bottlenecks and Little\'s Law',
+concept:`Every operation has a constraint: the one step that limits how much gets through. Improving anything else just makes work pile up in front of the constraint. In a delivery operation the constraint is usually the number of liaison-hours available inside a delivery window.
+
+Little's Law gives you a simple way to reason about it: work in the system = arrival rate x time in the system. If packages arrive faster than you can deliver them, the pile (and the time a resident waits) grows until you add capacity or shrink the window demand.`,
+points:[
+'Capacity = people x productive hours x rate per hour. Use productive hours, not paid hours.',
+'Utilization above about 85% leaves no room for variance. Plan peak windows at 75-85%.',
+'The constraint moves. Fix it and a new one appears, so re-check after each change.',
+'Little\'s Law: L = lambda x W. Work in progress equals arrival rate times time in system.',
+'Peak window demand, not daily average, decides staffing.'],
+exercise:{type:'Practice problem',text:`A delivery window runs 2 hours. Each liaison completes 9 in-unit deliveries per hour. You have 2 liaisons. The window receives 52 packages.
+
+Calculate: (1) window capacity (2) packages left over (3) liaisons needed to clear 52 in the window (4) utilization if you add the third liaison.`,
+answer:`(1) 2 liaisons x 9/hr x 2 hr = 36 deliveries.
+(2) 52 - 36 = 16 left over (they roll into the next window and push residents past their time).
+(3) 52 / (9 x 2) = 2.89, so 3 liaisons.
+(4) Capacity with 3 = 54. Utilization = 52/54 = 96%. That clears the window but with no slack, so a no-show or a long elevator wait causes a miss. A 4th liaison for part of the window or a shorter route design is worth pricing out.`},
+reflect:'Where in your week does work stack up in front of the same step? Is it the peak window or something upstream like arrival scans?',
+deepDive:{text:`Throughput thinking helps you answer the question leadership really asks: "do we need more headcount or better use of the headcount we have?" If the bottleneck is the delivery window, hours added elsewhere do nothing.
+
+Practical levers on the constraint: stage earlier so the window starts with a loaded cart, remove non-value steps from the window, split routes by floor band, and shift break timing away from the peak.
+
+Always attach a dollar value: one extra liaison for a 2-hour window at $18 loaded 12% costs about $40 per day. Compare that with the cost of a missed window.`,
+excel:[{title:'Window capacity and staffing calculator',steps:[
+{label:'Inputs',formula:'B1: Liaisons       2\nB2: Rate per hr    9\nB3: Window hours   2\nB4: Packages       52'},
+{label:'Capacity and gap',formula:'B6: =B1*B2*B3\nB7: =MAX(0,B4-B6)\nB8: =ROUNDUP(B4/(B2*B3),0)\nB9: =B4/(B8*B2*B3)'},
+{label:'Cost of the added liaison for the window',formula:'=(B8-B1)*B3*18*1.12'}],
+note:'ROUNDUP forces whole people. MAX(0, ...) stops the overflow cell from going negative.'}]},
+ask:'Teach me throughput and bottlenecks using a package-delivery window as the example, with a staffing decision at the end.'},
+
+{day:18,track:'lead',dur:'40 min',title:'Leading through team leads: decision rights',
+concept:`At some point you cannot touch every decision. The leaders who scale are the ones who decide which decisions belong at which level, write it down, and then stay out of the ones they delegated. Unclear decision rights are the main reason managers feel buried in small questions.
+
+A simple tool is a decision-rights table: for each recurring decision, who decides, who must be consulted, and who is told after. Pair it with a limit (a dollar or hour threshold) so people know when to escalate.`,
+points:[
+'Delegate decisions, not just tasks. If they must ask you every time, it is not delegated.',
+'Set the limit up front: "you can approve up to 4 extra hours in a week without asking."',
+'Review after the fact, not before. Coach on the reasoning, do not reverse quietly.',
+'Fewer, clearer metrics for team leads beat long checklists.',
+'A weekly 1:1 with each lead is the cheapest management system you will ever run.'],
+exercise:{type:'Practice problem',text:`Make a decision-rights table for five recurring decisions in your region: (1) approve schedule swaps (2) approve overtime (3) handle a resident escalation (4) discipline a no-show (5) change a delivery window time.
+
+For each: who decides, who is consulted, who is informed, and the limit that triggers escalation.`,
+answer:`One workable version:
+1) Schedule swaps: Team lead decides if coverage and total hours stay equal. Inform manager weekly.
+2) Overtime: Lead may approve up to 4 hrs/week/person to protect a window. Above that, manager decides. Consult finance view monthly.
+3) Resident escalation: Lead decides on the spot for anything fixable at the door. Manager is told same day for repeats or anything involving the client.
+4) No-show discipline: Lead documents. Manager decides on action. HR consulted for second offense.
+5) Window time change: Manager decides with client consulted. Leads informed 48 hours ahead.
+The exact limits matter less than writing them down and holding to them.`},
+reflect:'Which decision did you make this week that someone else should have made? What stopped you from handing it off?',
+deepDive:{text:`Delegation fails for three reasons: no clear limit, no feedback loop, and the manager taking the decision back the first time it goes slightly wrong. Fix all three: limit, a 10-minute review in the weekly 1:1, and a rule that you reverse only when real harm is coming.
+
+For part-time hourly teams, rights need to be simple enough to remember mid-shift. Two or three rules on a card beats a policy binder.
+
+Growth angle: a manager who can show that decisions were pushed down and results held steady is demonstrating the exact skill that gets people promoted to director.`,
+excel:[{title:'Decision-rights tracker',steps:[
+{label:'Columns',formula:'A: Decision | B: Decider | C: Consulted | D: Informed | E: Limit | F: Reviewed on'},
+{label:'Count how many decisions each person owns',formula:'=COUNTIF(B2:B30,"Team lead")'},
+{label:'Flag overdue reviews',formula:'=IF(TODAY()-F2>30,"Review due","OK")'}],
+note:'Keep it on one tab. If it needs scrolling, it is too long to be usable.'}]},
+ask:'Help me design decision rights for my team leads with limits and a weekly review routine.'},
+
+{day:19,track:'xl',dur:'50 min',title:'Advanced Excel: dynamic arrays, LET and SUMPRODUCT',
+concept:`Once you can do SUMIFS and XLOOKUP, the next gain is making one formula do the work of ten helper columns. Three tools matter for operations analysis: dynamic array functions (FILTER, SORT, UNIQUE) that spill results automatically, LET to name pieces inside a formula so it reads like a sentence, and SUMPRODUCT for weighted math without helper columns.
+
+Power Query is the other half: it cleans and combines exports (Tableau downloads, timeclock files) the same way every week with one refresh click.`,
+points:[
+'FILTER returns only rows that meet a condition. UNIQUE lists distinct values. SORT orders them.',
+'LET(name, value, ..., result) stores intermediate values so you write each calculation once.',
+'SUMPRODUCT multiplies arrays and sums them: perfect for weighted averages like blended pay rate.',
+'Power Query turns a repeating cleanup into a refreshable recipe.',
+'Readable beats clever. If you cannot explain a formula in one breath, break it up.'],
+exercise:{type:'Practice problem',text:`You have a table of shifts with columns Property, Liaison, Hours, Rate (A2:D200).
+
+Write: (1) total labor cost with one formula, no helper column (2) blended hourly rate (3) a list of unique properties that have more than 40 hours (4) a LET formula for labor cost with 12% burden.`,
+answer:`(1) =SUMPRODUCT(C2:C200,D2:D200)
+(2) =SUMPRODUCT(C2:C200,D2:D200)/SUM(C2:C200)
+(3) =UNIQUE(FILTER(A2:A200,SUMIFS(C2:C200,A2:A200,A2:A200)>40))
+(4) =LET(cost,SUMPRODUCT(C2:C200,D2:D200),burden,0.12,cost*(1+burden))
+Note: (3) needs dynamic-array Excel (Microsoft 365 or Excel 2021+). In older Excel use a pivot table.`},
+reflect:'Which weekly Excel task do you repeat that Power Query could do for you? What would you do with the time back?',
+deepDive:{text:`Learn these in order of payoff: SUMPRODUCT (immediately useful), FILTER/UNIQUE (replaces manual filtering), LET (readability), then Power Query (biggest time saver).
+
+Power Query basics: Data > Get Data > From File. Apply steps (remove columns, change types, filter rows, merge queries). Every step is recorded, and Refresh All reruns the whole recipe on new data.
+
+When you build analysis for finance, give them a clean Inputs tab, a Calc tab and an Output tab. That structure is what a reviewer expects and it makes your models easy to audit.`,
+excel:[{title:'Four formulas to learn this week',steps:[
+{label:'Weighted blended rate',formula:'=SUMPRODUCT(C2:C200,D2:D200)/SUM(C2:C200)'},
+{label:'Unique list with total per item (spills)',formula:'=LET(u,UNIQUE(A2:A200),HSTACK(u,SUMIFS(C2:C200,A2:A200,u)))'},
+{label:'Top 5 liaisons by hours',formula:'=TAKE(SORT(UNIQUE(B2:B200)),5)\nThen use SUMIFS next to the list and SORTBY to rank.'},
+{label:'Power Query clean-up steps',formula:'Data > Get Data > From Workbook > Transform:\n1. Use first row as headers\n2. Change types\n3. Remove blank rows\n4. Close and Load. Next week: Refresh All.'}],
+note:'HSTACK and TAKE need Microsoft 365. If a function returns #NAME?, your version does not have it.'}]},
+ask:'Give me five advanced Excel patterns for weekly ops reporting with formulas and a Power Query walkthrough.'},
+
+{day:20,track:'tab',dur:'50 min',title:'Tableau: calculated fields, LOD and a variance dashboard',
+concept:`A dashboard that only shows totals does not change decisions. The leap in Tableau is building calculated fields (your own measures), level-of-detail (LOD) expressions that compute at a different grain than the view, and a variance view that answers "versus what, and why".
+
+LOD expressions let you say "for each property, regardless of what is on the view" so you can compare a day to its property average or share of region without blending data.`,
+points:[
+'Calculated field = a formula you define once and reuse (cost per package, on-time rate).',
+'FIXED LOD: {FIXED [Property] : SUM([Packages])} computes at the property level even if the view is by day.',
+'Show actual vs target with a reference line and color on variance.',
+'Use parameters so a manager can change a target and see the dashboard update.',
+'Fewer sheets, clearer story. Each sheet answers one question.'],
+exercise:{type:'Practice problem',text:`You have data with Date, Property, Packages, Labor Hours, Missed Windows.
+
+Write calculated fields for: (1) packages per labor hour (2) property share of region packages using an LOD (3) variance to a 12 packages/hour target (4) a flag for days under target.`,
+answer:`(1) SUM([Packages]) / SUM([Labor Hours])
+(2) SUM([Packages]) / SUM({FIXED : SUM([Packages])})  — the FIXED with nothing before the colon computes the region total.
+(3) (SUM([Packages]) / SUM([Labor Hours])) - 12
+(4) IF (SUM([Packages]) / SUM([Labor Hours])) < 12 THEN "Under" ELSE "OK" END
+Build: Date on columns (day), measure on rows, color by flag, add a constant reference line at 12.`},
+reflect:'What is the one chart you wish you could show your director every Monday? What data would it need?',
+deepDive:{text:`Order of operations in Tableau: extract/data source filters, context filters, FIXED LODs, dimension filters, then measure filters. That is why a FIXED value does not change when you filter the view by a dimension. Add the filter to context if you want it to.
+
+Design principle: one KPI strip at the top (3 to 5 numbers), one trend, one breakdown, one list of exceptions. If a viewer cannot find the story in 10 seconds, simplify.
+
+Publish with a short "how to read this" note. Dashboards without context get ignored.`,
+excel:[{title:'The same metrics in Excel (to validate Tableau)',steps:[
+{label:'Packages per labor hour',formula:'=SUM(B2:B200)/SUM(C2:C200)'},
+{label:'Property share of region',formula:'=SUMIFS(B2:B200,A2:A200,F2)/SUM(B2:B200)'},
+{label:'Variance to target',formula:'=(SUM(B2:B200)/SUM(C2:C200))-12'}],
+note:'Always reconcile your first Tableau view to Excel. If the numbers differ, find out why before you share anything.'}]},
+ask:'Walk me through building a variance dashboard in Tableau with a FIXED LOD and a parameter-driven target.'},
+
+{day:21,track:'fc',dur:'45 min',title:'Scenario and sensitivity analysis',
+concept:`A single forecast is a guess. Three scenarios (base, downside, upside) tell leadership what the range looks like and what you would do in each. Sensitivity analysis changes one driver at a time to show which one matters most.
+
+The goal is not to predict the future. It is to be ready for it, and to show you understand what moves your P&L.`,
+points:[
+'Pick 2-4 drivers that really move results: revenue, labor cost, volume, overhead.',
+'Define scenarios with specific, explainable changes. "Bad" is not a scenario.',
+'Attach an action to each scenario: what you would do if it happens.',
+'A probability-weighted result gives one number for planning, but show the range too.',
+'Re-run when an assumption changes. Stale scenarios are worse than none.'],
+exercise:{type:'Practice problem',text:`Base month: Revenue $100,000. Labor $55,000. Other direct $10,000. Overhead $15,000. EBITDA = $20,000.
+
+Downside: revenue -5%, labor +5%. Upside: revenue +5%, labor +2%. Other direct and overhead stay flat.
+Calculate EBITDA for each and a 25/50/25 weighted result.`,
+answer:`Downside: revenue $95,000. Labor $57,750. EBITDA = 95,000 - 57,750 - 10,000 - 15,000 = $12,250.
+Upside: revenue $105,000. Labor $56,100. EBITDA = 105,000 - 56,100 - 10,000 - 15,000 = $23,900.
+Weighted = 0.25 x 12,250 + 0.50 x 20,000 + 0.25 x 23,900 = $19,037.50.
+Read it: the downside costs $7,750 (39% of base EBITDA). A 5% revenue miss with a 5% labor overrun is the shape of a bad month to plan for.`},
+reflect:'What is the one assumption in your current plan that, if wrong, hurts the most? What would you do first?',
+deepDive:{text:`Sensitivity example: with the base case, a 1% change in revenue moves EBITDA by $1,000 (5%). A 1% change in labor moves it by $550 (2.75%). Revenue is more powerful per point, but labor is the one you control more directly.
+
+Use a tornado-style table: list each driver, its low and high case, the EBITDA result and the swing. Sort by swing. Top item gets your attention.
+
+Present scenarios with a trigger and a response: "If volume is down 5% for two weeks, we cut one shift and review." Leaders trust people who have thought about the response.`,
+excel:[{title:'Scenario table with a selector',steps:[
+{label:'Scenario inputs in a table',formula:'Row 1: Name | Rev chg | Labor chg\nRow 2: Base | 0% | 0%\nRow 3: Downside | -5% | 5%\nRow 4: Upside | 5% | 2%'},
+{label:'Selector cell with a dropdown (Data > Data Validation > List)',formula:'F1: Downside'},
+{label:'Pull the selected values',formula:'=XLOOKUP($F$1,A2:A4,B2:B4)  and  =XLOOKUP($F$1,A2:A4,C2:C4)'},
+{label:'EBITDA under selection',formula:'=100000*(1+rev)-55000*(1+lab)-10000-15000'}],
+note:'One selector cell drives the whole model. That is how you demo scenarios live in a meeting.'}]},
+ask:'Build a base/downside/upside scenario model for a region P&L with a sensitivity ranking and triggers.'},
+
+{day:22,track:'cost',dur:'45 min',title:'Contract economics and the price floor',
+concept:`Not every property earns the same margin. Some contracts look fine on revenue and quietly lose money once the real labor and support time is counted. A price floor is the lowest fee at which a property meets your minimum margin. Knowing it lets you walk into a renewal with a number instead of a feeling.
+
+Pair this with a margin-by-property view: sort properties by margin and ask of the bottom ones whether to reprice, reduce service, or exit.`,
+points:[
+'Price floor = cost / (1 - target margin).',
+'Include indirect effort: supervisor time, drive time, escalations.',
+'Reprice with a reason: scope change, wage change, or volume above contract.',
+'Know your walk-away number before the negotiation starts.',
+'A low-margin property that opens other business may be worth keeping. Decide it on purpose.'],
+exercise:{type:'Practice problem',text:`Property B pays $6,200/month. Your direct cost to serve it is $4,950/month. Your target gross margin is 35%.
+
+Calculate: (1) current margin (2) price floor for 35% (3) the percentage increase needed (4) the margin if the client offers only a 10% increase.`,
+answer:`(1) (6,200 - 4,950) / 6,200 = 20.2%.
+(2) 4,950 / (1 - 0.35) = $7,615.38, about $7,615.
+(3) (7,615 - 6,200) / 6,200 = 22.8% increase.
+(4) 10% increase = $6,820. Margin = (6,820 - 4,950) / 6,820 = 27.4%. Still under target, so negotiate scope (fewer hours, narrower windows) as well as price.`},
+reflect:'Which property do you suspect is below your margin floor? What data would prove it?',
+deepDive:{text:`Margin vs markup: markup is profit on cost, margin is profit on price. A 35% margin needs a 53.8% markup (0.35/0.65). Mixing them up is the most common pricing error.
+
+Negotiation levers beyond price: scope (hours, windows, amenities served), term length, escalators tied to wage increases, and volume tiers.
+
+If you cannot reprice, you can reduce cost to serve: smarter schedule, shared supervisor time, fewer low-volume hours. Show both paths with numbers.`,
+excel:[{title:'Price floor and margin table',steps:[
+{label:'Columns',formula:'A: Property | B: Fee | C: Direct cost | D: Margin | E: Floor at target | F: Increase needed'},
+{label:'Formulas (row 2)',formula:'D2: =(B2-C2)/B2\nE2: =C2/(1-$H$1)\nF2: =MAX(0,E2/B2-1)'},
+{label:'Sort worst to best and flag',formula:'=SORT(A2:F20,4,1)\nConditional format D: red if < $H$1'}],
+note:'H1 holds the target margin (35%). Change it and the whole table updates.'}]},
+ask:'Help me calculate the price floor for each of my properties and prepare a renewal negotiation.'},
+
+{day:23,track:'bridge',dur:'45 min',title:'The business case: payback, NPV and the ask',
+concept:`Leaders approve things that have a clear cost, a clear benefit and a clear timeline. A business case puts those three on one page. Payback tells them how fast they get the money back. NPV tells them whether it is worth it after accounting for the time value of money.
+
+Even a small ask (scheduling software, a training program, a second supervisor for a peak window) is easier to approve when you show the math and the risk.`,
+points:[
+'One-time cost + recurring benefit + timeline + risk = a business case.',
+'Payback = investment / monthly net benefit.',
+'NPV discounts future benefits. Positive NPV means the project beats your required return.',
+'State assumptions and show what happens if benefit is 30% lower.',
+'Close with a clear ask: amount, owner, date, how you will measure it.'],
+exercise:{type:'Practice problem',text:`A scheduling tool costs $6,000 up front. You expect it to save $1,020/month in overtime and no-show cover. Discount rate is 10% a year.
+
+Calculate: (1) payback in months (2) 12-month NPV (3) 24-month NPV (4) payback if the savings come in 30% lower.`,
+answer:`(1) 6,000 / 1,020 = 5.9 months.
+(2) 12-month NPV = $5,602.00 (savings discounted monthly at 10%/12, minus $6,000).
+(3) 24-month NPV = $16,104.27.
+(4) Savings at 70% = $714/month. Payback = 6,000 / 714 = 8.4 months. Still within a year, so the case survives a 30% miss.
+The ask: "Approve $6,000. We expect payback in under 6 months, and still under 9 if benefits come in 30% light. I will report actual savings monthly."`},
+reflect:'What is the one investment you have wanted to ask for? Could you write its business case in four lines?',
+deepDive:{text:`Finance teams care about three numbers: the amount, the payback and the downside. Lead with them. Put details in an appendix.
+
+Be careful with benefits. Count only what would actually show up in the P&L. "Saves time" is not a benefit unless the saved time becomes fewer paid hours or more revenue.
+
+After approval, close the loop. A tracked result a quarter later is what earns the next yes.`,
+excel:[{title:'Payback and NPV model',steps:[
+{label:'Inputs',formula:'B1: Investment 6000\nB2: Monthly benefit 1020\nB3: Annual discount rate 10%\nB4: Months 12'},
+{label:'Payback',formula:'=B1/B2'},
+{label:'NPV (Excel NPV assumes end-of-period flows)',formula:'=NPV(B3/12,B5:B16)-B1\nwhere B5:B16 each = $B$2  (or fill the benefit across 12 rows)'},
+{label:'Quick version without a column of cash flows',formula:'=PV(B3/12,B4,-B2)-B1'}],
+note:'PV is the shortcut when every month is the same. Use NPV with a cash flow column when they vary.'}]},
+ask:'Help me write a one-page business case with payback, NPV and a downside case for an investment in my region.'},
+
+{day:24,track:'lead',dur:'45 min',title:'The consulting toolkit: issue trees, MECE and Pareto',
+concept:`Consultants solve messy problems with a few repeatable tools. An issue tree breaks a big question into smaller ones that do not overlap and cover everything (MECE: mutually exclusive, collectively exhaustive). Pareto analysis then finds the few causes that drive most of the result.
+
+Together these turn "margin is down" into "two things explain 70% of it, and here is what we will do about each".`,
+points:[
+'Start with the question: "Why did gross margin fall 4 points?"',
+'Split it into branches that do not overlap: revenue side vs cost side, then price vs volume vs mix.',
+'Test each branch with data. Prune what is not the cause.',
+'Pareto: sort causes by size and look at the cumulative percent.',
+'Answer first: state your conclusion, then support it (the Pyramid Principle).'],
+exercise:{type:'Practice problem',text:`Annual cost of poor execution: Overtime $10,000, No-show backfill $7,500, Rework and redeliveries $3,000, Training churn $2,000, Supplies waste $1,500, Other $1,000.
+
+Calculate: (1) total (2) each category's share (3) cumulative percent for the top two (4) where you would focus and why.`,
+answer:`(1) Total = $25,000.
+(2) Overtime 40%, Backfill 30%, Rework 12%, Training 8%, Supplies 6%, Other 4%.
+(3) Top two = $17,500 = 70% cumulative.
+(4) Focus on overtime and backfill. They are tied (both come from scheduling and attendance), so one fix, such as a better schedule plus a reliable on-call list, may address both. Rework at 12% is the next target but only after the top two.`},
+reflect:'What problem in your region is currently being treated as one big problem that should be split into pieces?',
+deepDive:{text:`Check MECE: can any item sit in two branches (overlap)? Is anything missing (gap)? Fix before you collect data.
+
+Hypothesis-driven approach: guess the answer early ("overtime is driven by Friday coverage") and design the quickest test. You will be wrong sometimes and that is fine; it is faster than gathering everything first.
+
+Structure a recommendation as: answer, three supporting reasons, the ask. One page.`,
+excel:[{title:'Pareto table in Excel',steps:[
+{label:'Columns',formula:'A: Cause | B: Amount (sorted large to small)'},
+{label:'Share and cumulative share',formula:'C2: =B2/SUM($B$2:$B$7)\nD2: =SUM($C$2:C2)'},
+{label:'Chart',formula:'Select A:B and D > Insert > Recommended Charts > Combo (bars for amount, line for cumulative % on secondary axis).'}],
+note:'Sort with =SORT(A2:B7,2,-1) so the table stays in order when numbers change.'}]},
+ask:'Give me an issue tree for "region margin is down 3 points" and show me how to find the top two causes.'},
+
+{day:25,track:'bridge',dur:'60 min',title:'Capstone: your region improvement plan',
+concept:`Today you pull the course together into one page a director could act on: where you are, the top levers, what each is worth, what you will do and how you will track it. This is the document that moves you from reporting numbers to owning them.
+
+A good plan has few levers, each with a dollar value, an owner, a date and a risk adjustment. Overpromise and you lose credibility; underpromise and you are not seen as a business partner.`,
+points:[
+'Start with the baseline: margin, EBITDA, top cost lines.',
+'Pick 3 to 4 levers. Each needs a number, an owner and a date.',
+'Risk-adjust the total (70% is a common planning haircut).',
+'Define the leading indicators you will watch weekly.',
+'End with the decision you need from leadership.'],
+exercise:{type:'Practice problem',text:`Levers (annual): (A) cut overtime 25% of $48,000, (B) reprice Property B by 10% on $6,200/month, (C) reduce no-show backfill by 20% of $36,000, (D) scheduling tool: $1,020/month savings for 12 months less the $6,000 cost.
+
+Calculate each lever, the total and a 70% risk-adjusted total.`,
+answer:`A: 0.25 x 48,000 = $12,000.
+B: 0.10 x 6,200 x 12 = $7,440.
+C: 0.20 x 36,000 = $7,200.
+D: 1,020 x 12 - 6,000 = $6,240 in year one.
+Total = $32,880. Risk-adjusted at 70% = $23,016.
+Note A, C and D overlap in the real world (all attack scheduling and attendance), so state that and haircut further or combine them. Present $23,016 as the planning number and $32,880 as the stretch.`},
+reflect:'If you could only do one lever this quarter, which one and why? Who needs to be convinced?',
+deepDive:{text:`Add a 30/60/90 day view: what ships in 30 days (quick wins), 60 (process changes), 90 (contract or investment decisions).
+
+Track leading indicators: overtime hours per week, fill rate of open shifts, packages per labor hour, missed windows. Lagging results (margin) follow.
+
+Keep the one-pager. Put detail in an appendix. Directors read the first page.`,
+excel:[{title:'Lever summary with risk adjustment',steps:[
+{label:'Table',formula:'A: Lever | B: Annual value | C: Realization % | D: Risk-adjusted\nA2: Overtime | 12000 | 70%\nA3: Reprice B | 7440 | 70%\nA4: Backfill | 7200 | 70%\nA5: Software | 6240 | 70%'},
+{label:'Risk-adjusted and totals',formula:'D2: =B2*C2\nB6: =SUM(B2:B5)\nD6: =SUM(D2:D5)'},
+{label:'Share of baseline EBITDA',formula:'=D6/(EBITDA*12)'}],
+note:'Different realization % per lever is more honest than one blanket number. Reprice is often lower than a cost cut.'}]},
+ask:'Help me turn my lever list into a one-page region improvement plan with owners, dates and weekly indicators.'}
+];
+
+const TRACKS=[
+{id:'fin',name:'Financial literacy & P&L',short:'Finance',color:'#1B4F72'},
+{id:'ops',name:'Operations management',short:'Ops',color:'#117A65'},
+{id:'lead',name:'Leadership & consulting',short:'Leadership',color:'#7D3C98'},
+{id:'fc',name:'Forecasting & modeling',short:'Forecast',color:'#B9770E'},
+{id:'cost',name:'Strategic cost management',short:'Cost',color:'#A93226'},
+{id:'xl',name:'Advanced Excel',short:'Excel',color:'#1E8449'},
+{id:'tab',name:'Tableau & data',short:'Tableau',color:'#2471A3'},
+{id:'bridge',name:'Ops-to-finance bridge',short:'Bridge',color:'#6C3483'}
+];
+function Q(q,o,a,why){return {q:q,o:o,a:a,why:why};}
+const QUIZ={
+1:[Q('Revenue $142,000, labor $68,000, other direct $11,500. What is gross profit?',['$62,500','$74,000','$54,500','$130,500'],0,'Gross profit = revenue minus COGS: 142,000 - 68,000 - 11,500 = $62,500.'),
+ Q('Which line sits between gross profit and EBITDA?',['Operating expenses','Taxes','Interest income','Depreciation of revenue'],0,'EBITDA = gross profit minus operating expenses (before interest, taxes, depreciation and amortization).')],
+2:[Q('In a process with several steps, what limits total output?',['The slowest step (the constraint)','The average step','The fastest step','The first step'],0,'Output is set by the constraint. Improving other steps just builds a pile in front of it.'),
+ Q('Which is an example of a leading indicator for missed delivery windows?',['Percent of carts staged before the window','Last month missed windows','Quarterly margin','Annual turnover'],0,'Leading indicators change before the result does and give you time to act.')],
+3:[Q('Which action most reliably reduces no-shows in a part-time hourly team?',['Clear schedules posted early with a backup list','Longer shifts','More paperwork','Removing breaks'],0,'Predictable schedules and a backup system address the most common causes of no-shows.'),
+ Q('Why do 1:1s matter more with part-time staff?',['You see them rarely, so each touchpoint counts','They replace pay','They are required by law','They shorten shifts'],0,'Limited hours means fewer natural interactions. A short regular 1:1 keeps expectations and engagement clear.')],
+4:[Q('Actual labor $72,000 vs budget $68,000. Is the variance favorable?',['No, $4,000 unfavorable','Yes, $4,000 favorable','No, $72,000 unfavorable','Yes, 5.9% favorable'],0,'For a cost, actual above budget is unfavorable.'),
+ Q('What should a good variance explanation include?',['Driver, cause, and what you are doing about it','Only the amount','Who to blame','A longer spreadsheet'],0,'Say what moved, why, and the action. Numbers alone do not tell leadership what to expect next.')],
+5:[Q('Which function replaces VLOOKUP in modern Excel?',['XLOOKUP','COUNTIF','TEXT','ROUND'],0,'XLOOKUP looks left or right and defaults to exact match.'),
+ Q('You want total hours for one property. Best function?',['SUMIFS','COUNT','AVERAGE','LEN'],0,'SUMIFS adds a range when conditions match.')],
+6:[Q('Which is the simplest forecast that respects weekly patterns?',['Average of the same weekday over recent weeks','Last week total','A random guess','Annual average divided by 365'],0,'Day-of-week averages capture the seasonality most ops teams see.'),
+ Q('Forecast 480, actual 540. What is the percent error vs actual?',['11.1%','12.5%','60%','6%'],0,'Error = (540-480)/540 = 11.1%. Be consistent on the denominator you use.')],
+7:[Q('Which cost is variable for a delivery operation?',['Hourly labor tied to volume','Software license','Office rent','Insurance premium'],0,'Variable costs move with volume or hours. Licenses, rent and insurance stay about the same in the short run.'),
+ Q('Why does the fixed vs variable split matter?',['It shows how margin changes when volume changes','It sets payroll dates','It changes tax rates','It replaces a budget'],0,'High fixed cost means volume swings change margin a lot.')],
+8:[Q('A change adds 3 hours/week at $18 loaded 12%. Approx monthly cost (4.33 weeks)?',['$262','$54','$233','$300'],0,'3 x 4.33 x 18 x 1.12 = $261.9.'),
+ Q('Best way to start a decision conversation with finance?',['State the dollar impact first','Describe the process first','Ask for approval first','Apologize'],0,'Lead with the number and the decision, then support it.')],
+9:[Q('What marks the shift from execution to direction?',['Setting priorities and systems instead of doing the work','Working longer hours','Avoiding detail','Signing more forms'],0,'Direction means building systems others can run.'),
+ Q('Which is delegation?',['Leader sets outcome and limit, person decides how','Leader tells every step','Leader does it','Leader asks for daily reports on everything'],0,'Delegate outcomes with limits. Steps stay with the person.')],
+10:[Q('Overtime at 1.5x costs how much more than straight time per hour?',['50% more','150% more','25% more','Same'],0,'Premium is half the base rate on top of base.'),
+ Q('Why is labor the biggest P&L lever for a liaison operation?',['It is the largest cost and the most controllable','It is fixed','It does not change','It is a tax'],0,'Labor is usually the biggest cost and flexes with scheduling decisions.')],
+11:[Q('Best practice for a labor cost model?',['Inputs in one block, formulas reference them','Type numbers into formulas','One huge formula','No labels'],0,'Separating inputs from calculations makes the model easy to change and audit.'),
+ Q('What does =SUMPRODUCT(hours,rate) return?',['Total wages','Average rate','Max rate','Count of rows'],0,'It multiplies each pair and adds the results.')],
+12:[Q('In Tableau, dimensions are usually:',['Categories you slice by','Numbers you sum','Colors','Filters only'],0,'Dimensions are categories (property, date). Measures are numbers.'),
+ Q('A good first ops dashboard has:',['A few KPIs, a trend and exceptions','Every chart possible','Raw data only','No titles'],0,'Keep it focused so the story is visible fast.')],
+13:[Q('Forecast 600 packages, productivity 9/hr. Hours needed?',['66.7','54','600','9'],0,'600 / 9 = 66.7 hours.'),
+ Q('Why add a buffer to the staffing calculation?',['Variance in volume and productivity','To pay more','To reduce hours','It is required by law'],0,'Demand and productivity vary. A small buffer protects service.')],
+14:[Q('Strategic cost cutting means:',['Cutting where it hurts value least','Cutting everything equally','Cutting training first','Freezing pay'],0,'Cut low-value cost, protect what drives service and retention.'),
+ Q('A cost that looks small but repeats weekly is:',['Worth annualizing','Ignorable','Always fixed','A tax'],0,'Annualize small repeating costs to see the real size.')],
+15:[Q('What opens a strong region review?',['The headline, then support','Every detail','Apologies','A long history'],0,'Answer first. Leaders read the top of the page.'),
+ Q('What should every number in a review answer?',['So what and now what','How long','Who made it','Where it was saved'],0,'Impact and action turn numbers into decisions.')],
+16:[Q('Why 4.33 weeks per month?',['52 weeks / 12 months','4 weeks plus a day','Calendar average of 31 days','It is a tax rule'],0,'52/12 = 4.33. Using 4 understates monthly labor by about 8%.'),
+ Q('Fee fixed. Hours up 10%. What happens to margin?',['It falls, labor cost rises while revenue is flat','It rises','No change','It doubles'],0,'Fixed revenue with higher cost means lower margin.')],
+17:[Q('Little\'s Law says work in system equals:',['Arrival rate x time in system','Capacity / rate','Hours x pay','Orders - deliveries'],0,'L = lambda x W.'),
+ Q('Peak-window utilization above ~85% means:',['Little room for variance','Perfect efficiency','Overstaffing','Nothing'],0,'High utilization leaves no buffer for no-shows or delays.')],
+18:[Q('A decision-rights table states:',['Who decides, who is consulted, who is informed','Pay rates','Shift times','Job titles'],0,'It makes decision ownership explicit.'),
+ Q('If a lead must ask you every time, the decision is:',['Not really delegated','Fully delegated','Automated','Optional'],0,'Real delegation includes a limit and trust to decide within it.')],
+19:[Q('What does LET do?',['Names intermediate values in a formula','Locks cells','Creates a chart','Deletes rows'],0,'LET stores names so a formula reads clearly and calculates once.'),
+ Q('Best tool to repeat the same weekly export clean-up?',['Power Query','Manual find and replace','Copy paste','Merge cells'],0,'Power Query records steps and re-runs them on refresh.')],
+20:[Q('A FIXED LOD expression computes:',['At the dimensions you specify, regardless of the view','Only on filtered data','Only on dates','Only on text'],0,'FIXED ignores the view detail and computes at the level you name.'),
+ Q('Why reconcile your first Tableau view to Excel?',['Confirm the logic is right before sharing','To slow down','To add colors','It is required to publish'],0,'Catch grain and filter errors early.')],
+21:[Q('Base EBITDA $20,000. Downside $12,250. What is the swing?',['$7,750','$32,250','$12,250','$20,000'],0,'20,000 - 12,250 = $7,750.'),
+ Q('Why attach an action to each scenario?',['So the team knows the response before it happens','To lengthen the deck','To change the base','To hide risk'],0,'Scenarios without actions are only predictions.')],
+22:[Q('Price floor formula?',['Cost / (1 - target margin)','Cost x (1 + margin)','Cost + margin','Fee x margin'],0,'Floor = cost / (1 - margin). Margin is a percent of price, not cost.'),
+ Q('Cost $4,950, target margin 35%. Price floor?',['$7,615','$6,683','$5,775','$8,250'],0,'4,950 / 0.65 = $7,615.')],
+23:[Q('Payback period = ?',['Investment / monthly net benefit','NPV / months','Benefit x months','Rate x cost'],0,'It is how long to recover the investment.'),
+ Q('Positive NPV means:',['Benefits beat the cost after discounting','The project is free','Payback is 0','Costs equal benefits'],0,'Value created above your required return.')],
+24:[Q('MECE means:',['Mutually exclusive, collectively exhaustive','Most efficient cost estimate','Margin, expenses, cost, earnings','Manage, execute, check, evaluate'],0,'Branches that do not overlap and leave no gaps.'),
+ Q('Pareto analysis helps you find:',['The few causes behind most of the impact','The average','The newest issue','The cheapest fix'],0,'Often ~20% of causes produce ~80% of effect. Sort and check cumulative percent.')],
+25:[Q('Why risk-adjust a lever total?',['Not all benefits are fully realized','To lower taxes','To change baseline','It is a formality'],0,'A realization haircut makes the plan credible.'),
+ Q('What should the end of a plan include?',['The decision you need from leadership','An apology','More data','A glossary'],0,'End with a clear ask.')]
+};
+const LC={
+1:'Reading a P&L fluently is the entry ticket to every Director-track role. Finance partners will take you seriously the first time you explain a line without being asked.',
+2:'Systems thinking is how operators become GMs. You stop fixing steps and start designing flow.',
+3:'Leaders of hourly teams who hold retention are scarce and valued. This is a transferable skill in any labor-heavy business.',
+4:'Variance commentary is the core output of FP&A and BizOps. Doing it well makes an ops-to-finance pivot realistic.',
+5:'Excel fluency is the fastest visible skill. Analysts and directors both get judged on the first model they hand over.',
+6:'Forecasting turns you from reactive to planning. Planning authority is what separates a manager from a director.',
+7:'Understanding fixed versus variable cost is required for any P&L-owner role and for pricing decisions.',
+8:'Putting a dollar sign on decisions is the habit that gets ops leaders invited to budget meetings.',
+9:'The shift to directing through others is the core test for Senior Manager and Director promotion.',
+10:'Labor cost mastery is the single most relevant financial skill for service-business operators.',
+11:'A clean labor model is a portfolio piece. It can show up in a promotion packet or an interview.',
+12:'Tableau skills open analytics, BizOps and reporting-lead paths and make you self-sufficient on data.',
+13:'Linking forecast to staffing is what workforce planning and ops-planning roles do all day.',
+14:'Strategic cost work is the bridge into ops finance and continuous improvement.',
+15:'Presenting your region with a clear narrative is a leadership signal. It is the skill most often missing in manager-to-director candidates.',
+16:'Driver-based budgeting is a FP&A core method. Fluency here makes you credible with finance partners.',
+17:'Capacity and constraint analysis is the foundation of ops excellence and consulting roles.',
+18:'Decision rights and delegation are the core of Director readiness. Show you can scale beyond yourself.',
+19:'Advanced Excel moves you from user to builder. Builders get pulled into analytics and BizOps work.',
+20:'Calculated fields and LOD are what separate Tableau users from analysts, and they are interview-testable.',
+21:'Scenario work is a standard FP&A and strategy deliverable and a strong senior-ops differentiator.',
+22:'Contract economics is how GMs and account leaders protect margin. It also makes you valuable in commercial roles.',
+23:'Business-case writing is how people get investments approved. It is a key skill for Director and Program roles.',
+24:'Issue trees and Pareto are consulting basics. They make your problem-solving visible to leadership.',
+25:'A region improvement plan is your promotion case in document form. Keep it updated every quarter.'
+};
+
+const CAREER_PATHS=[
+{id:'dir',title:'Director of Operations (multi-region)',tag:'Most direct',
+summary:'Own several regions or a whole business line. Judged on P&L, people leaders and consistency across sites.',
+fit:{fin:4,ops:4,lead:4,fc:3,cost:3,xl:3,tab:2,bridge:4},
+time:'Often 2-4 years after Regional Manager if you own a P&L and develop successors. Directional, not a promise.',
+real:'High if your employer has a ladder above region level. Promotion usually follows a visible P&L result plus a ready successor.',
+moves:['Own a monthly region P&L review with finance','Develop a team lead who can run day-to-day without you','Lead one cross-region initiative with a measured result','Ask your director which 2 gaps stand between you and their job'],
+titles:['Senior Regional Manager','Director of Operations','Senior Director, Operations','VP Operations'],
+certs:['Lean Six Sigma Green Belt','CMA (optional, finance depth)','Executive leadership program (company or university)'],
+risk:'Depends on your company having an open role. If the ladder is crowded, a lateral move to a larger business may be faster.',
+bring:'Your hourly-workforce management and multi-site service experience transfer well to any labor-intensive operation.'},
+{id:'gm',title:'General Manager / Business Unit Leader',tag:'P&L owner',
+summary:'Run a whole business line end to end: sales, delivery, finance, people.',
+fit:{fin:5,ops:4,lead:5,fc:4,cost:4,xl:3,tab:2,bridge:5},
+time:'Typically a longer path (4-7 years) and often needs commercial exposure.',
+real:'Realistic if you add commercial skills: pricing, client management, renewals. Ops-only leaders usually need that bridge.',
+moves:['Lead a client renewal negotiation with a price-floor analysis','Sit in on a pricing or proposal review','Ask for a stretch assignment that touches revenue','Build a relationship with your head of sales or client success'],
+titles:['Regional GM','Market GM','Business Unit Head'],
+certs:['Financial management for non-financial leaders (university exec ed)','Negotiation program'],
+risk:'Revenue accountability is a different muscle. Expect to be uncomfortable in the first commercial cycle.',
+bring:'You already own cost and delivery. Adding pricing and client work completes the picture.'},
+{id:'bizops',title:'Business Operations / Strategy & Operations',tag:'Pivot',
+summary:'Work with executives on planning, performance and cross-functional projects. Heavy on analysis and communication.',
+fit:{fin:4,ops:3,lead:4,fc:4,cost:4,xl:5,tab:4,bridge:4},
+time:'A move can happen in 12-24 months if you can show analytical projects. Often a lateral entry with a role change.',
+real:'Realistic at companies with a BizOps or strategy team. Your ops credibility is the asset; the analysis portfolio is the gap.',
+moves:['Build 2 portfolio pieces: scenario model and a Tableau dashboard','Volunteer for a cross-functional analysis','Network with a BizOps lead for an informational chat','Practice a one-page recommendation memo'],
+titles:['Business Operations Manager','Strategy & Ops Manager','Chief of Staff (some orgs)'],
+certs:['Tableau Certified Data Analyst','Microsoft Excel Expert (MO-211)','PL-300 Power BI (optional)'],
+risk:'Some roles pay less at entry or sit at a lower level than your current one. Compare total path, not title.',
+bring:'Ground-level knowledge of what actually happens in operations is rare among analysts.'},
+{id:'opsfin',title:'Operations Finance / FP&A Business Partner',tag:'Pivot',
+summary:'Finance partner to an operating group: budgets, forecasts, variance and decision support.',
+fit:{fin:5,ops:3,lead:3,fc:5,cost:5,xl:5,tab:3,bridge:5},
+time:'12-30 months, longer if you want a formal finance title with no finance degree. Directional.',
+real:'Realistic as an ops-finance partner role at a company that values operators in finance. Hardest part is the accounting vocabulary.',
+moves:['Shadow your finance partner through one month-end close','Own the monthly variance commentary for your region','Take an accounting fundamentals course','Build a driver-based budget for your region and present it'],
+titles:['Operations Finance Analyst','FP&A Business Partner','Senior Finance Manager, Operations'],
+certs:['CFI FMVA','CMA (IMA)','Accounting fundamentals course'],
+risk:'May require an entry-level step on the finance ladder. Ask how quickly operators advance in that team.',
+bring:'You understand the business behind the numbers, which finance teams often lack.'},
+{id:'acct',title:'Client Success / Account Management',tag:'Adjacent',
+summary:'Own client relationships, renewals and service performance for key accounts.',
+fit:{fin:3,ops:4,lead:4,fc:2,cost:3,xl:3,tab:3,bridge:4},
+time:'6-18 months to move laterally if you already work with client contacts.',
+real:'Realistic. Property and building contacts already know your work. A track record on renewals matters most.',
+moves:['Lead the next QBR for one account','Track and show renewal outcomes','Learn pricing and contract terms','Ask to shadow a renewal negotiation'],
+titles:['Senior Account Manager','Client Success Director','Regional Account Director'],
+certs:['Customer success certification (optional)','Negotiation program'],
+risk:'Compensation can include variable pay. Understand the model before moving.',
+bring:'Ops credibility in the client room is hard to fake.'},
+{id:'pm',title:'Program / Project Management',tag:'Adjacent',
+summary:'Deliver rollouts: new technology, new service lines, site launches.',
+fit:{fin:3,ops:4,lead:4,fc:3,cost:3,xl:4,tab:3,bridge:3},
+time:'6-18 months. Fast if you already lead launches or transitions.',
+real:'Realistic and portable across industries.',
+moves:['Run one launch end to end with a written plan and result','Study PMP or equivalent basics','Create a business case for the next initiative','Document lessons learned'],
+titles:['Program Manager','Senior Program Manager','Director of Programs'],
+certs:['PMP (PMI)','CAPM for earlier stage','Agile fundamentals'],
+risk:'Can drift away from P&L ownership. Choose programs tied to financial results.',
+bring:'Launches in live operations teach you risk that classroom PMs lack.'},
+{id:'ci',title:'Continuous Improvement / Process Excellence',tag:'Specialist',
+summary:'Find and fix process problems using Lean, Six Sigma and data.',
+fit:{fin:3,ops:5,lead:3,fc:3,cost:4,xl:4,tab:4,bridge:3},
+time:'6-18 months, faster with a Green Belt and one documented project.',
+real:'Realistic. Projects with dollar savings are the proof.',
+moves:['Complete a Green Belt and one project with measured savings','Use Pareto and issue trees on a live problem','Write the project as a one-page story','Share results with finance for credibility'],
+titles:['CI Manager','Process Excellence Lead','Director of Continuous Improvement'],
+certs:['Lean Six Sigma Green Belt','Black Belt (later)'],
+risk:'Specialist ladders can be narrower. Keep one foot in operations.',
+bring:'You already see real friction daily, which is where good projects start.'},
+{id:'consult',title:'Operations Consulting',tag:'Stretch',
+summary:'Advise other companies on operations and cost. Project work, structured problem solving, client presentations.',
+fit:{fin:4,ops:4,lead:5,fc:4,cost:5,xl:5,tab:4,bridge:5},
+time:'Longer runway, often 2-4 years of portfolio building. Boutique or independent practice is more accessible than large firms.',
+real:'Possible, harder at big firms without credentials. Boutiques and independent work in niche services are the realistic entry points.',
+moves:['Build a case-study portfolio from your region improvement plan','Practice issue trees and write memos','Take on side analysis for a peer region','Network with consultants in your industry'],
+titles:['Operations Consultant','Senior Associate (boutique)','Independent advisor'],
+certs:['Lean Six Sigma','PMP or CMA (depending on niche)'],
+risk:'Income can be uneven and travel heavy. Test with a small engagement first.',
+bring:'Hands-on credibility with hourly workforces is rare among consultants.'}
+];
+const LADDER=[
+{lvl:'Today',title:'Regional Operations Manager',
+need:'Reliable execution, clean reporting, a stable team.',
+proof:['Hit service targets for 3 straight months','Explain every variance line without notes'],
+skills:{fin:3,ops:4,lead:3,fc:2,cost:2,xl:3,tab:2,bridge:2}},
+{lvl:'Next',title:'Senior Regional Manager (or multi-region lead)',
+need:'Own the P&L, build successors, show a repeatable improvement.',
+proof:['Monthly P&L review with finance','One cost or margin initiative with measured dollars','A team lead who runs a shift without you'],
+skills:{fin:4,ops:4,lead:4,fc:3,cost:3,xl:4,tab:3,bridge:3}},
+{lvl:'Then',title:'Director of Operations',
+need:'Lead leaders, set budget and forecast, manage upward and across.',
+proof:['Annual budget built and defended','Region-wide plan delivered','Cross-functional project led'],
+skills:{fin:4,ops:4,lead:5,fc:4,cost:4,xl:4,tab:3,bridge:4}},
+{lvl:'Later',title:'Senior Director / VP Operations',
+need:'Strategy, multi-year planning, executive communication.',
+proof:['Multi-year plan with investment cases','Org designed and developed','Seat in executive planning'],
+skills:{fin:5,ops:5,lead:5,fc:4,cost:5,xl:4,tab:3,bridge:5}}
+];
+const MILESTONES=[
+{id:'m1',when:'30 days',title:'Build your region P&L in Excel',desc:'One tab, inputs separate from formulas, reconciled to the finance report.',track:'fin'},
+{id:'m2',when:'30 days',title:'Write variance commentary for last month',desc:'Three lines: what moved, why, what you are doing.',track:'fin'},
+{id:'m3',when:'30 days',title:'Draw your constraint map',desc:'Identify the one step that limits output in your busiest window.',track:'ops'},
+{id:'m4',when:'60 days',title:'Document decision rights with your leads',desc:'Five decisions, limits, and a weekly review.',track:'lead'},
+{id:'m5',when:'60 days',title:'Build a driver-based budget',desc:'Hours, rate, burden and supplies as named inputs.',track:'fc'},
+{id:'m6',when:'60 days',title:'Ask your finance partner for 30 minutes',desc:'Learn how your numbers get built and what they wish ops understood.',track:'bridge'},
+{id:'m7',when:'60 days',title:'Create your first Tableau dashboard',desc:'KPI strip, trend, exceptions. Reconciled to Excel.',track:'tab'},
+{id:'m8',when:'90 days',title:'Present a business case',desc:'One page: cost, benefit, payback, risk, ask.',track:'bridge'},
+{id:'m9',when:'90 days',title:'Run a Pareto on your biggest cost',desc:'Find the top two causes and one action for each.',track:'cost'},
+{id:'m10',when:'90 days',title:'Run a scenario review with your director',desc:'Base, downside, upside, with triggers and actions.',track:'fc'},
+{id:'m11',when:'6 months',title:'Calculate the price floor on every property',desc:'Identify the bottom 20% by margin and a plan for each.',track:'cost'},
+{id:'m12',when:'6 months',title:'Develop a successor for a shift or a site',desc:'A lead who can run the day without you.',track:'lead'},
+{id:'m13',when:'6 months',title:'Automate one weekly report with Power Query',desc:'Refresh in one click.',track:'xl'},
+{id:'m14',when:'6 months',title:'Deliver a measured improvement',desc:'Dollar value tracked for three months.',track:'ops'},
+{id:'m15',when:'12 months',title:'Own an annual budget and forecast',desc:'Build, defend and track vs actuals.',track:'fin'},
+{id:'m16',when:'12 months',title:'Complete one certification',desc:'Lean Six Sigma Green Belt, Tableau Data Analyst or similar.',track:'lead'},
+{id:'m17',when:'12 months',title:'Hold a career conversation with your director',desc:'Agree on 2 gaps and a timeline.',track:'lead'},
+{id:'m18',when:'12 months',title:'Publish your region improvement plan',desc:'One page, quarterly refresh.',track:'bridge'}
+];
+const RESOURCES=[
+{c:'Finance & P&L',t:'Financial Intelligence',by:'Karen Berman & Joe Knight',type:'Book',lvl:'Start',tr:'fin',why:'Plain-language finance for managers. The best first read for P&L ownership.'},
+{c:'Finance & P&L',t:'Financial Statements: A Step-by-Step Guide',by:'Thomas Ittelson',type:'Book',lvl:'Start',tr:'fin',why:'Teaches how the three statements connect, with simple examples.'},
+{c:'Finance & P&L',t:'Corporate Finance Institute: FMVA program',by:'CFI',type:'Course / cert',lvl:'Advanced',tr:'fin',why:'Structured modeling and valuation. Good if you aim for ops finance or FP&A.'},
+{c:'Finance & P&L',t:'Certified Management Accountant (CMA)',by:'IMA',type:'Certification',lvl:'Advanced',tr:'fin',why:'Management accounting credential that respects operators. Substantial time commitment.'},
+{c:'Finance & P&L',t:'Accounting fundamentals course on Coursera or edX',by:'University providers',type:'Course',lvl:'Start',tr:'fin',why:'Fills vocabulary gaps. Check current course listings.'},
+{c:'Operations',t:'The Goal',by:'Eliyahu Goldratt',type:'Book',lvl:'Start',tr:'ops',why:'Constraints and throughput, told as a story. Pairs with Day 17.'},
+{c:'Operations',t:'Factory Physics',by:'Hopp & Spearman',type:'Book',lvl:'Advanced',tr:'ops',why:'Rigorous treatment of variability, capacity and flow. Dense but valuable.'},
+{c:'Operations',t:'Lean Six Sigma Green Belt',by:'ASQ, IASSC or university providers',type:'Certification',lvl:'Intermediate',tr:'ops',why:'Gives you a project method and a credential. Pick a provider with a real project requirement.'},
+{c:'Operations',t:'Operations Management',by:'Heizer, Render & Munson (or Jacobs & Chase)',type:'Textbook',lvl:'Intermediate',tr:'ops',why:'Reference for capacity, scheduling and quality.'},
+{c:'Operations',t:'APICS / ASCM CPIM or CSCP',by:'ASCM',type:'Certification',lvl:'Advanced',tr:'ops',why:'Useful if you move toward planning or supply chain.'},
+{c:'Leadership',t:'High Output Management',by:'Andy Grove',type:'Book',lvl:'Intermediate',tr:'lead',why:'Management as leverage. Strong on 1:1s and indicators.'},
+{c:'Leadership',t:'Turn the Ship Around!',by:'L. David Marquet',type:'Book',lvl:'Start',tr:'lead',why:'Pushing decision rights down. Pairs with Day 18.'},
+{c:'Leadership',t:'Radical Candor',by:'Kim Scott',type:'Book',lvl:'Start',tr:'lead',why:'Feedback that is direct and caring.'},
+{c:'Leadership',t:'Crucial Conversations',by:'Patterson, Grenny, McMillan, Switzler',type:'Book',lvl:'Start',tr:'lead',why:'Tools for high-stakes conversations, including with your own leaders.'},
+{c:'Leadership',t:'Good Strategy Bad Strategy',by:'Richard Rumelt',type:'Book',lvl:'Intermediate',tr:'lead',why:'What strategy actually is. Useful for Director-level thinking.'},
+{c:'Leadership',t:'The Pyramid Principle',by:'Barbara Minto',type:'Book',lvl:'Intermediate',tr:'lead',why:'Structuring writing and recommendations: answer first. Pairs with Day 24.'},
+{c:'Forecasting & modeling',t:'Forecasting: Principles and Practice',by:'Hyndman & Athanasopoulos (free online)',type:'Book',lvl:'Advanced',tr:'fc',why:'The standard practical text on time-series forecasting. Search the title to find the free edition.'},
+{c:'Forecasting & modeling',t:'Business Analytics course',by:'Wharton / university MOOC providers',type:'Course',lvl:'Intermediate',tr:'fc',why:'Check current offerings for a forecasting and analytics sequence.'},
+{c:'Forecasting & modeling',t:'Financial Modeling Best Practices (FAST standard)',by:'FAST Standard Organisation',type:'Standard',lvl:'Advanced',tr:'fc',why:'How professional modelers structure workbooks. Free to read.'},
+{c:'Excel',t:'M is for (Data) Monkey',by:'Ken Puls & Miguel Escobar',type:'Book',lvl:'Intermediate',tr:'xl',why:'The best practical Power Query book for business users.'},
+{c:'Excel',t:'Microsoft Excel Data Analysis and Business Modeling',by:'Wayne Winston',type:'Book',lvl:'Intermediate',tr:'xl',why:'Modeling techniques with business examples.'},
+{c:'Excel',t:'ExcelIsFun (YouTube)',by:'Mike Girvin',type:'Video',lvl:'Start',tr:'xl',why:'Huge free library. Search by function.'},
+{c:'Excel',t:'Leila Gharani (YouTube)',by:'Leila Gharani',type:'Video',lvl:'Intermediate',tr:'xl',why:'Clear lessons on dynamic arrays, LET and Power Query.'},
+{c:'Excel',t:'Chandoo.org',by:'Chandoo',type:'Website',lvl:'Intermediate',tr:'xl',why:'Dashboards and formula tutorials.'},
+{c:'Excel',t:'Microsoft Excel Expert (MO-211)',by:'Microsoft',type:'Certification',lvl:'Intermediate',tr:'xl',why:'A concrete credential if you want proof of skill.'},
+{c:'Tableau & data',t:'Tableau Public (free)',by:'Tableau',type:'Tool',lvl:'Start',tr:'tab',why:'Practice with public data. Build a portfolio.'},
+{c:'Tableau & data',t:'Practical Tableau',by:'Ryan Sleeper',type:'Book',lvl:'Intermediate',tr:'tab',why:'Clear guidance on design and calculations.'},
+{c:'Tableau & data',t:'Storytelling with Data',by:'Cole Nussbaumer Knaflic',type:'Book',lvl:'Start',tr:'tab',why:'Choosing and simplifying charts so the message lands.'},
+{c:'Tableau & data',t:'Makeover Monday',by:'Community project',type:'Practice',lvl:'Intermediate',tr:'tab',why:'Weekly dataset to practice. Good for building a portfolio.'},
+{c:'Tableau & data',t:'Tableau Certified Data Analyst',by:'Tableau',type:'Certification',lvl:'Advanced',tr:'tab',why:'Recognized credential for analytics-leaning roles.'},
+{c:'Bridge & career',t:'Cost accounting basics for operations',by:'Search your library or MOOC provider',type:'Course',lvl:'Intermediate',tr:'bridge',why:'Teaches cost behavior, allocation and contribution margin.'},
+{c:'Bridge & career',t:'Informational interviews',by:'You',type:'Action',lvl:'Start',tr:'bridge',why:'Two 20-minute conversations a month with people in the roles you are considering.'},
+{c:'Bridge & career',t:'Finance partner shadowing',by:'Your finance team',type:'Action',lvl:'Start',tr:'bridge',why:'Sit in on a month-end close. Ask what they need from ops.'},
+{c:'Bridge & career',t:'PMP (Project Management Professional)',by:'PMI',type:'Certification',lvl:'Advanced',tr:'bridge',why:'Relevant for program management paths.'}
+];
+const CALCS=[
+{id:'c1',title:'Property margin',desc:'Labor, supplies and margin for a fixed-fee property.',
+in:[['fee','Monthly fee',9800,'usd'],['hrs','Hours per week',62,'n'],['rate','Hourly rate',18,'usd'],['bur','Burden %',12,'pct'],['sup','Supplies per month',350,'usd']],
+f:function(v){var h=v.hrs*4.33,lab=h*v.rate*(1+v.bur/100),c=lab+v.sup,gp=v.fee-c;return [['Monthly hours',h,'n'],['Loaded labor',lab,'usd'],['Total direct cost',c,'usd'],['Gross profit',gp,'usd'],['Gross margin',v.fee?gp/v.fee*100:0,'pct']];},
+x:'Hours: =B2*4.33\nLoaded labor: =B2*4.33*B3*(1+B4)\nCost: =labor+B5\nGP: =B1-cost\nMargin: =GP/B1'},
+{id:'c2',title:'Price floor',desc:'The fee needed to hit a target margin.',
+in:[['cost','Direct cost per month',4950,'usd'],['fee','Current fee',6200,'usd'],['tm','Target margin %',35,'pct']],
+f:function(v){var fl=v.cost/(1-v.tm/100);return [['Current margin',v.fee?(v.fee-v.cost)/v.fee*100:0,'pct'],['Price floor',fl,'usd'],['Increase needed',v.fee?Math.max(0,fl/v.fee-1)*100:0,'pct']];},
+x:'Floor: =B1/(1-B3)\nCurrent margin: =(B2-B1)/B2\nIncrease: =MAX(0,floor/B2-1)'},
+{id:'c3',title:'Payback and NPV',desc:'Test an investment before you ask for it.',
+in:[['inv','Investment',6000,'usd'],['ben','Monthly benefit',1020,'usd'],['r','Annual discount rate %',10,'pct'],['n','Months',12,'n']],
+f:function(v){var r=v.r/100/12,pv=0,i;for(i=1;i<=v.n;i++){pv+=v.ben/Math.pow(1+r,i);}return [['Payback (months)',v.ben?v.inv/v.ben:0,'n'],['NPV',pv-v.inv,'usd'],['Total undiscounted benefit',v.ben*v.n,'usd']];},
+x:'Payback: =B1/B2\nNPV: =PV(B3/12,B4,-B2)-B1'},
+{id:'c4',title:'Overtime premium',desc:'The extra cost of overtime compared with straight time.',
+in:[['ot','Overtime hours',20,'n'],['rate','Base hourly rate',18,'usd'],['mult','Overtime multiplier',1.5,'n'],['bur','Burden %',12,'pct']],
+f:function(v){var st=v.ot*v.rate*(1+v.bur/100),o=v.ot*v.rate*v.mult*(1+v.bur/100);return [['Straight-time cost',st,'usd'],['Overtime cost',o,'usd'],['Premium paid',o-st,'usd'],['Premium per year (x52)',(o-st)*52,'usd']];},
+x:'Premium: =B1*B2*(B3-1)*(1+B4)\nAnnual: =premium*52'},
+{id:'c5',title:'Window capacity',desc:'Can your crew clear the window?',
+in:[['p','Liaisons',2,'n'],['rate','Deliveries per liaison-hour',9,'n'],['h','Window hours',2,'n'],['pk','Packages',52,'n']],
+f:function(v){var cap=v.p*v.rate*v.h,need=v.rate*v.h?Math.ceil(v.pk/(v.rate*v.h)):0;return [['Window capacity',cap,'n'],['Left over',Math.max(0,v.pk-cap),'n'],['Liaisons needed',need,'n'],['Utilization at current crew',cap?v.pk/cap*100:0,'pct']];},
+x:'Capacity: =B1*B2*B3\nNeeded: =ROUNDUP(B4/(B2*B3),0)'},
+{id:'c6',title:'Variance',desc:'Favorable or unfavorable, in dollars and percent.',
+in:[['act','Actual',72000,'usd'],['bud','Budget',68000,'usd'],['kind','Type (1 = cost, 0 = revenue)',1,'n']],
+f:function(v){var d=v.act-v.bud,fav=v.kind?d<=0:d>=0;return [['Variance',d,'usd'],['Variance %',v.bud?d/v.bud*100:0,'pct'],['Result',fav?'Favorable':'Unfavorable','t']];},
+x:'Variance: =B1-B2\nPercent: =(B1-B2)/B2\nCost flag: =IF(B1<=B2,"Favorable","Unfavorable")'},
+{id:'c7',title:'Break-even volume',desc:'Volume needed to cover fixed cost.',
+in:[['fx','Fixed cost per month',9000,'usd'],['pr','Price per package',3.5,'usd'],['vc','Variable cost per package',2.1,'usd']],
+f:function(v){var cm=v.pr-v.vc;return [['Contribution per package',cm,'usd'],['Break-even packages',cm>0?v.fx/cm:0,'n'],['Contribution margin',v.pr?cm/v.pr*100:0,'pct']];},
+x:'Contribution: =B2-B3\nBreak-even: =B1/(B2-B3)'},
+{id:'c8',title:'Turnover cost',desc:'The yearly cost of turnover on your team.',
+in:[['hc','Headcount',24,'n'],['t','Annual turnover %',60,'pct'],['c','Cost per replacement',1200,'usd']],
+f:function(v){var l=v.hc*v.t/100;return [['People replaced per year',l,'n'],['Annual turnover cost',l*v.c,'usd']];},
+x:'Leavers: =B1*B2\nCost: =B1*B2*B3'}
+];
+const GLOSSARY1=[
+{term:'Driver-based budget',def:'A budget built from the operational drivers (hours, rate, volume) so changing one input updates the whole P&L.',formula:'Labor = Hours/wk x 4.33 x Rate x (1 + Burden)',track:'fc'},
+{term:'Burden rate',def:'The percentage added to wages for payroll taxes and other costs that scale with pay.',formula:'Loaded wage = Wage x (1 + Burden %)',track:'fin'},
+{term:"Little's Law",def:'Work in a system equals arrival rate times time in the system.',formula:'L = lambda x W',track:'ops'},
+{term:'Utilization',def:'Share of available capacity that is used. Peak windows above about 85% leave no buffer.',formula:'Utilization = Demand / Capacity',track:'ops'},
+{term:'Constraint (bottleneck)',def:'The step that limits total output. Improve it first.',formula:'Output = min(capacity of each step)',track:'ops'},
+{term:'Price floor',def:'The lowest fee that meets your target margin.',formula:'Floor = Cost / (1 - Target margin)',track:'cost'},
+{term:'Markup vs margin',def:'Markup is profit on cost. Margin is profit on price. They are not the same number.',formula:'Margin = Markup / (1 + Markup)',track:'cost'},
+{term:'Payback period',def:'Time to recover an investment from its benefits.',formula:'Payback = Investment / Monthly net benefit',track:'bridge'},
+{term:'NPV (Net Present Value)',def:'Value of future benefits discounted to today, minus the cost.',formula:'NPV = SUM(CF_t / (1+r)^t) - Investment',track:'bridge'},
+{term:'Sensitivity analysis',def:'Changing one driver at a time to see how much the result moves.',formula:'Swing = Result(high) - Result(low)',track:'fc'},
+{term:'Scenario analysis',def:'Defined combinations of drivers (base, downside, upside) with a plan for each.',formula:'Weighted = SUM(prob x result)',track:'fc'},
+{term:'MECE',def:'Mutually Exclusive, Collectively Exhaustive. A structure with no overlap and no gaps.',formula:'',track:'lead'},
+{term:'Pareto analysis',def:'Ranking causes by size to find the few that drive most of the result.',formula:'Cumulative % = running total / grand total',track:'lead'},
+{term:'LOD expression',def:'Tableau calculation at a level of detail different from the view.',formula:'{FIXED [Property] : SUM([Packages])}',track:'tab'},
+{term:'LET (Excel)',def:'Function that names values inside a formula so each is calculated once.',formula:'=LET(name,value,result)',track:'xl'},
+{term:'SUMPRODUCT',def:'Multiplies arrays and adds the results. Ideal for weighted totals.',formula:'=SUMPRODUCT(hours,rate)',track:'xl'},
+{term:'Decision rights',def:'A written statement of who decides, who is consulted and who is informed for each recurring decision.',formula:'',track:'lead'},
+{term:'Contribution margin',def:'What each unit contributes toward fixed cost and profit.',formula:'Contribution = Price - Variable cost',track:'cost'},
+{term:'Break-even volume',def:'Volume at which contribution covers fixed cost.',formula:'Break-even = Fixed cost / Contribution per unit',track:'cost'},
+{term:'Time value of money',def:'A dollar today is worth more than a dollar later. The basis of discounting.',formula:'PV = FV / (1 + r)^t',track:'bridge'}
+];
+
+CAREER_PATHS.forEach(function(p){p.sector=p.sector||'ops';p.mba=p.mba||'none';});
+function SCP(o){o.sector='sc';CAREER_PATHS.push(o);}
+SCP({id:'tm',mba:'none',title:'Transportation / Logistics Manager to Director',tag:'No MBA needed',
+summary:'Run carrier networks, lanes, routing and freight spend for a shipper or a 3PL/4PL. Your carrier sales and ops years are direct credit here.',
+fit:{fin:3,ops:5,lead:4,fc:3,cost:4,xl:4,tab:3,bridge:3},
+time:'Often 2-4 years to manager and 5-8 to director with results and certifications. Directional.',
+real:'High. This is the most direct use of your 3PL background, and experience plus a CLTD carries a lot of weight without an MBA.',
+bring:'You know carrier behavior, rate negotiation and what breaks on the road. Most operations people only learn that second-hand.',
+moves:['Quantify freight spend or on-time results from your 3PL years in a one-page story','Start CLTD prep','Learn TMS reporting and lane-level cost per mile','Build one carrier scorecard in Excel or Tableau'],
+titles:['Transportation Manager','Senior Transportation Manager','Director of Transportation','VP Logistics'],
+certs:['CLTD','Lean Six Sigma Green Belt','TIA CTB (brokerage side)'],
+risk:'Freight is cyclical. Titles are similar across employers but scope differs a lot, so compare freight spend managed.',
+mbaNote:'An MBA is not required to reach director. It becomes more useful at VP level or at large shippers that screen for it.'});
+SCP({id:'cp',mba:'none',title:'Transportation Procurement / Carrier Strategy',tag:'No MBA needed',
+summary:'Own carrier bids, contract rates, mode strategy and carrier relationships.',
+fit:{fin:4,ops:4,lead:3,fc:4,cost:5,xl:5,tab:3,bridge:4},
+time:'12-30 months to move in from carrier sales or ops. Directional.',
+real:'High if you can show rate analysis and negotiation outcomes. Carrier-side sales experience is an advantage because you know how the other side prices.',
+bring:'You have sat across the table. You can anticipate carrier positions and spot weak bids.',
+moves:['Build a rate benchmarking workbook (cost per mile, accessorials)','Learn RFP and bid-analysis structure','Take CLTD, then consider CPSM','Practice scenario analysis on a lane mix'],
+titles:['Transportation Procurement Analyst','Carrier Strategy Manager','Director, Transportation Procurement','Chief Procurement Officer (long term)'],
+certs:['CLTD','CPSM (ISM)','Advanced Excel / Power Query'],
+risk:'Often finance-heavy. Expect to be tested on modeling.',
+mbaNote:'MBA helps at the chief procurement and category leadership level, not for the first few steps.'});
+SCP({id:'am',mba:'none',title:'3PL / 4PL Account or Solutions Manager',tag:'No MBA needed',
+summary:'Own the customer relationship, scope the solution and protect margin on managed logistics accounts.',
+fit:{fin:4,ops:4,lead:4,fc:3,cost:4,xl:4,tab:3,bridge:5},
+time:'6-24 months laterally. Directional.',
+real:'High. Your Luxer P&L ownership plus 3PL sales history is a strong pairing for account leadership.',
+bring:'You understand both the sales conversation and the delivery constraints.',
+moves:['Write two account case studies with margin and service results','Learn contract structure and cost-plus vs fixed pricing','Practice a QBR presentation','Build a price-floor model for an account'],
+titles:['Account Manager','Senior Account Manager','Director of Client Solutions','VP Client Operations'],
+certs:['CLTD','CSCP (later)','Negotiation program'],
+risk:'Variable pay in some firms. Understand the plan before moving.',
+mbaNote:'Not needed to reach director. An MBA helps for GM and executive roles at large providers.'});
+SCP({id:'plan',mba:'none',title:'Supply Chain Planning (Demand / Supply / S&OP)',tag:'No MBA needed',
+summary:'Forecast demand, plan supply and run the monthly S&OP cycle for a manufacturer, retailer or distributor.',
+fit:{fin:4,ops:4,lead:3,fc:5,cost:4,xl:5,tab:4,bridge:4},
+time:'12-36 months to make the switch. Directional.',
+real:'Moderate to high. Planning usually wants CPIM or equivalent and analytics comfort. Your forecasting and Excel work in this course are direct preparation.',
+bring:'You understand how plans fail on the ground.',
+moves:['Finish the forecasting lessons and Excel track','Start CPIM Part 1','Build a demand forecast with error tracking (MAPE)','Learn S&OP basics'],
+titles:['Demand Planner','Supply Planning Manager','S&OP Manager','Director of Planning'],
+certs:['CPIM','CSCP','SQL basics'],
+risk:'Planning ladders can be narrower. Choose a company with S&OP maturity.',
+mbaNote:'MBA optional. It helps for director-plus roles that touch strategy and finance.'});
+SCP({id:'ana',mba:'none',title:'Supply Chain / Logistics Analytics',tag:'No MBA needed',
+summary:'Turn shipment, cost and service data into decisions: network analysis, cost-to-serve, performance dashboards.',
+fit:{fin:3,ops:4,lead:3,fc:4,cost:4,xl:5,tab:5,bridge:4},
+time:'6-18 months. Fastest if you show a portfolio. Directional.',
+real:'High. Portfolio pieces (dashboards, models) matter more than a degree here.',
+bring:'Domain knowledge makes your analysis more useful than a pure-data candidate.',
+moves:['Add SQL to your toolkit','Build a carrier and lane dashboard in Tableau Public','Earn Tableau Data Analyst or PL-300','Publish one cost-to-serve analysis'],
+titles:['Logistics Analyst','Senior Supply Chain Analyst','Analytics Manager','Director of Supply Chain Analytics'],
+certs:['Tableau Certified Data Analyst','PL-300','SQL course'],
+risk:'Pure analytics paths can drift from operations. Keep decision-making in scope.',
+mbaNote:'Not required. An MBA adds value if you aim to move from analytics into strategy or leadership.'});
+SCP({id:'fulf',mba:'none',title:'Fulfillment / Distribution Center Operations',tag:'No MBA needed',
+summary:'Lead warehouse, last-mile or fulfillment operations at scale: labor, throughput and service levels.',
+fit:{fin:3,ops:5,lead:5,fc:4,cost:4,xl:3,tab:3,bridge:3},
+time:'12-36 months to a site or regional leadership role. Directional.',
+real:'High. Managing a large part-time hourly workforce and delivery windows maps directly.',
+bring:'Labor planning for hourly staff, window-based delivery and resident or customer escalations.',
+moves:['Document a throughput improvement with dollars','Learn WMS metrics (units per labor hour, dock-to-stock)','Complete Lean Six Sigma Green Belt','Shadow a distribution center for a week'],
+titles:['Operations Manager','General Manager, Fulfillment','Regional Director of Operations','VP Fulfillment'],
+certs:['Lean Six Sigma Green Belt','CLTD','CSCP (later)'],
+risk:'Shift work and peak-season intensity at some employers.',
+mbaNote:'Not required through regional director. Helps for VP and enterprise roles.'});
+SCP({id:'netw',mba:'helps',title:'Network Design and Supply Chain Strategy',tag:'MBA helps',
+summary:'Decide where facilities go, how freight flows and what the network costs. Modeling and executive communication.',
+fit:{fin:5,ops:4,lead:4,fc:5,cost:5,xl:5,tab:4,bridge:5},
+time:'Typically after 12-24 months of analytics work, or via MBA internship and recruiting. Directional.',
+real:'Possible without an MBA with strong modeling, but corporate strategy teams and consulting often screen for the degree.',
+bring:'You know the operational reality behind the model assumptions.',
+moves:['Take a network-modeling course or tool training','Build a facility location and cost-to-serve model','Write a one-page strategy memo','Target an MBA with a supply chain concentration and recruiting for these roles'],
+titles:['Supply Chain Strategy Manager','Network Design Lead','Director, Supply Chain Strategy','VP Supply Chain'],
+certs:['CSCP','SCPro Level 2-3','Advanced analytics course'],
+risk:'Smaller number of roles. Competitive.',
+mbaNote:'This is where an MBA pays off most directly, mainly through recruiting access and strategy credibility.'});
+SCP({id:'dsc',mba:'helps',title:'Director to VP of Supply Chain (shipper side)',tag:'MBA helps',
+summary:'Lead end-to-end supply chain for a manufacturer or retailer: planning, logistics, procurement and fulfillment.',
+fit:{fin:5,ops:5,lead:5,fc:4,cost:5,xl:4,tab:3,bridge:5},
+time:'Often 8-15 years of progressive responsibility. Directional.',
+real:'Reachable without an MBA at some companies, but many large employers see it as a tie-breaker at VP and above.',
+bring:'Your 3PL view helps you buy and manage logistics well from the shipper side.',
+moves:['Broaden beyond transportation: planning, procurement, inventory','Get a P&L or cost-center ownership result','Complete CSCP and an MBA or exec program if the employer values it','Build a leadership bench'],
+titles:['Director of Supply Chain','Senior Director','VP Supply Chain','Chief Supply Chain Officer'],
+certs:['CSCP','SCPro','Executive education'],
+risk:'Breadth gaps are the main blocker. Specializing only in transportation can cap the path.',
+mbaNote:'MBA shortens the path at many large firms by signaling general management readiness.'});
+SCP({id:'proc',mba:'helps',title:'Chief Procurement / Strategic Sourcing Leadership',tag:'MBA helps',
+summary:'Lead category strategy, supplier management and total cost across the business.',
+fit:{fin:5,ops:4,lead:5,fc:4,cost:5,xl:4,tab:3,bridge:5},
+time:'Longer path. Often a decade-plus. Directional.',
+real:'Moderate. Needs broader category experience than freight alone, and many CPO roles favor an MBA or strong finance credentials.',
+bring:'Negotiation instincts and carrier market knowledge.',
+moves:['Add indirect or direct category exposure','Complete CPSM','Build a total-cost-of-ownership model','Work on supplier risk and contract strategy'],
+titles:['Category Manager','Director of Sourcing','VP Procurement','CPO'],
+certs:['CPSM','CSCP','Negotiation program'],
+risk:'Competitive at the top. Breadth matters.',
+mbaNote:'MBA often helps here because the work is finance and strategy heavy.'});
+SCP({id:'scc',mba:'required',title:'Supply Chain Consulting',tag:'MBA typical',
+summary:'Advise shippers and logistics providers on network, cost and operating model. Project work, structured analysis, travel.',
+fit:{fin:5,ops:4,lead:5,fc:5,cost:5,xl:5,tab:4,bridge:5},
+time:'Via MBA recruiting is the usual door at large firms. Boutique firms may hire experienced operators without one. Directional.',
+real:'Large strategy firms and the Big 4 advisory practices typically recruit MBAs for consultant roles. Boutiques and independent work are more open to experience.',
+bring:'Genuine operational credibility with carrier, 3PL and hourly workforce experience.',
+moves:['Build a case-study portfolio from your region plan','Practice issue trees and case interviews','Network with logistics-focused consultants','Plan an MBA with strong consulting recruiting if the large firms are your target'],
+titles:['Consultant','Senior Consultant','Manager','Principal/Partner'],
+certs:['CSCP','Lean Six Sigma','PMP (for implementation work)'],
+risk:'Travel, long hours, up-or-out culture at some firms.',
+mbaNote:'This is the clearest case where the MBA is the main door at large firms.'});
+SCP({id:'coo',mba:'helps',title:'COO / General Manager of a Logistics Business',tag:'MBA helps',
+summary:'Run a logistics or fulfillment company or division with full P&L, commercial and operations accountability.',
+fit:{fin:5,ops:5,lead:5,fc:4,cost:5,xl:4,tab:3,bridge:5},
+time:'Long horizon. Often 10-15 years. Directional.',
+real:'Reachable by operators who add commercial and finance range. An MBA is common but not universal.',
+bring:'Carrier sales plus operations plus P&L covers the commercial and delivery sides.',
+moves:['Own a full P&L with pricing','Lead a turnaround or growth initiative','Build executive presence and board-ready reporting','Consider an executive MBA at the right moment'],
+titles:['General Manager','VP Operations','COO','CEO (regional or startup)'],
+certs:['Executive education','CSCP (optional)'],
+risk:'Equity and role scope vary widely. Check business health before betting your path on it.',
+mbaNote:'Helps with finance and strategy range. Many operators get there by proving results.'});
+SCP({id:'tech',mba:'helps',title:'Logistics Technology: Product, Solutions or Customer Success',tag:'MBA helps',
+summary:'Work with TMS, visibility, control-tower or marketplace platforms. Bridge between operations users and product teams.',
+fit:{fin:3,ops:4,lead:4,fc:4,cost:3,xl:4,tab:5,bridge:4},
+time:'6-24 months. Often possible without an MBA through solutions or customer success roles. Directional.',
+real:'Good for people who know how freight and delivery actually work. Pure product management can favor technical or MBA backgrounds.',
+bring:'You have been the user. You know what breaks in dispatch, tendering and delivery.',
+moves:['Learn SQL and basic API concepts','Write a product requirements doc for a pain point you know','Build a dashboard that tells a story','Talk to solutions engineers at TMS or visibility vendors'],
+titles:['Solutions Consultant','Customer Success Manager','Product Manager, Logistics','Director of Product Operations'],
+certs:['Tableau Data Analyst','PL-300','SQL course'],
+risk:'Startup volatility. Evaluate funding and customer base.',
+mbaNote:'MBA helps for product leadership and corporate strategy, not for solutions or customer success roles.'});
+
+var MBA_PLAN={
+verdict:'An MBA pays off most when you want to change tier quickly (consulting, strategy, large-shipper VP track) or when your employer values the degree. If your next goal is Transportation Director, Account Director or Regional Director, certifications and a clear P&L result can get you there without it. Many people do both, in that order, with the employer helping pay.',
+test:['Do the roles you want list an MBA as required or strongly preferred?','Is the MBA the only door, or could a certification plus results get the same job?','Will your employer pay or flex your schedule?','Can you finish without leaving income you need?','Is the school known for supply chain recruiting in the companies you target?'],
+formats:[
+{n:'Part-time evening or weekend',d:'Keep your job and income. 2.5-4 years. Good for Chicago with several local programs. Check recruiting access for part-time students.'},
+{n:'Online MBA',d:'Most flexible. Quality and networks vary, so check outcomes data and employer reputation.'},
+{n:'Executive MBA (EMBA)',d:'Usually for people with more years of experience and employer support. Cohort-based, often alternate weekends. Higher cost, strong network.'},
+{n:'Full-time MBA',d:'Strongest recruiting for career switches and consulting. Requires leaving work for about two years. Highest opportunity cost.'},
+{n:'MS in Supply Chain (alternative)',d:'Shorter and more specialized than an MBA. Good if you only want the supply chain depth, less so for general management or consulting recruiting.'}],
+schools:'Programs often cited for supply chain strength include Michigan State (Broad), Penn State (Smeal), Arizona State (W. P. Carey), Ohio State (Fisher), Georgia Tech (Scheller), Rutgers, University of Tennessee (Haslam) and MIT (supply chain master). Near Chicago, look at Illinois (Gies, including Chicago options), Kellogg and Booth part-time programs, and DePaul and Loyola evening programs. Rankings, formats and costs change, so verify current details and ask each program for supply chain outcomes and recruiter lists.',
+steps:[
+{id:'b1',w:'18-24 months before',t:'Decide the target role and whether the MBA is the door',d:'Use the five-question test above. Talk to two people in your target role and ask how they got there.'},
+{id:'b2',w:'18 months before',t:'Check employer tuition support',d:'Ask HR or your VP about tuition assistance and schedule flexibility. Get terms in writing, including any stay requirement.'},
+{id:'b3',w:'15 months before',t:'Shortlist 5-6 programs by format and outcomes',d:'Compare supply chain concentration, recruiting, alumni in logistics, cost and schedule.'},
+{id:'b4',w:'12 months before',t:'Start GMAT or GRE prep',d:'Plan 8-12 weeks of steady study. Take a practice test first and check which tests each school accepts and whether waivers exist for experienced candidates.'},
+{id:'b5',w:'9 months before',t:'Take the test and retake only if needed',d:'Many programs accept the better score. Aim to finish early so you can focus on essays.'},
+{id:'b6',w:'9 months before',t:'Line up recommenders',d:'A manager or VP, plus a client or peer. Give them your results one-pager and your goal.'},
+{id:'b7',w:'6-8 months before',t:'Write your story and your numbers',d:'Carrier sales and operations at a 3PL/4PL, then Chicago ops and the P&L work: results, scope and why supply chain. Use the wins log in this app.'},
+{id:'b8',w:'5-6 months before',t:'Apply in an early round',d:'Early rounds usually have more scholarship money. Ask about merit awards.'},
+{id:'b9',w:'After admission',t:'Negotiate funding and plan the workload',d:'Compare offers, ask for reconsideration with a competing offer, and set a weekly study routine.'}],
+skills:['Quantitative reasoning and statistics','Operations and supply chain strategy','Corporate finance and managerial accounting','Negotiation and contracting','Data analysis with SQL, Excel and Tableau','Executive writing and presenting']};
+
+var CERTS=[
+{id:'cltd',n:'CLTD: Certified in Logistics, Transportation and Distribution',by:'ASCM',lvl:'First',time:'About 3-4 months part-time',why:'Best first credential for your background. It formalizes what you know about transportation, warehousing and distribution.',fits:['tm','cp','am','fulf'],prep:['Take the ASCM learning system and practice questions','Schedule the exam 8-12 weeks out','Apply one concept at work each week']},
+{id:'lss',n:'Lean Six Sigma Green Belt',by:'ASQ, IASSC or university providers',lvl:'First',time:'2-4 months plus one project',why:'Gives you a problem-solving method and a measured project to talk about.',fits:['tm','fulf','netw','dsc'],prep:['Choose a provider that requires a real project','Pick a project from your Luxer region with dollars attached','Document before and after']},
+{id:'ctb',n:'TIA Certified Transportation Broker (CTB)',by:'Transportation Intermediaries Association',lvl:'Optional',time:'Several weeks',why:'Useful if you stay close to brokerage or move to a broker-side leadership role.',fits:['am','tm'],prep:['Check current requirements on the TIA site','Use your carrier sales experience for the case content']},
+{id:'cpim',n:'CPIM: Certified in Planning and Inventory Management',by:'ASCM',lvl:'Second',time:'6-9 months part-time (two parts)',why:'Core credential for demand, supply and S&OP planning roles.',fits:['plan','dsc'],prep:['Finish the forecasting lessons here first','Take Part 1, then Part 2','Run a forecast-accuracy report at work']},
+{id:'cscp',n:'CSCP: Certified Supply Chain Professional',by:'ASCM',lvl:'Second',time:'4-6 months part-time',why:'End-to-end supply chain credential. Pairs well with an MBA application or a move to director-plus roles.',fits:['dsc','netw','scc','coo','plan'],prep:['Take it after CLTD for continuity','Map each module to a lever in your own region','List it on your plan and applications']},
+{id:'scpro',n:'SCPro (Levels 1, 2, 3)',by:'CSCMP',lvl:'Second',time:'Level 1: a few months. Higher levels: longer',why:'Three-level supply chain credential. Level 1 covers fundamentals. Higher levels involve analytics and a transformation project.',fits:['netw','dsc','scc'],prep:['Check current level requirements with CSCMP','Start with Level 1','Use Level 2 and 3 as capstones for your portfolio']},
+{id:'cpsm',n:'CPSM: Certified Professional in Supply Management',by:'ISM',lvl:'Second',time:'6-9 months part-time (multiple parts)',why:'Procurement and sourcing credential. Choose this if you want to lead procurement.',fits:['cp','proc'],prep:['Confirm current exam structure','Build a TCO model at work','Practice contract and RFP analysis']},
+{id:'pmp',n:'PMP: Project Management Professional',by:'PMI',lvl:'Optional',time:'3-5 months of prep, plus required experience',why:'Helpful for implementation roles and consulting, less central for pure operations leadership.',fits:['scc','tech'],prep:['Verify experience hours and the 35-hour education requirement','Log projects as you go']},
+{id:'data',n:'Analytics stack: SQL + Tableau or Power BI',by:'Tableau, Microsoft and course providers',lvl:'First',time:'3-6 months',why:'The most portable skill across every path here. Shows up in analytics, planning, strategy and tech roles.',fits:['ana','tech','plan','netw','cp'],prep:['SQL basics course','Tableau Data Analyst or PL-300','Publish two dashboards']},
+{id:'exec',n:'Executive education (finance for non-financial leaders)',by:'University executive programs',lvl:'Optional',time:'Days to weeks',why:'Bridges to GM and executive roles if you skip the MBA or want a preview.',fits:['coo','dsc','proc'],prep:['Ask your employer to sponsor','Choose a program with case work']}];
+
+var SC_SEQ=[
+{when:'Next 6 months',t:'CLTD + SQL basics + a Tableau portfolio piece',d:'Fastest credibility gains from where you are now.'},
+{when:'6-18 months',t:'Lean Six Sigma Green Belt with one measured project',d:'Pair with your region improvement plan from Day 25.'},
+{when:'12-24 months',t:'CSCP or CPIM (choose by target path)',d:'CPIM for planning, CSCP for broad supply chain leadership.'},
+{when:'12-18 months',t:'GMAT or GRE if MBA is a go',d:'Start prep a year before your first application.'},
+{when:'24+ months',t:'MBA start (part-time or EMBA is common alongside work)',d:'Choose by recruiting outcomes in your target roles.'}];
+
+MILESTONES.push(
+{id:'s1',when:'6 months',title:'Pass or schedule the CLTD exam',desc:'Your first supply chain credential.',track:'ops'},
+{id:'s2',when:'6 months',title:'Quantify your 3PL results in one page',desc:'Freight spend, on-time, margin or revenue. This is your MBA and career story.',track:'bridge'},
+{id:'s3',when:'12 months',title:'Decide on the MBA with the five-question test',desc:'Write the decision and the reason.',track:'lead'},
+{id:'s4',when:'12 months',title:'Ask HR about tuition support',desc:'Get terms in writing.',track:'bridge'},
+{id:'s5',when:'12 months',title:'Take a GMAT or GRE practice test',desc:'Baseline score informs your plan.',track:'fc'},
+{id:'s6',when:'12 months',title:'Publish a carrier and lane dashboard',desc:'Tableau Public or internal.',track:'tab'});
+RESOURCES.push(
+{c:'Supply chain & MBA',t:'Supply Chain Management: Strategy, Planning, and Operation',by:'Chopra & Meindl',type:'Textbook',lvl:'Intermediate',tr:'ops',why:'Standard MBA-level supply chain text. Good preview of the coursework.'},
+{c:'Supply chain & MBA',t:'Logistics and Supply Chain Management',by:'Martin Christopher',type:'Book',lvl:'Intermediate',tr:'ops',why:'Strategy view of logistics and supply chain networks.'},
+{c:'Supply chain & MBA',t:'Operations and Supply Chain Management',by:'Jacobs & Chase',type:'Textbook',lvl:'Intermediate',tr:'ops',why:'Broad operations reference.'},
+{c:'Supply chain & MBA',t:'CLTD learning system',by:'ASCM',type:'Certification prep',lvl:'Intermediate',tr:'ops',why:'Directly aligned with your transportation background.'},
+{c:'Supply chain & MBA',t:'CSCP learning system',by:'ASCM',type:'Certification prep',lvl:'Advanced',tr:'ops',why:'End-to-end supply chain framework.'},
+{c:'Supply chain & MBA',t:'GMAT Official Guide',by:'GMAC',type:'Test prep',lvl:'Intermediate',tr:'fin',why:'Official practice questions. Check which exam version your target schools accept.'},
+{c:'Supply chain & MBA',t:'GRE official practice materials',by:'ETS',type:'Test prep',lvl:'Intermediate',tr:'fin',why:'Free and paid official practice. Many programs accept GRE.'},
+{c:'Supply chain & MBA',t:'SQL for analysts course',by:'Course providers',type:'Course',lvl:'Start',tr:'tab',why:'Required by many analytics and planning roles. Search current offerings.'});
+
+(function(){
+var VERSION='3.1';
+var KEY='devhub3';
+var LESSONS=L0.concat(L1).sort(function(a,b){return a.day-b.day;});
+var GLOSS=GLOSSARY0.concat(GLOSSARY1).sort(function(a,b){return a.term.localeCompare(b.term);});
+var LEVELS=[['Operator',0],['Analyst',300],['Manager-Plus',800],['Business Partner',1600],['Steward',2600],['Regional Owner',3800]];
+var SKILLTXT=['','Aware','Basic','Working','Strong','Expert'];
+var STEPS=['Read the concept','Work the practice problem','Try it in Excel','Write your reflection'];
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function nl(s){return esc(s).replace(/\n/g,'<br>');}
+function pad(n){return n<10?'0'+n:''+n;}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function today(){return iso(new Date());}
+function addDays(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
+function parseISO(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+function daysBetween(a,b){return Math.round((parseISO(b)-parseISO(a))/86400000);}
+function tr(id){for(var i=0;i<TRACKS.length;i++)if(TRACKS[i].id===id)return TRACKS[i];return TRACKS[0];}
+function byDay(d){for(var i=0;i<LESSONS.length;i++)if(LESSONS[i].day===d)return LESSONS[i];return null;}
+function path(id){for(var i=0;i<CAREER_PATHS.length;i++)if(CAREER_PATHS[i].id===id)return CAREER_PATHS[i];return CAREER_PATHS[0];}
+
+function defaults(){return {ver:3,done:{},steps:{},notes:{},quiz:{},skills:{},miles:{},wins:[],res:{},days:{},notif:{on:false,h:8},certs:{},mbaSteps:{},target:'dir',goal:'',calc:{},rev:{}};}
+function load(){
+  var s=defaults();
+  try{var r=JSON.parse(localStorage.getItem(KEY));if(r&&typeof r==='object'){for(var k in r)s[k]=r[k];return s;}}catch(e){}
+  try{var o=JSON.parse(localStorage.getItem('devhub'));if(o&&o.completed){o.completed.forEach(function(d){s.done[d]=today();});}}catch(e){}
+  return s;
+}
+var S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var U={pf:'all',tab:'today',sub:{progress:'overview',career:'paths',more:'toolkit'},lesson:null,filter:'all',rf:'All',rs:'all',gq:'',openPath:null,openCalc:null,open:{},showAns:{}};
+
+/* ---------- derived ---------- */
+function doneCount(){return Object.keys(S.done).length;}
+function quizStats(day){var q=QUIZ[day]||[],a=S.quiz[day]||[],c=0,n=0,i;for(i=0;i<q.length;i++){if(a[i]!=null){n++;if(a[i]===q[i].a)c++;}}return {c:c,n:n,t:q.length};}
+function totalCorrect(){var t=0;LESSONS.forEach(function(l){t+=quizStats(l.day).c;});return t;}
+function totalAnswered(){var t=0;LESSONS.forEach(function(l){t+=quizStats(l.day).n;});return t;}
+function xp(){return 100*doneCount()+10*totalCorrect()+20*S.wins.length+50*Object.keys(S.miles).length;}
+function level(){var x=xp(),i,lv=0;for(i=0;i<LEVELS.length;i++)if(x>=LEVELS[i][1])lv=i;var nx=LEVELS[lv+1];return {i:lv,name:LEVELS[lv][0],xp:x,from:LEVELS[lv][1],to:nx?nx[1]:null,next:nx?nx[0]:null};}
+function streak(){var d=new Date(),n=0;if(!S.days[iso(d)])d=addDays(d,-1);while(S.days[iso(d)]){n++;d=addDays(d,-1);}return n;}
+function weekActive(){var d=new Date(),dow=(d.getDay()+6)%7,start=addDays(d,-dow),n=0,i;for(i=0;i<7;i++)if(S.days[iso(addDays(start,i))])n++;return n;}
+function trackLessons(t){return LESSONS.filter(function(l){return l.track===t;});}
+function eff(t){
+  var ls=trackLessons(t),done=0,c=0,n=0,i;
+  for(i=0;i<ls.length;i++){if(S.done[ls[i].day])done++;var q=quizStats(ls[i].day);c+=q.c;n+=q.n;}
+  var base=S.skills[t]||2,acc=n?c/n:0.5,gain=ls.length?2*(done/ls.length)*(0.6+0.4*acc):0;
+  return Math.min(5,base+gain);
+}
+function fitFor(req){var sum=0,i;for(i=0;i<TRACKS.length;i++){var t=TRACKS[i].id;sum+=Math.max(0,(req[t]||0)-eff(t));}var f=Math.round(100-(sum/TRACKS.length)*25);return Math.max(0,Math.min(100,f));}
+function gaps(req){return TRACKS.map(function(t){return {t:t,gap:Math.max(0,(req[t.id]||0)-eff(t.id)),eff:eff(t.id),req:req[t.id]||0};}).sort(function(a,b){return b.gap-a.gap;});}
+function nextLesson(){for(var i=0;i<LESSONS.length;i++)if(!S.done[LESSONS[i].day])return LESSONS[i];return null;}
+function reviewDue(){
+  var t=today(),i;
+  for(i=0;i<LESSONS.length;i++){var l=LESSONS[i],d=S.done[l.day];if(d&&!S.rev[l.day]&&daysBetween(d,t)>=3)return l;}
+  return null;
+}
+function mark(){S.days[today()]=1;}
+
+/* ---------- ui helpers ---------- */
+var toastT;
+function toast(m){var e=document.getElementById('toast');e.textContent=m;e.className='toast on';clearTimeout(toastT);toastT=setTimeout(function(){e.className='toast';},1800);}
+function det(key,title,body,openDefault){
+  var o=U.open[key]!=null?U.open[key]:!!openDefault;
+  return '<details'+(o?' open':'')+' ontoggle="DH.tg(\''+key+'\',this.open)"><summary>'+esc(title)+'</summary><div class="in">'+body+'</div></details>';
+}
+function bar(p,color){return '<div class="bar"><i style="width:'+Math.max(0,Math.min(100,p))+'%'+(color?';background:'+color:'')+'"></i></div>';}
+function tag(t){var x=tr(t);return '<span class="tag" style="background:'+x.color+'">'+esc(x.short)+'</span>';}
+function fmt(v,k){
+  if(k==='t')return esc(v);
+  if(!isFinite(v))return '-';
+  if(k==='usd')return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  if(k==='pct')return v.toFixed(1)+'%';
+  return v.toLocaleString('en-US',{maximumFractionDigits:2});
+}
+function shuf(day,qi,n){
+  var a=[],i,s=(day*131+qi*17+7)>>>0;
+  for(i=0;i<n;i++)a.push(i);
+  function r(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;}
+  for(i=n-1;i>0;i--){var j=Math.floor(r()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}
+  return a;
 }
 
-function markDone(day) {
-  if(!state.completed.includes(day)) state.completed.push(day);
-  if(day===state.curDay && state.curDay<L.length) state.curDay++;
-  state.streak = Math.min(state.completed.length, 30);
-  save();
-  document.getElementById('streak-num').textContent = state.streak;
-  renderToday();
+/* ---------- radar ---------- */
+function radar(series){
+  var W=300,cx=150,cy=150,R=100,n=TRACKS.length,out='<svg viewBox="0 0 300 300" width="100%" style="max-width:340px;display:block;margin:0 auto">',i,r;
+  for(r=1;r<=5;r++){var pts=[];for(i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n;pts.push((cx+R*r/5*Math.cos(a)).toFixed(1)+','+(cy+R*r/5*Math.sin(a)).toFixed(1));}out+='<polygon points="'+pts.join(' ')+'" fill="none" stroke="currentColor" stroke-opacity=".15"/>';}
+  for(i=0;i<n;i++){var a2=-Math.PI/2+i*2*Math.PI/n,x=cx+R*Math.cos(a2),y=cy+R*Math.sin(a2),lx=cx+(R+22)*Math.cos(a2),ly=cy+(R+18)*Math.sin(a2);
+    out+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="currentColor" stroke-opacity=".15"/><text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" font-size="10.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">'+esc(TRACKS[i].short)+'</text>';}
+  series.forEach(function(s){var p=[];for(var k=0;k<n;k++){var v=Math.max(0,Math.min(5,s.v[k])),ang=-Math.PI/2+k*2*Math.PI/n;p.push((cx+R*v/5*Math.cos(ang)).toFixed(1)+','+(cy+R*v/5*Math.sin(ang)).toFixed(1));}
+    out+='<polygon points="'+p.join(' ')+'" fill="'+(s.fill||'none')+'" fill-opacity=".25" stroke="'+s.c+'" stroke-width="2"'+(s.dash?' stroke-dasharray="4 3"':'')+'/>';});
+  return out+'</svg>';
 }
 
-function lessonBody(lesson, prefix) {
-  let h = `<div class="section-heading">Concept</div>
-    <div class="body-text">${lesson.concept.replace(/\n/g,'<br><br>')}</div>
-    <div class="section-heading">Key points</div>
-    <ul class="bullet-list">${lesson.points.map(p=>`<li>${p}</li>`).join('')}</ul>`;
-  if(lesson.scenario) h += `<div class="section-heading">Scenario</div><div class="scenario-box">${lesson.scenario.replace(/\n/g,'<br>')}</div>`;
-  if(lesson.exercise) {
-    h += `<div class="section-heading">${lesson.exercise.type}</div><div class="ex-box">${lesson.exercise.text.replace(/\n/g,'<br>')}</div>`;
-    if(lesson.exercise.answer) {
-      h += `<button class="answer-key-btn" onclick="togglePanel('${prefix}ak')"><i class="ti ti-key"></i> Show answer key</button>
-        <div class="answer-key-panel" id="${prefix}ak">
-          <div class="ak-title"><i class="ti ti-check-list"></i> Answer key</div>
-          ${lesson.exercise.answer.map(a=>`<div class="ak-line">${a}</div>`).join('')}
-        </div>`;
-    }
-  }
-  if(lesson.reflect) h += `<div class="section-heading">Reflection</div><div class="reflect-box">${lesson.reflect}</div>`;
-  if(lesson.deepDive) {
-    h += `<button class="deep-dive-btn" onclick="togglePanel('${prefix}dd')"><i class="ti ti-telescope"></i> Dig deeper</button>
-      <div class="deep-dive-panel" id="${prefix}dd">
-        <div class="section-heading">Deep dive</div>
-        <div class="body-text">${lesson.deepDive.text.replace(/\n/g,'<br>')}</div>
-        ${lesson.deepDive.excel ? lesson.deepDive.excel.map(ex=>`
-          <div class="excel-block">
-            <div class="excel-title"><i class="ti ti-table"></i> Excel: ${ex.title}</div>
-            ${ex.steps.map(s=>`<div class="formula-label">${s.label}</div>
-              <code class="formula">${s.formula.replace(/\n/g,'<br>')}</code>`).join('')}
-            ${ex.note ? `<div class="formula-note">&#128161; ${ex.note}</div>` : ''}
-          </div>`).join('') : ''}
-      </div>`;
-  }
-  return h;
+/* ---------- views ---------- */
+function vToday(){
+  var nl_=nextLesson(),lv=level(),st=streak(),h=new Date().getHours(),g=h<12?'Good morning':(h<17?'Good afternoon':'Good evening');
+  var p=path(S.target),fit=fitFor(p.fit),out='';
+  out+='<div class="card"><div class="mute">'+g+', Salim</div><h2>'+(S.done[nl_?nl_.day:0]?'':'')+(nl_?'Today: Day '+nl_.day:'Course complete')+'</h2>';
+  if(nl_){
+    var x=tr(nl_.track);
+    out+='<div style="margin:6px 0">'+tag(nl_.track)+' <span class="mute">'+esc(nl_.dur)+'</span></div><div style="font-size:17px;font-weight:700;margin-bottom:6px">'+esc(nl_.title)+'</div>';
+    out+='<div class="career"><b>Career link:</b> '+esc(LC[nl_.day]||'')+'</div>';
+    out+='<button class="btn full" onclick="DH.open('+nl_.day+')">'+((S.steps[nl_.day]||[]).some(Boolean)?'Continue lesson':'Start lesson')+'</button>';
+  }else{out+='<p>You finished all '+LESSONS.length+' lessons. Use Learn to retake quizzes, and keep your Progress and Career tabs current.</p>';}
+  out+='</div>';
+  out+='<div class="grid3" style="margin-bottom:12px"><div class="stat"><b>'+st+'</b><span>day streak</span></div><div class="stat"><b>'+doneCount()+'/'+LESSONS.length+'</b><span>lessons</span></div><div class="stat"><b>'+weekActive()+'/5</b><span>this week</span></div></div>';
+  out+='<div class="card"><div class="row sp"><b>'+esc(lv.name)+'</b><span class="mute">'+lv.xp+' XP'+(lv.to?' / '+lv.to:'')+'</span></div>'+bar(lv.to?(lv.xp-lv.from)/(lv.to-lv.from)*100:100)+(lv.next?'<div class="mute" style="margin-top:6px">'+(lv.to-lv.xp)+' XP to '+esc(lv.next)+'</div>':'')+'</div>';
+  var rv=reviewDue();
+  if(rv)out+='<div class="card"><h2>Quick review</h2><div class="mute">Day '+rv.day+': '+esc(rv.title)+'. Spaced review helps it stick. Retake the 2-question quiz.</div><button class="btn ghost sm" style="margin-top:8px" onclick="DH.review('+rv.day+')">Review now</button></div>';
+  out+='<div class="card"><div class="row sp"><h2 style="margin:0">Career focus</h2><button class="btn ghost sm" onclick="DH.go(\'career\')">Open</button></div><div style="margin-top:6px">'+esc(p.title)+'</div><div class="row" style="margin:8px 0"><span class="fit">'+fit+'%</span><span class="mute">skills match today. Goes up as you finish lessons and re-rate your skills.</span></div>';
+  var gp=gaps(p.fit)[0];
+  if(gp&&gp.gap>0)out+='<div class="note">Biggest gap: <b>'+esc(gp.t.name)+'</b> (you: '+gp.eff.toFixed(1)+', target role: '+gp.req+')</div>';
+  out+='</div>';
+  var m=null;for(var i=0;i<MILESTONES.length;i++)if(!S.miles[MILESTONES[i].id]){m=MILESTONES[i];break;}
+  if(m)out+='<div class="card"><h2>Next milestone ('+esc(m.when)+')</h2><div>'+esc(m.title)+'</div><div class="mute">'+esc(m.desc)+'</div><button class="btn ghost sm" style="margin-top:8px" onclick="DH.mile(\''+m.id+'\')">Mark done</button></div>';
+  out+='<div class="card"><h2>Log a win</h2><div class="mute">Anything you did this week that shows business ownership: a saved hour, a number you explained, a decision you delegated.</div><input type="text" id="winq" placeholder="What did you do?" style="margin-top:8px"><button class="btn full" style="margin-top:8px" onclick="DH.win(\'winq\')">Add win (+20 XP)</button></div>';
+  var rem='';
+  if(!S.days[today()]&&S.notif.on)rem='';
+  return out+rem;
 }
 
-function renderToday() {
-  const lesson = L.find(l=>l.day===state.curDay) || L[L.length-1];
-  const done = state.completed.includes(lesson.day);
-  let html = `<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
-      ${pill(lesson.track)}
-      <span style="font-size:12px;color:var(--text2);margin-left:auto"><i class="ti ti-clock"></i> ${lesson.dur}</span>
-    </div>
-    <div style="font-size:12px;color:var(--text3);margin-bottom:6px">Day ${lesson.day} of ${L.length}</div>
-    <div class="lesson-title">${lesson.title}</div>`;
-  if(done) {
-    html += `<div class="done-state"><i class="ti ti-circle-check"></i><p>Lesson complete.</p></div>`;
-    if(state.curDay <= L.length) {
-      const next = L.find(l=>l.day===state.curDay);
-      if(next) html += `<div style="border-top:0.5px solid var(--border2);margin-top:12px;padding-top:12px;font-size:13px;color:var(--text2)">Up next: <span style="color:var(--text);font-weight:600">${next.title}</span></div>`;
-    }
-  } else {
-    html += lessonBody(lesson, 'today_');
-    html += `<button class="btn-primary" onclick="markDone(${lesson.day})"><i class="ti ti-check"></i> Mark lesson complete</button>`;
-  }
-  document.getElementById('v-today').innerHTML = html;
-}
-
-function renderCurriculum() {
-  const filtered = state.filter==='all' ? L : L.filter(l=>l.track===state.filter);
-  let html = `<div class="filter-row">
-    <button class="chip ${state.filter==='all'?'active':''}" onclick="setFilter('all')">All</button>
-    ${TRACKS.map(t=>`<button class="chip ${state.filter===t.id?'active':''}" onclick="setFilter('${t.id}')" style="${state.filter===t.id?'background:'+t.bg+';color:'+t.color+';border-color:'+t.color:''}"><i class="ti ${t.icon}" style="font-size:11px"></i> ${t.name}</button>`).join('')}
-  </div>`;
-  filtered.forEach(lesson => {
-    const done = state.completed.includes(lesson.day);
-    html += `<div class="cur-card">
-      <div class="cur-header" onclick="toggleCur(${lesson.day})">
-        <span class="cur-day-num">D${lesson.day}</span>
-        <span class="cur-title">${lesson.title}</span>
-        ${pill(lesson.track, true)}
-        ${done ? '<i class="ti ti-circle-check" style="color:var(--green);font-size:18px;flex-shrink:0"></i>' : '<i class="ti ti-chevron-down" style="color:var(--text3);font-size:18px;flex-shrink:0"></i>'}
-      </div>
-      <div class="cur-body" id="cb-${lesson.day}">
-        <div style="padding-top:14px">
-          ${lessonBody(lesson,'cur'+lesson.day+'_')}
-          ${!done?`<button class="btn-primary" style="margin-top:14px" onclick="markDone(${lesson.day})"><i class="ti ti-check"></i> Mark complete</button>`:''}
-        </div>
-      </div>
-    </div>`;
+function vLearn(){
+  if(U.lesson!=null)return vLesson(U.lesson);
+  var out='<div class="chips"><button class="chip'+(U.filter==='all'?' on':'')+'" onclick="DH.filter(\'all\')">All</button>';
+  TRACKS.forEach(function(t){out+='<button class="chip'+(U.filter===t.id?' on':'')+'" onclick="DH.filter(\''+t.id+'\')">'+esc(t.short)+'</button>';});
+  out+='</div><div class="card" style="padding:4px 14px">';
+  var list=LESSONS.filter(function(l){return U.filter==='all'||l.track===U.filter;});
+  list.forEach(function(l){
+    var d=S.done[l.day],q=quizStats(l.day);
+    out+='<div class="lrow" onclick="DH.open('+l.day+')"><div class="num'+(d?' d':'')+'">'+(d?'&#10003;':l.day)+'</div><div style="flex:1"><div style="font-weight:600">'+esc(l.title)+'</div><div class="mute">'+tag(l.track)+' '+esc(l.dur)+(q.n?' &middot; quiz '+q.c+'/'+q.t:'')+'</div></div></div>';
   });
-  document.getElementById('v-curriculum').innerHTML = html;
+  return out+'</div>';
 }
 
-function togglePanel(id) {
-  const el = document.getElementById(id);
-  if(!el) return;
-  el.classList.toggle('open');
-  const btn = el.previousElementSibling;
-  if(btn && el.classList.contains('open')) {
-    if(btn.classList.contains('deep-dive-btn')) btn.innerHTML = '<i class="ti ti-telescope"></i> Close deep dive';
-    if(btn.classList.contains('answer-key-btn')) btn.innerHTML = '<i class="ti ti-eye-off"></i> Hide answer key';
-  } else if(btn) {
-    if(btn.classList.contains('deep-dive-btn')) btn.innerHTML = '<i class="ti ti-telescope"></i> Dig deeper';
-    if(btn.classList.contains('answer-key-btn')) btn.innerHTML = '<i class="ti ti-key"></i> Show answer key';
-  }
-}
-
-function setFilter(id) { state.filter=id; save(); renderCurriculum(); }
-function toggleCur(day) {
-  const el=document.getElementById('cb-'+day);
-  if(!el) return;
-  el.classList.toggle('open');
-}
-
-function renderProgress() {
-  const total=L.length, done=state.completed.length;
-  const pct=Math.round(done/total*100);
-  const days=['S','M','T','W','T','F','S'];
-  const today=new Date().getDay();
-  let html = `<div class="stats-row">
-      <div class="stat-card"><div class="stat-val">${done}</div><div class="stat-lbl">Complete</div></div>
-      <div class="stat-card"><div class="stat-val">${state.streak}</div><div class="stat-lbl">Streak</div></div>
-      <div class="stat-card"><div class="stat-val">${pct}%</div><div class="stat-lbl">Overall</div></div>
-    </div>
-    <div class="section-card">
-      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-        <span style="font-size:13px;font-weight:600">Overall progress</span>
-        <span style="font-size:13px;color:var(--text2)">${done} / ${total}</span>
-      </div>
-      <div class="pbar-bg"><div class="pbar-fill" style="width:${pct}%;background:var(--navy)"></div></div>
-      <div class="week-row">${days.map((d,i)=>`<div class="week-cell"><div class="week-lbl">${d}</div><div class="week-dot ${i<done?'done':''} ${i===today?'today':''}">${i<done?'<i class="ti ti-check" style="font-size:11px"></i>':i+1}</div></div>`).join('')}</div>
-    </div>
-    <div class="section-card">
-      <div style="font-size:13px;font-weight:600;margin-bottom:14px">By track</div>
-      ${TRACKS.map(tr=>{
-        const lessons=L.filter(l=>l.track===tr.id);
-        const tdone=lessons.filter(l=>state.completed.includes(l.day)).length;
-        const tpct=lessons.length?Math.round(tdone/lessons.length*100):0;
-        return `<div class="track-item">
-          <div class="track-item-header">
-            <span class="track-item-name" style="color:${tr.color}"><i class="ti ${tr.icon}" style="font-size:14px"></i> ${tr.name}</span>
-            <span class="track-item-count">${tdone}/${lessons.length}</span>
-          </div>
-          <div class="pbar-bg"><div class="pbar-fill" style="width:${tpct}%;background:${tr.color}"></div></div>
-        </div>`;
-      }).join('')}
-    </div>`;
-  document.getElementById('v-progress').innerHTML = html;
-}
-
-function renderGlossary(q) {
-  q = q || '';
-  const terms = q ? GLOSSARY.filter(g=>g.term.toLowerCase().includes(q.toLowerCase())||g.def.toLowerCase().includes(q.toLowerCase())) : GLOSSARY;
-  let html = '<input type="search" class="g-search" placeholder="Search terms..." oninput="renderGlossary(this.value)" value="'+q+'">';
-  terms.forEach(g => {
-    const t=tc(g.track);
-    html += `<div class="g-card">
-      <div class="g-term">${g.term}</div>
-      <div class="g-def">${g.def}</div>
-      ${g.formula ? '<code class="g-formula">'+g.formula.replace(/\n/g,'<br>')+'</code>' : ''}
-      <span class="track-pill" style="background:${t.bg};color:${t.color};font-size:10px;margin-top:6px;display:inline-flex">${t.name}</span>
-    </div>`;
-  });
-  document.getElementById('v-glossary').innerHTML = html;
-}
-
-function renderSettings() {
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-  const isAndroid = /Android/.test(navigator.userAgent);
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-  let installHint = '';
-  if (!isStandalone) {
-    if (isIOS) installHint = '<div class="install-banner show"><strong>Install this app</strong><br>Tap the share button below, then Add to Home Screen to install and enable notifications.</div>';
-    else if (isAndroid) installHint = '<div class="install-banner show"><strong>Install this app</strong><br>Tap the menu in your browser, then Add to Home Screen to install.</div>';
-  }
-  const timeOpts = ['07:00','07:30','08:00','08:30','09:00','09:30','10:00','10:30','11:00'].map(t=>`<option value="${t}" ${state.notifTime===t?'selected':''}>${fmtTime(t)}</option>`).join('');
-  document.getElementById('v-settings').innerHTML = installHint + `
-    <div class="setting-row">
-      <div class="setting-item">
-        <div><div class="setting-label">Daily reminder</div><div class="setting-sub">Morning notification for your lesson</div></div>
-        <button class="toggle ${state.notifOn?'on':''}" onclick="toggleNotif()"></button>
-      </div>
-      <div class="setting-item">
-        <div><div class="setting-label">Reminder time</div><div class="setting-sub">Morning window: 7-11 AM</div></div>
-        <select class="time-select" onchange="setTime(this.value)">${timeOpts}</select>
-      </div>
-    </div>
-    <div class="setting-row">
-      <div class="setting-item">
-        <div><div class="setting-label">Current day</div><div class="setting-sub">Day ${state.curDay} of ${L.length}</div></div>
-        <span style="font-size:13px;color:var(--text2)">${state.completed.length} done</span>
-      </div>
-      <div class="setting-item">
-        <div><div class="setting-label">Reset progress</div><div class="setting-sub">Start the curriculum over</div></div>
-        <button class="btn-secondary" style="width:auto;padding:7px 14px;margin:0" onclick="resetProgress()">Reset</button>
-      </div>
-    </div>
-    <div style="margin-top:20px;font-size:12px;color:var(--text3);text-align:center;line-height:1.8">
-      Regional Leader Dev Hub v2.0<br>30-60 min/day · 15 lessons · 8 tracks · Deep dives + Excel
-    </div>`;
-}
-
-function fmtTime(t) {
-  const parts = t.split(':');
-  const hr = parseInt(parts[0]);
-  return (hr>12?hr-12:hr===0?12:hr)+':'+parts[1]+' '+(hr>=12?'PM':'AM');
-}
-
-async function toggleNotif() {
-  if (!state.notifOn) {
-    if (!('Notification' in window)) { alert('Notifications not supported. Install the app to your home screen first.'); return; }
-    const perm = await Notification.requestPermission();
-    if (perm === 'granted') { state.notifOn = true; scheduleNotification(); }
-    else { alert('Notification permission denied. Please enable it in your device settings.'); return; }
-  } else { state.notifOn = false; }
-  save(); renderSettings();
-}
-
-function setTime(t) { state.notifTime=t; save(); if(state.notifOn) scheduleNotification(); }
-
-function scheduleNotification() {
-  if (!state.notifOn || !('serviceWorker' in navigator)) return;
-  const parts = state.notifTime.split(':');
-  const now = new Date();
-  const target = new Date();
-  target.setHours(parseInt(parts[0]), parseInt(parts[1]), 0, 0);
-  if (target <= now) target.setDate(target.getDate()+1);
-  const delay = target - now;
-  const lesson = L.find(l=>l.day===state.curDay)||L[0];
-  const t = TRACKS.find(tr=>tr.id===lesson.track)||TRACKS[0];
-  navigator.serviceWorker.ready.then(reg => {
-    if (!reg.active) return;
-    reg.active.postMessage({
-      type:'SCHEDULE_NOTIFICATION',
-      title: 'Day '+lesson.day+': '+lesson.title,
-      body: t.name+' · '+lesson.dur+'. Open your dev hub to start.',
-      delay
+function vLesson(day){
+  var l=byDay(day);if(!l)return '';
+  var st=S.steps[day]||[0,0,0,0],done=S.done[day],out='<button class="back" onclick="DH.close()">&larr; All lessons</button>';
+  out+='<div class="card"><div>'+tag(l.track)+' <span class="mute">Day '+l.day+' &middot; '+esc(l.dur)+'</span></div><h2 style="margin-top:6px;font-size:20px">'+esc(l.title)+'</h2>';
+  out+='<div class="career"><b>Career connection.</b> '+esc(LC[l.day]||'')+'</div>';
+  out+='<h3>Today\'s steps</h3>';
+  STEPS.forEach(function(s,i){out+='<div class="step" onclick="DH.step('+day+','+i+')"><div class="ck'+(st[i]?' on':'')+'">'+(st[i]?'&#10003;':'')+'</div><div>'+esc(s)+'</div></div>';});
+  out+='</div>';
+  out+='<div class="card"><h2>Concept</h2><div>'+nl(l.concept)+'</div><h3>Key points</h3><ul class="t">'+l.points.map(function(p){return '<li>'+nl(p)+'</li>';}).join('')+'</ul></div>';
+  if(l.exercise&&l.exercise.text)out+='<div class="card"><h2>Practice ('+esc(l.exercise.type||'Exercise')+')</h2><div>'+nl(l.exercise.text)+'</div>'+(l.exercise.answer?det('ans'+day,'Show answer key','<div>'+nl(l.exercise.answer)+'</div>'):'')+'</div>';
+  if(l.scenario)out+='<div class="card"><h2>Scenario</h2><div>'+nl(l.scenario)+'</div></div>';
+  var dd=l.deepDive;
+  if(dd){
+    var body='<div>'+nl(dd.text)+'</div>';
+    (dd.excel||[]).forEach(function(ex){
+      body+='<h3>Excel: '+esc(ex.title)+'</h3>';
+      (ex.steps||[]).forEach(function(s,i){body+='<div style="margin-top:8px"><b>'+(i+1)+'. '+esc(s.label)+'</b><pre class="f" onclick="DH.cp(this)">'+esc(s.formula)+'</pre></div>';});
+      if(ex.note)body+='<div class="note">'+nl(ex.note)+'</div>';
     });
-  });
-}
-
-function resetProgress() {
-  if(confirm('Reset all progress? This cannot be undone.')) {
-    state.completed=[]; state.curDay=1; state.streak=0;
-    save();
-    document.getElementById('streak-num').textContent='0';
-    nav('today', document.querySelector('.nav-item'));
+    body+='<div class="mute">Tap any formula to copy it.</div>';
+    out+='<div class="card" style="padding:4px 8px">'+det('dd'+day,'Dig deeper: details and Excel breakdown',body)+'</div>';
   }
+  out+='<div class="card"><h2>Reflect</h2><div class="mute" style="margin-bottom:6px">'+nl(l.reflect||'What will you do differently this week because of this lesson? Name one action and one number.')+'</div><textarea id="note" placeholder="Your notes" oninput="DH.note('+day+',this.value)">'+esc(S.notes[day]||'')+'</textarea></div>';
+  out+=quizCard(day);
+  if(l.ask)out+='<div class="card"><h2>Go further with Claude</h2><div class="mute">Tap to copy a prompt, then paste it into Claude.</div><pre class="f" onclick="DH.cp(this)">'+esc(l.ask)+'</pre></div>';
+  var nx=byDay(day+1);
+  out+='<div class="card">'+(done?'<div class="row sp"><b>Completed '+esc(S.done[day])+'</b><button class="btn ghost sm" onclick="DH.undo('+day+')">Undo</button></div>':'<button class="btn ok full" onclick="DH.complete('+day+')">Mark lesson complete (+100 XP)</button>')+(nx?'<button class="btn ghost full" style="margin-top:8px" onclick="DH.open('+nx.day+')">Next: Day '+nx.day+'</button>':'')+'</div>';
+  return out;
 }
 
-function nav(view, btn) {
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
-  document.getElementById('v-'+view).classList.add('active');
-  btn.classList.add('active');
-  if(view==='curriculum') renderCurriculum();
-  else if(view==='progress') renderProgress();
-  else if(view==='glossary') renderGlossary();
-  else if(view==='settings') renderSettings();
-  else renderToday();
-  document.getElementById('content').scrollTop=0;
-}
-
-document.getElementById('streak-num').textContent = state.streak;
-renderToday();
-
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').then(reg => {
-    if (state.notifOn) scheduleNotification();
+function quizCard(day){
+  var q=QUIZ[day];if(!q)return '';
+  var a=S.quiz[day]||[],qs=quizStats(day),out='<div class="card"><div class="row sp"><h2 style="margin:0">Check yourself</h2><span class="mute">'+qs.c+'/'+qs.t+' correct</span></div>';
+  q.forEach(function(item,qi){
+    var order=shuf(day,qi,item.o.length),ans=a[qi];
+    out+='<div style="margin-top:12px"><b>'+(qi+1)+'. '+esc(item.q)+'</b>';
+    order.forEach(function(oi){
+      var cls='opt';
+      if(ans!=null){if(oi===item.a)cls+=' right';else if(oi===ans)cls+=' wrong';}
+      out+='<button class="'+cls+'"'+(ans!=null?' disabled':' onclick="DH.ans('+day+','+qi+','+oi+')"')+'>'+esc(item.o[oi])+'</button>';
+    });
+    if(ans!=null)out+='<div class="note">'+(ans===item.a?'Correct. ':'Not quite. ')+esc(item.why)+'</div>';
+    out+='</div>';
   });
+  if(qs.n)out+='<button class="btn ghost sm" style="margin-top:10px" onclick="DH.retake('+day+')">Retake quiz</button>';
+  return out+'</div>';
 }
+
+/* Progress */
+function vProgress(){
+  var sub=U.sub.progress,out='<div class="sticky-sub">';
+  [['overview','Overview'],['skills','Skills'],['miles','Milestones'],['wins','Wins']].forEach(function(s){out+='<button class="'+(sub===s[0]?'on':'')+'" onclick="DH.sub(\'progress\',\''+s[0]+'\')">'+s[1]+'</button>';});
+  out+='</div>';
+  if(sub==='overview')return out+pOverview();
+  if(sub==='skills')return out+pSkills();
+  if(sub==='miles')return out+pMiles();
+  return out+pWins();
+}
+function pOverview(){
+  var lv=level(),out='',acc=totalAnswered()?Math.round(totalCorrect()/totalAnswered()*100):0;
+  out+='<div class="card"><div class="row sp"><div><div class="mute">Level '+(lv.i+1)+' of '+LEVELS.length+'</div><h2 style="margin:0">'+esc(lv.name)+'</h2></div><div class="fit">'+lv.xp+' XP</div></div><div style="margin-top:8px">'+bar(lv.to?(lv.xp-lv.from)/(lv.to-lv.from)*100:100)+'</div>'+(lv.next?'<div class="mute" style="margin-top:6px">Next: '+esc(lv.next)+' at '+lv.to+' XP</div>':'<div class="mute" style="margin-top:6px">Top level reached.</div>')+'</div>';
+  out+='<div class="grid2" style="margin-bottom:12px"><div class="stat"><b>'+doneCount()+'/'+LESSONS.length+'</b><span>lessons done</span></div><div class="stat"><b>'+streak()+'</b><span>current streak</span></div><div class="stat"><b>'+acc+'%</b><span>quiz accuracy</span></div><div class="stat"><b>'+S.wins.length+'</b><span>wins logged</span></div></div>';
+  out+='<div class="card"><h2>Last 12 weeks</h2><div class="heat">';
+  var d=new Date(),dow=(d.getDay()+6)%7,start=addDays(d,-dow-77),i,t=today();
+  for(i=0;i<84;i++){var dd=addDays(start,i),k=iso(dd),act=S.days[k]?1:0,dn=0,key;for(key in S.done)if(S.done[key]===k)dn++;var c=dn?(dn>1?'a3':'a2'):(act?'a1':'');out+='<i class="'+c+'" title="'+k+'"></i>';}
+  out+='</div><div class="mute" style="margin-top:6px">Light = studied, medium = lesson completed, dark = two or more.</div></div>';
+  out+='<div class="card"><h2>By track</h2>';
+  TRACKS.forEach(function(x){var ls=trackLessons(x.id),dn=ls.filter(function(l){return S.done[l.day];}).length;out+='<div style="margin:8px 0"><div class="row sp"><span>'+esc(x.name)+'</span><span class="mute">'+dn+'/'+ls.length+'</span></div>'+bar(ls.length?dn/ls.length*100:0,x.color)+'</div>';});
+  out+='</div>';
+  var bd=badges();
+  out+='<div class="card"><h2>Badges ('+bd.filter(function(b){return b.on;}).length+'/'+bd.length+')</h2><div class="grid3">';
+  bd.forEach(function(b){out+='<div class="badge'+(b.on?' on':'')+'"><b>'+b.i+'</b>'+esc(b.n)+'</div>';});
+  return out+'</div></div>';
+}
+function perfect(){return LESSONS.some(function(l){var q=quizStats(l.day);return q.t&&q.c===q.t;});}
+function badges(){
+  var n=doneCount(),st=streak(),mc=Object.keys(S.miles).length,trk=TRACKS.some(function(t){var ls=trackLessons(t.id);return ls.length&&ls.every(function(l){return S.done[l.day];});});
+  return [
+  {i:'&#127942;',n:'First lesson',on:n>=1},{i:'&#128218;',n:'5 lessons',on:n>=5},{i:'&#127891;',n:'10 lessons',on:n>=10},{i:'&#127775;',n:'15 lessons',on:n>=15},{i:'&#127937;',n:'Course done',on:n>=LESSONS.length},
+  {i:'&#128293;',n:'3-day streak',on:st>=3},{i:'&#9889;',n:'7-day streak',on:st>=7},{i:'&#128170;',n:'14-day streak',on:st>=14},
+  {i:'&#127919;',n:'Perfect quiz',on:perfect()},{i:'&#129517;',n:'Track complete',on:trk},{i:'&#128221;',n:'First win',on:S.wins.length>=1},{i:'&#128200;',n:'5 wins',on:S.wins.length>=5},
+  {i:'&#9989;',n:'3 milestones',on:mc>=3},{i:'&#128640;',n:'10 milestones',on:mc>=10},{i:'&#127894;',n:'Cert earned',on:Object.keys(S.certs).some(function(k){return S.certs[k]==='done';})},{i:'&#129534;',n:'Used a calculator',on:Object.keys(S.calc).length>0},{i:'&#129517;',n:'Set career goal',on:!!S.goal}];
+}
+function pSkills(){
+  var out='',cur=TRACKS.map(function(t){return eff(t.id);}),base=TRACKS.map(function(t){return S.skills[t.id]||2;}),p=path(S.target),req=TRACKS.map(function(t){return p.fit[t.id]||0;});
+  out+='<div class="card"><h2>Skill radar</h2>'+radar([{v:req,c:'#B9770E',dash:true},{v:base,c:'#7F8C8D',dash:true},{v:cur,c:'#2E86C1',fill:'#2E86C1'}])+'<div class="mute" style="text-align:center;margin-top:6px">Blue = you now &middot; gray dashed = your starting rating &middot; orange dashed = needed for <b>'+esc(p.title)+'</b></div></div>';
+  out+='<div class="card"><h2>Rate yourself honestly</h2><div class="mute">1 Aware, 2 Basic, 3 Working, 4 Strong, 5 Expert. This is your starting baseline. Lessons and quizzes raise your score from here.</div>';
+  TRACKS.forEach(function(t){
+    var v=S.skills[t.id]||0;
+    out+='<div style="margin-top:12px"><div class="row sp"><b>'+esc(t.name)+'</b><span class="mute">now '+eff(t.id).toFixed(1)+(v?' ('+SKILLTXT[v]+' start)':'')+'</span></div><div class="rate">';
+    for(var i=1;i<=5;i++)out+='<button class="'+(v===i?'on':'')+'" onclick="DH.rate(\''+t.id+'\','+i+')">'+i+'</button>';
+    out+='</div></div>';
+  });
+  return out+'</div>';
+}
+function pMiles(){
+  var out='',whens=[],n=Object.keys(S.miles).length;
+  MILESTONES.forEach(function(m){if(whens.indexOf(m.when)<0)whens.push(m.when);});
+  out+='<div class="card"><div class="row sp"><b>'+n+' of '+MILESTONES.length+' complete</b><span class="mute">+50 XP each</span></div>'+bar(n/MILESTONES.length*100)+'</div>';
+  whens.forEach(function(w){
+    out+='<div class="card"><h2>'+esc(w)+'</h2>';
+    MILESTONES.filter(function(m){return m.when===w;}).forEach(function(m){
+      var d=S.miles[m.id];
+      out+='<div class="step" onclick="DH.mile(\''+m.id+'\')"><div class="ck'+(d?' on':'')+'">'+(d?'&#10003;':'')+'</div><div><div style="font-weight:600">'+esc(m.title)+'</div><div class="mute">'+esc(m.desc)+' '+tag(m.track)+(d?' &middot; done '+esc(d):'')+'</div></div></div>';
+    });
+    out+='</div>';
+  });
+  return out;
+}
+function pWins(){
+  var out='<div class="card"><h2>Wins log</h2><div class="mute">This is your promotion evidence. Write each win with a number if you can.</div><input type="text" id="winp" placeholder="Example: cut Friday overtime 6 hrs by reshaping the schedule" style="margin-top:8px"><button class="btn full" style="margin-top:8px" onclick="DH.win(\'winp\')">Add win (+20 XP)</button></div>';
+  if(!S.wins.length)return out+'<div class="mute">No wins yet. Add your first one above.</div>';
+  out+='<div class="card">';
+  S.wins.slice().reverse().forEach(function(w,ri){var i=S.wins.length-1-ri;out+='<div class="step"><div style="flex:1"><div>'+esc(w.t)+'</div><div class="mute">'+esc(w.d)+'</div></div><button class="btn ghost sm" onclick="DH.delwin('+i+')">Delete</button></div>';});
+  return out+'</div>';
+}
+
+/* Career */
+function vCareer(){
+  var sub=U.sub.career,out='<div class="sticky-sub">';
+  [['paths','Paths'],['ladder','Ladder'],['road','Roadmap'],['mba','MBA & Certs']].forEach(function(s){out+='<button class="'+(sub===s[0]?'on':'')+'" onclick="DH.sub(\'career\',\''+s[0]+'\')">'+s[1]+'</button>';});
+  out+='</div>';
+  if(sub==='paths')return out+cPaths();
+  if(sub==='ladder')return out+cLadder();
+  if(sub==='mba')return out+cMBA();
+  return out+cRoad();
+}
+function cPaths(){
+  var out='<div class="card"><h2>Where could this go?</h2><div class="mute">Twenty directions from a Regional Operations Manager seat, including 12 in supply chain and logistics, each marked by whether an MBA is optional, helpful or typical. Timelines are directional and depend on your company, your results and open roles. Skills match updates as you learn. Pick one as your target to drive your roadmap and radar.</div><label class="l">Your goal in your own words</label><textarea id="goal" placeholder="In 12 months I want to..." oninput="DH.goal(this.value)">'+esc(S.goal)+'</textarea></div>';
+  out+='<div class="chips">'+[['all','All'],['sc','Supply chain'],['nomba','No MBA needed'],['mba','MBA helps or typical']].map(function(c){return '<button class="chip'+(U.pf===c[0]?' on':'')+'" onclick="DH.pf(\''+c[0]+'\')">'+c[1]+'</button>';}).join('')+'</div>';
+  var ps=CAREER_PATHS.filter(function(p){return U.pf==='all'||(U.pf==='sc'&&p.sector==='sc')||(U.pf==='nomba'&&p.mba==='none')||(U.pf==='mba'&&p.mba!=='none');}).sort(function(a,b){return fitFor(b.fit)-fitFor(a.fit);});
+  ps.forEach(function(p){
+    var f=fitFor(p.fit),open=U.openPath===p.id,tg=S.target===p.id;
+    out+='<div class="card"><div class="row sp"><div><span class="tag" style="background:#1B4F72">'+esc(p.tag)+'</span> <span class="tag" style="background:'+(p.mba==='none'?'#117A65':(p.mba==='helps'?'#B9770E':'#A93226'))+'">'+(p.mba==='none'?'MBA optional':(p.mba==='helps'?'MBA helps':'MBA typical'))+'</span>'+(tg?' <span class="tag" style="background:#1E8449">Your target</span>':'')+'<h2 style="margin-top:6px">'+esc(p.title)+'</h2></div><div style="text-align:right"><div class="fit">'+f+'%</div><div class="mute">match</div></div></div><div>'+esc(p.summary)+'</div>';
+    out+='<div class="row" style="margin-top:8px"><button class="btn ghost sm" onclick="DH.openPath(\''+p.id+'\')">'+(open?'Hide details':'Details')+'</button>'+(tg?'':'<button class="btn sm" onclick="DH.target(\''+p.id+'\')">Set as target</button>')+'</div>';
+    if(open){
+      out+='<h3>How realistic</h3><div>'+esc(p.real)+'</div><h3>Timeline (directional)</h3><div>'+esc(p.time)+'</div><h3>What you bring</h3><div>'+esc(p.bring)+'</div><h3>First moves</h3><ul class="t">'+p.moves.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul><h3>Typical titles</h3><div>'+esc(p.titles.join(' > '))+'</div><h3>Helpful credentials</h3><div>'+esc(p.certs.join('; '))+'</div>'+(p.mbaNote?'<h3>Without vs with an MBA</h3><div>'+esc(p.mbaNote)+'</div>':'')+'<h3>Watch out for</h3><div>'+esc(p.risk)+'</div><h3>Skill gaps</h3>';
+      gaps(p.fit).filter(function(g){return g.req>0;}).forEach(function(g){out+='<div style="margin:6px 0"><div class="row sp"><span>'+esc(g.t.short)+'</span><span class="mute">you '+g.eff.toFixed(1)+' / need '+g.req+'</span></div>'+bar(g.req?Math.min(100,g.eff/g.req*100):100,g.gap>0?'var(--warn)':'var(--ok)')+'</div>';});
+    }
+    out+='</div>';
+  });
+  out+='<div class="note">Realistic pivots depend on your employer. Titles, pay and timelines vary a lot by company and market, so use this as a map for conversations, not a forecast. Ask your director and a finance partner what they see for you.</div>';
+  return out;
+}
+function cLadder(){
+  var out='<div class="card"><h2>The internal ladder</h2><div class="mute">A typical operations ladder in a service business. Your readiness uses your current skill scores against what each rung usually needs.</div></div>';
+  LADDER.forEach(function(r,i){
+    var f=fitFor(r.skills);
+    out+='<div class="card"><div class="row sp"><div><span class="mute">'+esc(r.lvl)+'</span><h2 style="margin:0">'+esc(r.title)+'</h2></div><div style="text-align:right"><div class="fit">'+f+'%</div><div class="mute">ready</div></div></div><div style="margin:8px 0">'+esc(r.need)+'</div>'+bar(f)+'<h3>Proof points leadership looks for</h3><ul class="t">'+r.proof.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul>';
+    if(i>0&&i<3){var g=gaps(r.skills)[0];if(g&&g.gap>0)out+='<div class="note">Largest gap for this rung: '+esc(g.t.name)+'</div>';}
+    out+='</div>';
+  });
+  return out;
+}
+function cRoad(){
+  var p=path(S.target),f=fitFor(p.fit),out='<div class="card"><div class="mute">Roadmap for your target</div><h2>'+esc(p.title)+'</h2><div class="row"><span class="fit">'+f+'%</span><span class="mute">match today. Change your target in Paths.</span></div></div>';
+  var gs=gaps(p.fit).filter(function(g){return g.gap>0;}).slice(0,4);
+  if(!gs.length)out+='<div class="card"><b>No major skill gaps for this path.</b><div class="mute">Focus on proof points: results, a successor and visibility.</div></div>';
+  gs.forEach(function(g,i){
+    var ls=trackLessons(g.t.id).filter(function(l){return !S.done[l.day];}).slice(0,3);
+    var rs=RESOURCES.filter(function(r){return r.tr===g.t.id&&r.lvl!=='Advanced'&&S.res[RESOURCES.indexOf(r)]!=='done';}).slice(0,2);
+    var ms=MILESTONES.filter(function(m){return m.track===g.t.id&&!S.miles[m.id];}).slice(0,2);
+    out+='<div class="card"><div class="row sp"><h2 style="margin:0">'+(i+1)+'. '+esc(g.t.name)+'</h2><span class="mute">gap '+g.gap.toFixed(1)+'</span></div>'+bar(g.req?Math.min(100,g.eff/g.req*100):100,'var(--warn)');
+    if(ls.length)out+='<h3>Lessons to do</h3>'+ls.map(function(l){return '<div class="lrow" onclick="DH.open('+l.day+')"><div class="num">'+l.day+'</div><div>'+esc(l.title)+'</div></div>';}).join('');
+    if(rs.length)out+='<h3>Resources</h3><ul class="t">'+rs.map(function(r){return '<li><b>'+esc(r.t)+'</b> <span class="mute">('+esc(r.type)+')</span></li>';}).join('')+'</ul>';
+    if(ms.length)out+='<h3>Milestones</h3><ul class="t">'+ms.map(function(m){return '<li>'+esc(m.title)+'</li>';}).join('')+'</ul>';
+    out+='</div>';
+  });
+  out+='<div class="card"><h2>Moves for the next 90 days</h2><ul class="t">'+p.moves.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul></div>';
+  return out;
+}
+
+function cMBA(){
+  var out='<div class="card"><h2>Is the MBA right for you?</h2><div>'+esc(MBA_PLAN.verdict)+'</div><h3>Five-question test</h3><ul class="t">'+MBA_PLAN.test.map(function(q){return '<li>'+esc(q)+'</li>';}).join('')+'</ul></div>';
+  out+='<div class="card"><h2>Suggested sequence</h2>'+SC_SEQ.map(function(x){return '<div class="step"><div class="num">&#9654;</div><div><div class="mute">'+esc(x.when)+'</div><b>'+esc(x.t)+'</b><div class="mute">'+esc(x.d)+'</div></div></div>';}).join('')+'</div>';
+  var nc=Object.keys(S.certs).filter(function(k){return S.certs[k]==='done';}).length;
+  out+='<div class="card"><h2>Certification ladder</h2><div class="mute">'+nc+' of '+CERTS.length+' earned. Tap a status to track each one. Check the awarding body for current requirements, fees and exam format.</div></div>';
+  CERTS.forEach(function(c){
+    var st=S.certs[c.id]||'none';
+    out+='<div class="card"><div class="row sp"><b>'+esc(c.n)+'</b><span class="tag" style="background:#1B4F72">'+esc(c.lvl)+'</span></div><div class="mute">'+esc(c.by)+' &middot; '+esc(c.time)+'</div><div style="margin:6px 0">'+esc(c.why)+'</div><div class="mute">Good for: '+c.fits.map(function(f){return esc(path(f).title.split(' (')[0]);}).join(', ')+'</div><ul class="t">'+c.prep.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul><div class="rate">'+[['none','Not yet'],['plan','Planning'],['study','Studying'],['done','Earned']].map(function(x){return '<button class="'+(st===x[0]?'on':'')+'" onclick="DH.cert(\''+c.id+'\',\''+x[0]+'\')">'+x[1]+'</button>';}).join('')+'</div></div>';
+  });
+  out+='<div class="card"><h2>MBA formats</h2>'+MBA_PLAN.formats.map(function(f){return '<div style="margin:8px 0"><b>'+esc(f.n)+'</b><div class="mute">'+esc(f.d)+'</div></div>';}).join('')+'<div class="note">'+esc(MBA_PLAN.schools)+'</div></div>';
+  var n=Object.keys(S.mbaSteps).length;
+  out+='<div class="card"><div class="row sp"><h2 style="margin:0">MBA application plan</h2><span class="mute">'+n+'/'+MBA_PLAN.steps.length+'</span></div>'+bar(n/MBA_PLAN.steps.length*100);
+  MBA_PLAN.steps.forEach(function(x){var d=S.mbaSteps[x.id];out+='<div class="step" onclick="DH.mbaStep(\''+x.id+'\')"><div class="ck'+(d?' on':'')+'">'+(d?'&#10003;':'')+'</div><div><div class="mute">'+esc(x.w)+'</div><b>'+esc(x.t)+'</b><div class="mute">'+esc(x.d)+'</div></div></div>';});
+  out+='</div><div class="card"><h2>Skills an MBA will test</h2><ul class="t">'+MBA_PLAN.skills.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><div class="mute">Most of these are already in this course: finance, forecasting, Excel, Tableau and business cases.</div></div>';
+  return out;
+}
+
+/* More */
+function vMore(){
+  var sub=U.sub.more,out='<div class="sticky-sub">';
+  [['toolkit','Toolkit'],['res','Resources'],['gloss','Glossary'],['set','Settings']].forEach(function(s){out+='<button class="'+(sub===s[0]?'on':'')+'" onclick="DH.sub(\'more\',\''+s[0]+'\')">'+s[1]+'</button>';});
+  out+='</div>';
+  if(sub==='toolkit')return out+mToolkit();
+  if(sub==='res')return out+mRes();
+  if(sub==='gloss')return out+mGloss();
+  return out+mSet();
+}
+function calcVals(c){var v={},sv=S.calc[c.id]||{};c.in.forEach(function(f){var x=sv[f[0]];v[f[0]]=(x==null||x==='')?f[2]:parseFloat(x);if(isNaN(v[f[0]]))v[f[0]]=0;});return v;}
+function calcOut(c){var r=c.f(calcVals(c));return r.map(function(x){return '<div class="row sp" style="padding:5px 0;border-bottom:1px solid var(--line)"><span>'+esc(x[0])+'</span><b>'+fmt(x[1],x[2])+'</b></div>';}).join('');}
+function mToolkit(){
+  var out='<div class="card"><h2>Calculators</h2><div class="mute">Try numbers, then copy the Excel formula to build the same thing in a workbook.</div></div>';
+  CALCS.forEach(function(c){
+    var open=U.openCalc===c.id;
+    out+='<div class="card"><div class="row sp"><div><b>'+esc(c.title)+'</b><div class="mute">'+esc(c.desc)+'</div></div><button class="btn ghost sm" onclick="DH.calcOpen(\''+c.id+'\')">'+(open?'Close':'Open')+'</button></div>';
+    if(open){
+      var sv=S.calc[c.id]||{};
+      c.in.forEach(function(f){var val=sv[f[0]]!=null?sv[f[0]]:f[2];out+='<label class="l">'+esc(f[1])+'</label><input type="number" inputmode="decimal" step="any" value="'+esc(val)+'" oninput="DH.calcIn(\''+c.id+'\',\''+f[0]+'\',this.value)">';});
+      out+='<div id="co_'+c.id+'" style="margin-top:12px">'+calcOut(c)+'</div><h3>Excel version</h3><pre class="f" onclick="DH.cp(this)">'+esc(c.x)+'</pre><div class="mute">Cells follow the input order top to bottom (B1, B2, ...).</div>';
+    }
+    out+='</div>';
+  });
+  return out;
+}
+function mRes(){
+  var cats=['All'],out='';
+  RESOURCES.forEach(function(r){if(cats.indexOf(r.c)<0)cats.push(r.c);});
+  out+='<div class="chips">'+cats.map(function(c){return '<button class="chip'+(U.rf===c?' on':'')+'" onclick="DH.rf(\''+c.replace(/'/g,'')+'\')">'+esc(c)+'</button>';}).join('')+'</div>';
+  out+='<div class="chips">'+[['all','Any status'],['todo','To read'],['doing','In progress'],['done','Done']].map(function(s){return '<button class="chip'+(U.rs===s[0]?' on':'')+'" onclick="DH.rs(\''+s[0]+'\')">'+s[1]+'</button>';}).join('')+'</div>';
+  var shown=0;
+  RESOURCES.forEach(function(r,i){
+    if(U.rf!=='All'&&r.c!==U.rf)return;
+    var s=S.res[i]||'todo';
+    if(U.rs!=='all'&&s!==U.rs)return;
+    shown++;
+    out+='<div class="card"><div class="row sp"><div><b>'+esc(r.t)+'</b><div class="mute">'+esc(r.by)+'</div></div><span class="tag" style="background:'+tr(r.tr).color+'">'+esc(r.lvl)+'</span></div><div class="mute" style="margin:4px 0">'+esc(r.type)+'</div><div>'+esc(r.why)+'</div><div class="rate" style="margin-top:8px">'+[['todo','To read'],['doing','Reading'],['done','Done']].map(function(x){return '<button class="'+(s===x[0]?'on':'')+'" onclick="DH.resSet('+i+',\''+x[0]+'\')">'+x[1]+'</button>';}).join('')+'</div></div>';
+  });
+  if(!shown)out+='<div class="mute">Nothing matches that filter.</div>';
+  out+='<div class="note">Titles and programs are real, but availability, editions and pricing change. Search the title to find the current version, and ask your company about learning budgets.</div>';
+  return out;
+}
+function mGloss(){
+  var q=U.gq.toLowerCase(),out='<input type="text" id="gq" placeholder="Search terms" value="'+esc(U.gq)+'" oninput="DH.gq(this.value)"><div id="gl">'+glList()+'</div>';
+  return out;
+}
+function glList(){
+  var q=U.gq.toLowerCase(),out='';
+  GLOSS.filter(function(g){return !q||g.term.toLowerCase().indexOf(q)>=0||g.def.toLowerCase().indexOf(q)>=0;}).forEach(function(g){
+    out+='<div class="card" style="margin-top:10px"><div class="row sp"><b>'+esc(g.term)+'</b>'+tag(g.track)+'</div><div style="margin:4px 0">'+esc(g.def)+'</div>'+(g.formula?'<pre class="f" onclick="DH.cp(this)">'+esc(g.formula)+'</pre>':'')+'</div>';
+  });
+  return out||'<div class="mute" style="margin-top:10px">No matches.</div>';
+}
+function mSet(){
+  var n=S.notif,out='<div class="card"><h2>Daily reminder</h2><div class="mute">Pick your study time. The in-app notification only fires while the app is open or kept alive by your phone, so for a reliable reminder also add the calendar event below.</div><label class="l">Morning time</label><select onchange="DH.hour(this.value)">';
+  [7,8,9,10,11].forEach(function(h){out+='<option value="'+h+'"'+(n.h===h?' selected':'')+'>'+h+':00 AM</option>';});
+  out+='</select><div class="row" style="margin-top:10px"><button class="btn sm" onclick="DH.notif()">'+(n.on?'Notifications on':'Turn on notifications')+'</button><button class="btn ghost sm" onclick="DH.ics()">Add daily calendar reminder</button></div></div>';
+  out+='<div class="card"><h2>Your data</h2><div class="mute">Progress is stored on this device only. Export a backup now and then, especially before clearing Safari data.</div><div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="btn ghost sm" onclick="DH.exp()">Export backup</button><label class="btn ghost sm" style="display:inline-block">Import backup<input type="file" accept="application/json" style="display:none" onchange="DH.imp(this)"></label></div></div>';
+  out+='<div class="card"><h2>App version</h2><div>Version <b>'+VERSION+'</b></div><div class="mute">If you do not see v3.0 here, tap Force refresh.</div><button class="btn ghost sm" style="margin-top:8px" onclick="DH.force()">Force refresh app</button></div>';
+  out+='<div class="card"><h2>Reset</h2><div class="mute">Clears all progress on this device.</div><button class="btn bad sm" style="margin-top:8px" onclick="DH.reset()">Reset all progress</button></div>';
+  return out;
+}
+
+/* ---------- render ---------- */
+var TABS=[['today','Today','&#9728;'],['learn','Learn','&#128214;'],['progress','Progress','&#128200;'],['career','Career','&#129517;'],['more','More','&#9776;']];
+function render(keep){
+  var y=keep?window.scrollY:0,v='';
+  if(U.tab==='today')v=vToday();else if(U.tab==='learn')v=vLearn();else if(U.tab==='progress')v=vProgress();else if(U.tab==='career')v=vCareer();else v=vMore();
+  document.getElementById('view').innerHTML=v;
+  document.getElementById('nav').innerHTML=TABS.map(function(t){return '<button class="'+(U.tab===t[0]?'on':'')+'" onclick="DH.go(\''+t[0]+'\')"><span class="i">'+t[2]+'</span>'+t[1]+'</button>';}).join('');
+  var lv=level();
+  document.getElementById('hsub').textContent=lv.name+' · v'+VERSION;
+  document.getElementById('hpill').textContent='🔥 '+streak();
+  try{window.scrollTo(0,y);}catch(e){}
+}
+
+/* ---------- actions ---------- */
+var DH=window.DH={
+  go:function(t){U.tab=t;if(t!=='learn')U.lesson=null;render(false);},
+  sub:function(k,v){U.sub[k]=v;render(false);},
+  tg:function(k,o){U.open[k]=o;},
+  open:function(d){U.tab='learn';U.lesson=d;render(false);},
+  close:function(){U.lesson=null;render(false);},
+  filter:function(f){U.filter=f;render(true);},
+  step:function(d,i){var s=S.steps[d]||[0,0,0,0];s[i]=s[i]?0:1;S.steps[d]=s;mark();save();render(true);},
+  note:function(d,v){S.notes[d]=v;if(v)mark();save();},
+  ans:function(d,qi,oi){var a=S.quiz[d]||[];a[qi]=oi;S.quiz[d]=a;mark();save();var q=QUIZ[d][qi];toast(oi===q.a?'Correct! +10 XP':'Not quite');render(true);},
+  retake:function(d){delete S.quiz[d];save();render(true);},
+  complete:function(d){if(!S.done[d]){S.done[d]=today();S.steps[d]=[1,1,1,1];mark();save();toast('Lesson complete +100 XP');}render(false);},
+  undo:function(d){delete S.done[d];save();render(true);},
+  review:function(d){S.rev=S.rev||{};S.rev[d]=1;delete S.quiz[d];save();DH.open(d);},
+  mile:function(id){if(S.miles[id])delete S.miles[id];else{S.miles[id]=today();mark();toast('Milestone done +50 XP');}save();render(true);},
+  win:function(id){var e=document.getElementById(id),t=e&&e.value.trim();if(!t){toast('Write a short win first');return;}S.wins.push({d:today(),t:t});mark();save();toast('Win logged +20 XP');render(true);},
+  delwin:function(i){S.wins.splice(i,1);save();render(true);},
+  rate:function(t,v){S.skills[t]=v;save();render(true);},
+  pf:function(v){U.pf=v;render(true);},
+  cert:function(id,v){if(v==='none')delete S.certs[id];else S.certs[id]=v;if(v==='done'){mark();toast('Certification earned');}save();render(true);},
+  mbaStep:function(id){if(S.mbaSteps[id])delete S.mbaSteps[id];else{S.mbaSteps[id]=today();mark();}save();render(true);},
+  openPath:function(id){U.openPath=U.openPath===id?null:id;render(true);},
+  target:function(id){S.target=id;save();toast('Target set');render(true);},
+  goal:function(v){S.goal=v;save();},
+  calcOpen:function(id){U.openCalc=U.openCalc===id?null:id;render(true);},
+  calcIn:function(id,k,v){var o=S.calc[id]||{};o[k]=v;S.calc[id]=o;save();var c=CALCS.filter(function(x){return x.id===id;})[0],el=document.getElementById('co_'+id);if(el)el.innerHTML=calcOut(c);},
+  rf:function(c){U.rf=c;render(true);},
+  rs:function(s){U.rs=s;render(true);},
+  resSet:function(i,s){S.res[i]=s;save();render(true);},
+  gq:function(v){U.gq=v;var el=document.getElementById('gl');if(el)el.innerHTML=glList();},
+  cp:function(el){var t=el.textContent;try{navigator.clipboard.writeText(t).then(function(){toast('Copied');},function(){toast('Press and hold to copy');});}catch(e){toast('Press and hold to copy');}},
+  hour:function(v){S.notif.h=parseInt(v,10);save();sched();},
+  notif:function(){
+    if(!('Notification' in window)){toast('Notifications not supported here. Use the calendar reminder.');return;}
+    Notification.requestPermission().then(function(p){S.notif.on=(p==='granted');save();sched();toast(S.notif.on?'Notifications on':'Permission not granted');render(true);});
+  },
+  ics:function(){
+    var h=S.notif.h,d=new Date(),ds=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+    var url=location.href.split('#')[0];
+    var t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dev Hub//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:devhub-daily-'+Date.now()+'@devhub','DTSTAMP:'+ds+'T'+pad(h)+'0000','DTSTART:'+ds+'T'+pad(h)+'0000','DURATION:PT45M','RRULE:FREQ=DAILY','SUMMARY:Dev Hub: today\'s lesson','DESCRIPTION:Open your daily lesson. '+url,'URL:'+url,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Dev Hub lesson time','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    dl('devhub-daily-reminder.ics',t,'text/calendar');
+  },
+  exp:function(){dl('devhub-backup-'+today()+'.json',JSON.stringify(S,null,2),'application/json');},
+  imp:function(inp){var f=inp.files&&inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||typeof o!=='object'||!o.done)throw 1;S=Object.assign(defaults(),o);save();toast('Backup restored');render(false);}catch(e){toast('That file is not a valid backup');}};r.readAsText(f);},
+  force:function(){
+    var p=[];
+    if('serviceWorker' in navigator)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));
+    if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));
+    Promise.all(p).then(function(){location.href=location.pathname+'?r='+Date.now();});
+  },
+  reset:function(){if(confirm('Erase all progress on this device?')){S=defaults();save();render(false);}}
+};
+function dl(name,text,type){
+  var b=new Blob([text],{type:type}),a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(a.href);},500);
+}
+function sched(){
+  if(!S.notif.on||!('serviceWorker' in navigator))return;
+  navigator.serviceWorker.ready.then(function(reg){
+    var n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate(),S.notif.h,0,0);
+    if(t<=n)t=addDays(t,1);
+    var nx=nextLesson();
+    if(reg.active)reg.active.postMessage({type:'SCHEDULE_NOTIFICATION',title:nx?('Day '+nx.day+': '+nx.title):'Dev Hub review',body:'Your lesson is ready. About '+(nx?nx.dur:'30 min')+'.',delay:t-n});
+  }).catch(function(){});
+}
+
+/* ---------- boot ---------- */
+if(!S.rev)S.rev={};
+render(false);
+sched();
+if('serviceWorker' in navigator){
+  var reloaded=false,had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(reloaded||!had)return;reloaded=true;location.reload();});
+  window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});
+}
+})();
 
 </script>
 </body>
